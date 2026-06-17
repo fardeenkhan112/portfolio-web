@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Fardeen Khan | Frontend Developer</title>
+    <meta name="description" content="Frontend Developer specializing in modern web technologies, with hands-on experience building responsive and user-friendly web applications. Skilled in HTML, CSS, JavaScript, TypeScript, React.js, Tailwind CSS, Bootstrap, and Firebase.">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: {
+                fontFamily: { inter: ['Inter', 'sans-serif'] },
+                colors: { primary: '#0088FF', dark: { 100:'#0a0a0a', 200:'#080808', 300:'#050505' } }
+            }}
+        }
+    </script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/htm@3.1.1/dist/htm.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <style>
+        html,body{overflow-x:hidden;scrollbar-gutter:stable}
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter',sans-serif;background:#050505;color:#fff}
+        ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#050505}::-webkit-scrollbar-thumb{background:#0088FF;border-radius:10px}
+        .preloader{position:fixed;inset:0;z-index:9999;background:#050505;display:flex;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
+        .preloader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+        .loader-ring{width:50px;height:50px;border:3px solid rgba(0,136,255,.15);border-top-color:#0088FF;border-radius:50%;animation:spin .8s linear infinite}
+        @keyframes spin{to{transform:rotate(360deg)}}
+        .blob{position:absolute;border-radius:50%;filter:blur(120px);opacity:.08;pointer-events:none}
+        .blob-1{width:400px;height:400px;background:#0088FF;top:5%;left:5%;animation:bm1 10s ease-in-out infinite}
+        .blob-2{width:300px;height:300px;background:#a855f7;top:50%;right:5%;animation:bm2 12s ease-in-out infinite}
+        .blob-3{width:250px;height:250px;background:#0088FF;bottom:5%;left:35%;animation:bm3 14s ease-in-out infinite}
+        @keyframes bm1{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-30px) scale(1.1)}66%{transform:translate(-20px,20px) scale(.9)}}
+        @keyframes bm2{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(-20px,30px) scale(.9)}66%{transform:translate(30px,-20px) scale(1.1)}}
+        @keyframes bm3{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(15px,20px) scale(1.05)}66%{transform:translate(-30px,-15px) scale(.95)}}
+        .dot-grid{background-image:radial-gradient(rgba(255,255,255,.03) 1px,transparent 1px);background-size:28px 28px}
+        .glass{background:rgba(255,255,255,.03);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.06)}
+        .glass-strong{background:rgba(255,255,255,.04);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.07)}
+        .glass-nav{background:rgba(5,5,5,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.05)}
+        .gradient-text{background:linear-gradient(135deg,#fff 0%,#0088FF 60%,#a855f7 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .gradient-text-blue{background:linear-gradient(135deg,#0088FF,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .footer-name{background:linear-gradient(135deg,#0088FF,#a855f7,#0088FF);background-size:200% 200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:nameGlow 3s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(0,136,255,.4))}
+        @keyframes nameGlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+        .cursor-blink{display:inline-block;width:3px;height:.9em;background:#0088FF;margin-left:2px;vertical-align:text-bottom;animation:cb .7s step-end infinite}
+        @keyframes cb{0%,100%{opacity:1}50%{opacity:0}}
+        .nav-link{position:relative;transition:color .3s}.nav-link::after{content:'';position:absolute;bottom:-4px;left:50%;width:0;height:2px;background:#0088FF;transition:all .3s;transform:translateX(-50%);border-radius:2px}.nav-link:hover::after,.nav-link.active::after{width:100%}.nav-link:hover,.nav-link.active{color:#fff}
+        .skill-card{transition:all .4s cubic-bezier(.16,1,.3,1)}.skill-card:hover{transform:translateY(-6px);border-color:rgba(0,136,255,.25);box-shadow:0 20px 40px rgba(0,0,0,.3)}.skill-card:hover .skill-icon{transform:scale(1.1) rotate(-5deg)}.skill-icon{transition:transform .4s cubic-bezier(.16,1,.3,1)}
+        .progress-bar{height:4px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden}.progress-fill{height:100%;border-radius:4px;transition:width 1.5s cubic-bezier(.16,1,.3,1);width:0}
+        .project-card{transition:all .5s cubic-bezier(.16,1,.3,1)}.project-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,.3)}.project-card:hover .project-img{transform:scale(1.05)}.project-img{transition:transform .7s cubic-bezier(.16,1,.3,1)}
+        .project-overlay{opacity:0;transition:all .5s}
+        .project-card:hover .project-overlay{opacity:1}
+        .stat-card{transition:all .3s}.stat-card:hover{transform:translateY(-3px);border-color:rgba(0,136,255,.15)}
+        .reveal{opacity:0;transform:translateY(40px)}.reveal-left{opacity:0;transform:translateX(-40px)}.reveal-right{opacity:0;transform:translateX(40px)}.reveal-scale{opacity:0;transform:scale(.92)}
+        .section-line{width:50px;height:3px;background:linear-gradient(90deg,#0088FF,#a855f7);border-radius:3px}
+        .badge-glow{box-shadow:0 0 10px rgba(0,136,255,.2)}
+        .btn-primary{background:#0088FF;color:#fff;transition:all .3s;position:relative;overflow:hidden}.btn-primary:hover:not(:disabled){background:#fff;color:#000;transform:translateY(-2px)}.btn-primary:disabled{opacity:.6;cursor:not-allowed}.btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,.1),transparent);transform:translateX(-100%);transition:transform .5s}.btn-primary:hover:not(:disabled)::before{transform:translateX(100%)}
+        .btn-outline{border:1px solid rgba(255,255,255,.15);color:#fff;transition:all .3s}.btn-outline:hover{border-color:#0088FF;color:#0088FF;background:rgba(0,136,255,.05);transform:translateY(-2px)}
+        .back-top{opacity:0;visibility:hidden;transition:all .3s}.back-top.visible{opacity:1;visibility:visible}.back-top:hover{transform:translateY(-3px)}
+        .mobile-menu{transform:translateX(100%);transition:transform .4s cubic-bezier(.16,1,.3,1)}.mobile-menu.open{transform:translateX(0)}
+        .tech-tag{background:rgba(0,136,255,.08);border:1px solid rgba(0,136,255,.12);color:#7dd3fc;transition:all .2s}.tech-tag:hover{background:rgba(0,136,255,.15);border-color:rgba(0,136,255,.25)}
+        .float-slow{animation:floatSlow 6s ease-in-out infinite}@keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+        .contact-link{transition:all .3s}.contact-link:hover{transform:translateX(6px);border-color:rgba(255,255,255,.1)}.contact-link:hover .contact-icon{background:#0088FF;color:#fff;border-color:#0088FF}.contact-icon{transition:all .3s}
+        .timeline-dot{width:12px;height:12px;background:#0088FF;border-radius:50%;box-shadow:0 0 10px rgba(0,136,255,.3)}
+        .particle{position:absolute;border-radius:50%;opacity:0;pointer-events:none}
+        .form-input{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);color:#fff;transition:all .3s;outline:none;min-width:0}.form-input:focus{border-color:#0088FF;box-shadow:0 0 0 3px rgba(0,136,255,.08);background:rgba(255,255,255,.04)}.form-input::placeholder{color:#4b5563}
+        .form-label{color:#9ca3af;font-size:11px;font-weight:500;letter-spacing:.5px}
+        .toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(100px);z-index:9999;transition:all .4s cubic-bezier(.16,1,.3,1);opacity:0;pointer-events:none}.toast.show{transform:translateX(-50%) translateY(0);opacity:1;pointer-events:auto}
+        .spinner{width:18px;height:18px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;display:inline-block}
+        .contact-grid{display:grid;grid-template-columns:1fr;gap:1.25rem}@media(min-width:768px){.contact-grid{grid-template-columns:1fr 1fr}}
+        .error-fallback{position:fixed;inset:0;z-index:99999;background:#050505;display:flex;align-items:center;justify-content:center;padding:2rem}
+        .error-fallback pre{background:rgba(255,255,255,.05);padding:1.5rem;border-radius:1rem;overflow:auto;max-width:600px;max-height:50vh;font-size:11px;color:#ef4444;border:1px solid rgba(239,68,68,.2);text-align:left;white-space:pre-wrap;word-break:break-all}
+        .project-img-wrap{position:relative;background:linear-gradient(135deg,#0a0a0a,#111,#0d1117);overflow:hidden}
+        .project-img-wrap::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,136,255,.03) 0%,transparent 70%);z-index:1;pointer-events:none}
+        .project-img-wrap img{position:relative;z-index:0;width:100%;height:100%;object-fit:contain;object-position:center top;padding:0.75rem}
+        .project-img-wrap .project-overlay{z-index:2}
+        @media(max-width:374px){.hero-name{font-size:2.6rem!important;line-height:1!important}.hero-typing{font-size:.95rem!important}.hero-btns{flex-direction:column;width:100%}.hero-btns a{width:100%;justify-content:center}.blob,.particle{display:none!important}.stat-card{padding:.6rem!important}.stat-card p:first-child{font-size:1.4rem!important}.skill-card{padding:.75rem!important}.skill-icon{width:2.2rem!important;height:2.2rem!important;min-width:2.2rem!important}.skill-icon i{font-size:.8rem!important}.skill-card h3{font-size:.68rem!important}.project-card h3{font-size:1rem!important}.contact-link{padding:.65rem!important}.contact-icon{width:2.4rem!important;height:2.4rem!important;min-width:2.4rem!important}.form-input{padding:.5rem .6rem!important;font-size:.75rem!important}}
+        @media(min-width:375px) and (max-width:479px){.hero-name{font-size:3rem!important}.hero-typing{font-size:1.1rem!important}.skill-card{padding:.9rem!important}.contact-link{padding:.75rem!important}}
+        @media(min-width:480px) and (max-width:639px){.hero-name{font-size:3.6rem!important}.hero-typing{font-size:1.25rem!important}}
+        @media(min-width:640px) and (max-width:767px){.hero-name{font-size:4.5rem!important}.hero-typing{font-size:1.5rem!important}#skills-grid{grid-template-columns:repeat(3,1fr)!important}}
+        @media(min-width:768px) and (max-width:1023px){.hero-name{font-size:5.5rem!important}.about-image-wrapper{max-width:360px!important}}
+        @media(min-width:1024px) and (max-width:1279px){.about-image-wrapper{max-width:400px!important}}
+        @media(hover:none) and (pointer:coarse){.project-overlay{opacity:1!important}}
+        @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.blob,.particle{display:none!important}.cursor-blink{animation:none!important;opacity:1!important}}
+        @supports(padding:env(safe-area-inset-bottom)){.back-top{bottom:calc(1.5rem + env(safe-area-inset-bottom))!important}.toast{bottom:calc(1.5rem + env(safe-area-inset-bottom))!important}}
+        @media(max-height:500px) and (orientation:landscape){#home{min-height:auto!important;padding-top:5rem!important;padding-bottom:2rem!important}.hero-scroll{display:none!important}.hero-badge{margin-bottom:.3rem!important}.hero-greeting{margin-bottom:.15rem!important}.hero-name{margin-bottom:.15rem!important}.hero-typing{margin-bottom:.3rem!important;height:auto!important}.hero-desc{margin-bottom:.5rem!important}}
+    </style>
+</head>
+<body>
+    <div id="preloader" class="preloader">
+        <div class="text-center">
+            <div class="loader-ring mx-auto mb-4"></div>
+            <p class="text-xs font-medium tracking-widest uppercase text-gray-500">Loading Portfolio</p>
+        </div>
+    </div>
+    <div id="toast" class="toast">
+        <div id="toast-inner" class="glass-strong rounded-xl px-5 py-3 flex items-center gap-3 shadow-2xl">
+            <i id="toast-icon" class="text-lg"></i>
+            <p id="toast-msg" class="text-sm font-medium"></p>
+        </div>
+    </div>
+    <div id="root"></div>
+
+    <script>
+    (function() {
+        'use strict';
+        var html = htm.bind(React.createElement);
+        var useState = React.useState;
+        var useEffect = React.useEffect;
+        var useRef = React.useRef;
+        var Fragment = React.Fragment;
+
+        var EMAILJS_PUBLIC_KEY = 'dIc-pfo-rSoJgTagJ';
+        var EMAILJS_SERVICE_ID = 'service_u0j9tja';
+        var EMAILJS_TEMPLATE_ID = 'template_sizguld';
+        var EMAILJS_API_URL = 'https://api.emailjs.com/api/v1.0/email/send';
+
+        var NAV_LINKS = [
+            { label: 'Home', href: '#home' },
+            { label: 'About', href: '#about' },
+            { label: 'Skills', href: '#skills' },
+            { label: 'Projects', href: '#projects' },
+            { label: 'Contact', href: '#contact' }
+        ];
+
+        var SKILLS = [
+            { name: 'HTML5', icon: 'fa-brands fa-html5', color: '#E34F26', level: 92 },
+            { name: 'CSS3', icon: 'fa-brands fa-css3-alt', color: '#1572B6', level: 88 },
+            { name: 'JavaScript', icon: 'fa-brands fa-js', color: '#F7DF1E', level: 85 },
+            { name: 'Tailwind CSS', icon: 'fa-solid fa-wind', color: '#06B6D4', level: 85 },
+            { name: 'React.js', icon: 'fa-brands fa-react', color: '#61DAFB', level: 85 },
+            { name: 'Bootstrap', icon: 'fa-brands fa-bootstrap', color: '#7952B3', level: 85 },
+            { name: 'Git', icon: 'fa-brands fa-git-alt', color: '#F05032', level: 75 },
+            { name: 'GitHub', icon: 'fa-brands fa-github', color: '#ffffff', level: 80 },
+            { name: 'Firebase', icon: 'fa-solid fa-fire', color: '#FFCA28', level: 68 },
+            { name: 'Netlify / Vercel', icon: 'fa-solid fa-cloud-arrow-up', color: '#00C7B7', level: 78 },
+            { name: 'TypeScript', icon: 'fa-solid fa-code', color: '#3178C6', level: 30, learning: true },
+            { name: 'Redux', icon: 'fa-solid fa-layer-group', color: '#764ABC', level: 15, learning: true },
+            { name: 'Python', icon: 'fa-brands fa-python', color: '#3776AB', level: 20, learning: true },
+            { name: 'OOP Concepts', icon: 'fa-solid fa-cubes', color: '#a855f7', level: 65 },
+            { name: 'Responsive Design', icon: 'fa-solid fa-mobile-screen-button', color: '#38bdf8', level: 90 }
+        ];
+
+        var PROJECTS = [
+            { title: 'Naseeb Biryani', subtitle: 'Restaurant Website', description: 'A production-ready restaurant website for Naseeb Biryani, Karachi. Dynamic menu, WhatsApp ordering, real-time reviews, and admin panel — built with React, Tailwind CSS, and Firebase.', tech: ['HTML5','CSS3','JavaScript','React','Tailwind CSS','Firebase Auth','Firebase RTDB'], image: './images/naseb.png', link: 'https://naseebbiryani.netlify.app/', status: 'Completed', statusColor: '#22c55e' },
+            { title: 'Savory Kitchen', subtitle: 'Restaurant Website', description: 'A full-featured restaurant website built with Firebase Authentication and Realtime Database with user sign-up/login and dynamic menu management.', tech: ['HTML5','CSS3','JavaScript','Firebase Auth','Firebase RTDB'], image: './images/savourykitchen.png', link: 'https://savorykitchen.netlify.app/', status: 'Completed', statusColor: '#22c55e' },
+            { title: 'Shoe Store', subtitle: 'E-Commerce Website', description: 'An e-commerce website with complete cart system, WhatsApp ordering, email notifications, and Google Sign-In authentication.', tech: ['HTML5','CSS3','JavaScript','Firebase','EmailJS','WhatsApp API'], image: './images/shoes.png', link: 'https://fm-shoes.surge.sh', status: 'Completed', statusColor: '#22c55e' }
+        ];
+
+        var STATS = [
+            { number: 3, suffix: '+', label: 'Projects Built' },
+            { number: 1, suffix: '+', label: 'Year Learning' },
+            { number: 15, suffix: '+', label: 'Technologies' },
+            { number: 1000, suffix: '+', label: 'Hours Coded' }
+        ];
+
+        var SOCIAL_LINKS = {
+            github: 'https://github.com/fardeenkhan112',
+            linkedin: 'https://www.linkedin.com/in/fardeen-sharukh/',
+            email: 'mailto:shahidkhan20201977@gmail.com',
+            whatsapp: 'https://wa.me/923248227557?text=Hi%20Fardeen!'
+        };
+
+        function useTypingEffect(strings, ts, ds, pt) {
+            ts = ts || 80; ds = ds || 40; pt = pt || 1800;
+            var ref = useState(''), text = ref[0], setText = ref[1];
+            var ref2 = useState(0), idx = ref2[0], setIdx = ref2[1];
+            var ref3 = useState(false), del = ref3[0], setDel = ref3[1];
+            useEffect(function() {
+                var c = strings[idx];
+                var t = setTimeout(function() {
+                    if (!del) { setText(c.substring(0, text.length + 1)); if (text === c) { setTimeout(function() { setDel(true); }, pt); return; } }
+                    else { setText(c.substring(0, text.length - 1)); if (text === '') { setDel(false); setIdx(function(p) { return (p + 1) % strings.length; }); } }
+                }, del ? ds : ts);
+                return function() { clearTimeout(t); };
+            }, [text, del, idx]);
+            return text;
+        }
+
+        function useScrollY() {
+            var ref = useState(0), y = ref[0], setY = ref[1];
+            useEffect(function() { var h = function() { setY(window.scrollY); }; window.addEventListener('scroll', h, { passive: true }); return function() { window.removeEventListener('scroll', h); }; }, []);
+            return y;
+        }
+
+        function useActive() {
+            var ref = useState('home'), a = ref[0], setA = ref[1];
+            useEffect(function() {
+                var h = function() { var s = NAV_LINKS.map(function(l) { return l.href.slice(1); }); for (var i = s.length - 1; i >= 0; i--) { var el = document.getElementById(s[i]); if (el && el.getBoundingClientRect().top <= 150) { setA(s[i]); break; } } };
+                window.addEventListener('scroll', h, { passive: true }); return function() { window.removeEventListener('scroll', h); };
+            }, []);
+            return a;
+        }
+
+        function showToast(msg, type) {
+            type = type || 'success'; var t = document.getElementById('toast'), inner = document.getElementById('toast-inner'), icon = document.getElementById('toast-icon'), m = document.getElementById('toast-msg');
+            if (!t) return; m.textContent = msg;
+            if (type === 'success') { inner.style.borderLeft = '3px solid #22c55e'; icon.className = 'fa-solid fa-circle-check text-green-400 text-lg'; }
+            else { inner.style.borderLeft = '3px solid #ef4444'; icon.className = 'fa-solid fa-circle-xmark text-red-400 text-lg'; }
+            t.classList.add('show'); setTimeout(function() { t.classList.remove('show'); }, 4000);
+        }
+
+        function sendEmail(params) {
+            return fetch(EMAILJS_API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ service_id: EMAILJS_SERVICE_ID, template_id: EMAILJS_TEMPLATE_ID, user_id: EMAILJS_PUBLIC_KEY, template_params: params }) })
+            .then(function(r) { return r.status === 200 ? { success: true } : r.json().then(function(j) { return { success: false, error: j }; }); })
+            .catch(function(e) { return { success: false, error: e.message }; });
+        }
+
+        function scrollTo(sel) { var el = document.querySelector(sel); if (el) el.scrollIntoView({ behavior: 'smooth' }); }
+
+        function ErrorBoundaryWrap(props) {
+            var ref = useState(false), hasError = ref[0], setHasError = ref[1];
+            var ref2 = useState(null), error = ref2[0], setError = ref2[1];
+            useEffect(function() {
+                var orig = console.error; console.error = function() { orig.apply(console, arguments); if (arguments[0] && typeof arguments[0] === 'object' && arguments[0].stack && arguments[0].stack.indexOf('React') !== -1) { setHasError(true); setError(arguments[0].message); var pl = document.getElementById('preloader'); if (pl) pl.classList.add('hidden'); } };
+                return function() { console.error = orig; };
+            }, []);
+            if (hasError) return html`<div class="error-fallback"><div style="text-align:center;max-width:500px"><i class="fa-solid fa-triangle-exclamation" style="font-size:3rem;color:#ef4444;display:block;margin-bottom:1.5rem"></i><h2 style="font-size:1.5rem;font-weight:700;color:#fff;margin-bottom:.75rem">Something went wrong</h2><pre>${error || 'Unknown error'}</pre><button onClick=${function(){window.location.reload()}} style="background:#0088FF;color:#fff;border:none;padding:.75rem 2rem;border-radius:9999px;cursor:pointer;font-weight:600;margin-top:1.5rem"><i class="fa-solid fa-rotate-right" style="margin-right:.5rem"></i>Reload Page</button></div></div>`;
+            return props.children;
+        }
+
+        function Preloader() { useEffect(function() { setTimeout(function() { var e = document.getElementById('preloader'); if (e) e.classList.add('hidden'); }, 1200); }, []); return null; }
+
+        function Navbar() {
+            var sy = useScrollY(), ac = useActive(), ref = useState(false), mo = ref[0], setMo = ref[1];
+            function go(e, h) { e.preventDefault(); setMo(false); scrollTo(h); }
+            return html`<nav className=${'fixed top-0 left-0 right-0 z-50 transition-all duration-500 ' + (sy > 50 ? 'glass-nav py-3' : 'py-5')}>
+                <div className="max-w-7xl mx-auto px-5 flex items-center justify-between">
+                    <a href="#home" onClick=${function(e){go(e,'#home')}} className="relative group"><span className="text-2xl font-black tracking-tight">F<span className="text-primary">K</span></span><span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span></a>
+                    <div className="hidden md:flex items-center gap-7">
+                        ${NAV_LINKS.map(function(l){return html`<a key=${l.href} href=${l.href} onClick=${function(e){go(e,l.href)}} className=${'nav-link text-sm font-medium '+(ac===l.href.slice(1)?'active text-white':'text-gray-400')}>${l.label}</a>`;})}
+                        <a href="#contact" onClick=${function(e){go(e,'#contact')}} className="btn-primary px-5 py-2 rounded-full text-sm font-semibold">Hire Me</a>
+                    </div>
+                    <button onClick=${function(){setMo(!mo)}} className="md:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5">
+                        <span className=${'w-6 h-0.5 bg-white transition-all duration-300 '+(mo?'rotate-45 translate-y-2':'')}></span>
+                        <span className=${'w-6 h-0.5 bg-white transition-all duration-300 '+(mo?'opacity-0':'')}></span>
+                        <span className=${'w-6 h-0.5 bg-white transition-all duration-300 '+(mo?'-rotate-45 -translate-y-2':'')}></span>
+                    </button>
+                </div>
+                <div className=${'mobile-menu fixed top-0 right-0 w-72 h-full bg-dark-200/95 backdrop-blur-xl border-l border-white/5 md:hidden '+(mo?'open':'')+' z-50'}>
+                    <div className="p-6 pt-20 flex flex-col gap-6">
+                        ${NAV_LINKS.map(function(l){return html`<a key=${l.href} href=${l.href} onClick=${function(e){go(e,l.href)}} className=${'text-lg font-medium transition-colors '+(ac===l.href.slice(1)?'text-primary':'text-gray-400 hover:text-white')}>${l.label}</a>`;})}
+                        <a href="#contact" onClick=${function(e){go(e,'#contact')}} className="btn-primary px-6 py-3 rounded-full text-sm font-semibold text-center mt-4">Hire Me</a>
+                    </div>
+                </div>
+                ${mo && html`<div onClick=${function(){setMo(false)}} className="fixed inset-0 bg-black/50 z-40 md:hidden"></div>`}
+            </nav>`;
+        }
+
+        function Hero() {
+            var typed = useTypingEffect(['Frontend Developer', 'Aspiring Full Stack Developer', 'React Enthusiast', 'Web Enthusiast']);
+            useEffect(function() {
+                gsap.registerPlugin(ScrollTrigger);
+                var tl = gsap.timeline({ delay: 1.3 });
+                tl.from('.hero-badge',{opacity:0,y:20,duration:.6,ease:'power3.out'}).from('.hero-greeting',{opacity:0,y:30,duration:.7,ease:'power3.out'},'-=.3').from('.hero-name',{opacity:0,y:50,duration:.8,ease:'power3.out'},'-=.4').from('.hero-typing',{opacity:0,y:20,duration:.6,ease:'power3.out'},'-=.4').from('.hero-desc',{opacity:0,y:20,duration:.6,ease:'power3.out'},'-=.3').from('.hero-btns > *',{opacity:0,y:20,duration:.5,stagger:.15,ease:'power3.out'},'-=.3').from('.hero-scroll',{opacity:0,duration:.6,ease:'power3.out'},'-=.2');
+            }, []);
+            var particles = []; for (var i = 0; i < 12; i++) { particles.push(html`<div key=${i} className="particle" style=${{left:Math.random()*100+'%',top:Math.random()*100+'%',width:(Math.random()*3+1)+'px',height:(Math.random()*3+1)+'px',animation:'floatSlow '+(4+Math.random()*6)+'s ease-in-out infinite',animationDelay:Math.random()*4+'s',opacity:Math.random()*.25+.08,background:i%3===0?'#a855f7':'#0088FF'}}></div>`); }
+            return html`<section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden dot-grid">
+                <div className="blob blob-1"></div><div className="blob blob-2"></div>
+                <div className="absolute inset-0 pointer-events-none overflow-hidden">${particles}</div>
+                <div className="relative z-10 max-w-5xl mx-auto px-5 text-center pt-24">
+                    <div className="hero-badge inline-flex items-center gap-2 glass-strong rounded-full px-4 py-1.5 mb-6"><span className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span><span className="text-xs font-medium text-gray-400 tracking-wide">Available for Opportunities</span></div>
+                    <p className="hero-greeting text-lg md:text-xl text-gray-400 font-light mb-3">Hello, I'm</p>
+                    <h1 className="hero-name text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight leading-[.95] mb-5"><span className="gradient-text">Fardeen</span><br /><span className="text-white">Khan</span></h1>
+                    <div className="hero-typing text-xl md:text-2xl lg:text-3xl font-light text-gray-300 mb-6 h-10 flex items-center justify-center"><span>${typed}</span><span className="cursor-blink"></span></div>
+                    <p className="hero-desc text-sm md:text-base text-gray-500 max-w-xl mx-auto mb-8 leading-relaxed">Frontend Developer specializing in modern web technologies, with hands-on experience building responsive and user-friendly web applications.</p>
+                    <div className="hero-btns flex flex-wrap items-center justify-center gap-4">
+                        <a href="#projects" onClick=${function(e){e.preventDefault();scrollTo('#projects')}} className="btn-primary px-7 py-3 rounded-full font-semibold text-sm flex items-center gap-2"><i className="fa-solid fa-rocket text-xs"></i> View Projects</a>
+                        <a href="#contact" onClick=${function(e){e.preventDefault();scrollTo('#contact')}} className="btn-outline px-7 py-3 rounded-full font-semibold text-sm flex items-center gap-2"><i className="fa-solid fa-paper-plane text-xs"></i> Contact Me</a>
+                    </div>
+                    <div className="hero-scroll mt-12 flex flex-col items-center gap-2 text-gray-600"><span className="text-[10px] tracking-[3px] uppercase font-medium">Scroll Down</span><div className="w-5 h-8 border border-white/10 rounded-full flex justify-center pt-1.5"><div className="w-1 h-2 bg-primary rounded-full animate-bounce"></div></div></div>
+                </div>
+                <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-dark-300 to-transparent"></div>
+            </section>`;
+        }
+
+        function About() {
+            var sr = useRef(null), cr = useRef(false);
+            useEffect(function() {
+                gsap.registerPlugin(ScrollTrigger);
+                gsap.utils.toArray('.ab-r').forEach(function(el,i){gsap.to(el,{scrollTrigger:{trigger:el,start:'top 88%'},opacity:1,y:0,x:0,scale:1,duration:.8,delay:i*.1,ease:'power3.out'});});
+                ScrollTrigger.create({trigger:sr.current,start:'top 82%',onEnter:function(){if(cr.current)return;cr.current=true;STATS.forEach(function(s){var el=document.getElementById('stat-'+s.label.replace(/\s/g,'-'));if(!el)return;var c=0,step=Math.ceil(s.number/60);var iv=setInterval(function(){c+=step;if(c>=s.number){c=s.number;clearInterval(iv);}el.textContent=c+s.suffix;},25);});}});
+            }, []);
+            return html`<section id="about" className="relative py-14 md:py-16">
+                <div className="max-w-7xl mx-auto px-5">
+                    <div className="ab-r reveal mb-10"><p className="text-xs font-semibold tracking-[4px] uppercase text-primary mb-2">Get To Know Me</p><h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-3">About <span className="gradient-text-blue">Me</span></h2><div className="section-line"></div></div>
+                    <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+                        <div className="ab-r reveal-left relative">
+                            <div className="relative about-image-wrapper max-w-md mx-auto">
+                                <div className="glass-strong rounded-2xl overflow-hidden aspect-[4/5]"><img src="./images/myimg.png" alt="Fardeen Khan" className="w-full h-full object-cover opacity-90" onError=${function(e){e.target.style.display='none'}} /><div className="absolute inset-0 bg-gradient-to-t from-dark-300 via-transparent to-transparent"></div></div>
+                                <div className="absolute -bottom-4 -right-4 md:bottom-6 md:right-4 glass-strong rounded-xl px-4 py-3 float-slow"><div className="flex items-center gap-2"><div className="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center"><i className="fa-solid fa-code text-primary text-sm"></i></div><div><p className="text-xs font-semibold">Frontend Dev</p><p className="text-[10px] text-gray-500">Always Learning</p></div></div></div>
+                                <div className="absolute -top-3 -left-3 w-16 h-16 border-t-2 border-l-2 border-primary/30 rounded-tl-2xl"></div>
+                                <div className="absolute -bottom-3 -right-3 w-16 h-16 border-b-2 border-r-2 border-primary/30 rounded-br-2xl"></div>
+                            </div>
+                        </div>
+                        <div className="ab-r reveal-right text-center lg:text-left">
+                            <div className="space-y-4 text-gray-400 text-sm md:text-[15px] leading-relaxed max-w-lg mx-auto lg:mx-0">
+                                <p>Frontend Developer specializing in <span className="text-white font-medium">modern web technologies</span>, with hands-on experience building <span className="text-white">responsive and user-friendly</span> web applications.</p>
+                                <p>Skilled in <span className="text-white font-medium">HTML, CSS, JavaScript, TypeScript, React.js, Tailwind CSS, Bootstrap, and Firebase</span>. Currently expanding my expertise in advanced React concepts and backend development to become a <span className="text-primary font-medium">Full Stack Developer</span>.</p>
+                                <p>Passionate about creating <span className="text-white">clean, efficient, and scalable solutions</span> while continuously learning and improving my technical skills. Strong problem-solving mindset, adaptability, and commitment to delivering high-quality work make me a valuable addition to any development team.</p>
+                                <div className="flex flex-col gap-1.5 pt-2">
+                                    <a href="https://fardeen-khan.netlify.app/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-primary hover:text-white transition-colors text-sm font-medium"><i className="fa-solid fa-globe text-xs"></i> fardeen-khan.netlify.app</a>
+                                    <a href="https://github.com/fardeenkhan112" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-primary hover:text-white transition-colors text-sm font-medium"><i className="fa-brands fa-github text-xs"></i> github.com/fardeenkhan112</a>
+                                </div>
+                            </div>
+                            <div className="ab-r reveal-right mt-6 flex items-center justify-center lg:justify-start gap-3 text-sm"><div className="timeline-dot"></div><div><p className="text-white font-medium">SMIT Diploma</p><p className="text-xs text-gray-500">Modern Web & App Development</p></div></div>
+                        </div>
+                    </div>
+                    <div ref=${sr} className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-12">
+                        ${STATS.map(function(s){return html`<div key=${s.label} className="ab-r reveal-scale stat-card glass rounded-xl p-5 text-center"><p id=${'stat-'+s.label.replace(/\s/g,'-')} className="text-2xl md:text-3xl font-bold gradient-text-blue mb-1">0${s.suffix}</p><p className="text-xs text-gray-500 font-medium">${s.label}</p></div>`;})}
+                    </div>
+                </div>
+            </section>`;
+        }
+
+        function Skills() {
+            useEffect(function() {
+                gsap.registerPlugin(ScrollTrigger);
+                gsap.utils.toArray('.sk-r').forEach(function(el,i){gsap.to(el,{scrollTrigger:{trigger:el,start:'top 90%'},opacity:1,y:0,duration:.6,delay:i*.04,ease:'power3.out'});});
+                ScrollTrigger.create({trigger:'#skills-grid',start:'top 78%',onEnter:function(){document.querySelectorAll('.progress-fill').forEach(function(b){setTimeout(function(){b.style.width=b.dataset.width+'%';},200);});}});
+            }, []);
+            return html`<section id="skills" className="relative py-14 md:py-16">
+                <div className="blob blob-3"></div>
+                <div className="max-w-7xl mx-auto px-5 relative z-10">
+                    <div className="sk-r reveal text-center mb-10"><p className="text-xs font-semibold tracking-[4px] uppercase text-primary mb-2">What I Know</p><h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-3">My <span className="gradient-text-blue">Skills</span></h2><div className="section-line mx-auto"></div><p className="text-gray-500 text-sm mt-3 max-w-md mx-auto">Technologies and tools I've learned — and still growing every day.</p></div>
+                    <div id="skills-grid" className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+                        ${SKILLS.map(function(s){return html`<div key=${s.name} className="sk-r reveal skill-card glass rounded-xl p-4 relative overflow-hidden group">
+                            ${s.learning && html`<span className="absolute top-3 right-3 text-[9px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">Learning</span>`}
+                            <div className="skill-icon w-10 h-10 rounded-lg flex items-center justify-center mb-3" style=${{background:s.color+'15'}}><i className=${s.icon+' text-lg'} style=${{color:s.color}}></i></div>
+                            <h3 className="text-sm font-semibold mb-2">${s.name}</h3>
+                            <div className="progress-bar"><div className="progress-fill" data-width=${s.level} style=${{background:'linear-gradient(90deg, '+s.color+', '+s.color+'88)'}}></div></div>
+                            <p className="text-[10px] text-gray-600 mt-1 text-right font-medium">${s.level}%</p>
+                        </div>`;})}
+                    </div>
+                </div>
+            </section>`;
+        }
+
+        function Projects() {
+            useEffect(function() {
+                gsap.registerPlugin(ScrollTrigger);
+                gsap.utils.toArray('.pj-r').forEach(function(el,i){gsap.to(el,{scrollTrigger:{trigger:el,start:'top 88%'},opacity:1,y:0,duration:.8,delay:i*.12,ease:'power3.out'});});
+            }, []);
+            return html`<section id="projects" className="relative py-14 md:py-16">
+                <div className="max-w-7xl mx-auto px-5">
+                    <div className="pj-r reveal text-center mb-10"><p className="text-xs font-semibold tracking-[4px] uppercase text-primary mb-2">My Work</p><h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-3">Featured <span className="gradient-text-blue">Projects</span></h2><div className="section-line mx-auto"></div><p className="text-gray-500 text-sm mt-3 max-w-md mx-auto">Hands-on projects demonstrating frontend development, Firebase integration, and modern web patterns.</p></div>
+                    <div className="grid md:grid-cols-2 gap-5">
+                        ${PROJECTS.map(function(p){return html`<div key=${p.title} className="pj-r reveal project-card glass rounded-2xl overflow-hidden group">
+                            <div className="project-img-wrap relative h-52 md:h-60">
+                                <img src=${p.image} alt=${p.title} className="project-img" onError=${function(e){e.target.style.display='none'}} />
+                                <div className="project-overlay absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex items-end p-5">
+                                    <a href=${p.link} target="_blank" rel="noopener noreferrer" className="btn-primary px-5 py-2.5 rounded-full text-xs font-semibold flex items-center gap-2"><i className="fa-solid fa-arrow-up-right-from-square"></i> View Project</a>
+                                </div>
+                                <span className="absolute top-3 right-3 text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full badge-glow" style=${{background:p.statusColor+'20',color:p.statusColor,border:'1px solid '+p.statusColor+'30',zIndex:3}}>${p.status}</span>
+                            </div>
+                            <div className="p-5 md:p-6">
+                                <p className="text-[10px] font-semibold tracking-[3px] uppercase text-gray-500 mb-1.5">${p.subtitle}</p>
+                                <h3 className="text-lg md:text-xl font-bold mb-2 tracking-tight">${p.title}</h3>
+                                <p className="text-gray-400 text-sm leading-relaxed mb-4">${p.description}</p>
+                                <div className="flex flex-wrap gap-1.5">${p.tech.map(function(t){return html`<span key=${t} className="tech-tag text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-md">${t}</span>`;})}</div>
+                            </div>
+                        </div>`;})}
+                    </div>
+                    <div className="pj-r reveal text-center mt-8">
+                        <div className="inline-flex items-center gap-2 glass-strong rounded-full px-4 py-2"><i className="fa-solid fa-wand-magic-sparkles text-primary text-xs"></i><span className="text-xs text-gray-400 font-medium">More projects coming as I learn Redux & Python</span></div>
+                    </div>
+                </div>
+            </section>`;
+        }
+
+        function Contact() {
+            var ref = useState({name:'',email:'',subject:'',message:''}), form = ref[0], setForm = ref[1];
+            var ref2 = useState(false), sending = ref2[0], setSending = ref2[1];
+            var ref3 = useState({}), errors = ref3[0], setErrors = ref3[1];
+            useEffect(function(){gsap.registerPlugin(ScrollTrigger);gsap.utils.toArray('.ct-r').forEach(function(el,i){gsap.to(el,{scrollTrigger:{trigger:el,start:'top 88%'},opacity:1,y:0,duration:.7,delay:i*.08,ease:'power3.out'});});},[]);
+            function validate(){var e={};if(!form.name.trim())e.name='Name is required';if(!form.email.trim())e.email='Email is required';else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))e.email='Invalid email format';if(!form.subject.trim())e.subject='Subject is required';if(!form.message.trim())e.message='Message is required';else if(form.message.trim().length<10)e.message='Min 10 characters';setErrors(e);return Object.keys(e).length===0;}
+            function ch(f){return function(e){var n={};for(var k in form)n[k]=form[k];n[f]=e.target.value;setForm(n);if(errors[f]){var ne={};for(var k2 in errors)ne[k2]=errors[k2];ne[f]='';setErrors(ne);}};}
+            function handleSubmit(e){e.preventDefault();if(!validate())return;setSending(true);sendEmail({from_name:form.name,from_email:form.email,subject:form.subject,message:form.message,to_name:'Fardeen Khan'}).then(function(r){if(r.success){showToast("Message sent! I'll get back to you soon.",'success');setForm({name:'',email:'',subject:'',message:''});}else{showToast('Failed to send. Try again or contact me directly.','error');}setSending(false);});}
+            function ic(f){return 'form-input w-full rounded-xl px-3.5 py-2.5 text-sm '+(errors[f]?'border-red-500/50':'');}
+            var methods=[
+                {icon:'fa-solid fa-envelope',label:'Email',value:'shahidkhan20201977@gmail.com',href:'mailto:shahidkhan20201977@gmail.com',color:'#0088FF'},
+                {icon:'fa-brands fa-github',label:'GitHub',value:'github.com/fardeenkhan112',href:'https://github.com/fardeenkhan112',color:'#ffffff'},
+                {icon:'fa-brands fa-linkedin',label:'LinkedIn',value:'Fardeen Sharukh',href:'https://www.linkedin.com/in/fardeen-sharukh/',color:'#0A66C2'},
+                {icon:'fa-brands fa-whatsapp',label:'WhatsApp',value:'0324-8227557',href:'https://wa.me/923248227557?text=Hi%20Fardeen!',color:'#22c55e'}
+            ];
+            return html`<section id="contact" className="relative py-14 md:py-16">
+                <div className="max-w-5xl mx-auto px-5">
+                    <div className="ct-r reveal text-center mb-10"><p className="text-xs font-semibold tracking-[4px] uppercase text-primary mb-2">Let's Connect</p><h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-3">Get In <span className="gradient-text-blue">Touch</span></h2><div className="section-line mx-auto"></div><p className="text-gray-500 text-sm mt-3 max-w-md mx-auto">Open to new opportunities, collaborations, or a friendly chat about web development.</p></div>
+                    <div className="contact-grid">
+                        <div className="ct-r reveal glass-strong rounded-2xl p-5 md:p-6 flex flex-col overflow-hidden">
+                            <div className="flex items-center gap-3 mb-5"><div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0"><i className="fa-solid fa-link text-primary text-sm"></i></div><div><h3 className="text-base font-bold">Reach Me Directly</h3><p className="text-[10px] text-gray-500">Click to connect instantly</p></div></div>
+                            <div className="space-y-3 flex-1">${methods.map(function(m){return html`<a key=${m.label} href=${m.href} target="_blank" rel="noopener noreferrer" className="contact-link flex items-center gap-3.5 glass rounded-xl p-3.5 block"><div className="contact-icon w-11 h-11 rounded-xl flex items-center justify-center border border-white/5 flex-shrink-0" style=${{background:m.color+'10'}}><i className=${m.icon+' text-base'} style=${{color:m.color}}></i></div><div className="min-w-0 flex-1"><p className="text-[10px] text-gray-500 font-semibold tracking-wider uppercase mb-0.5">${m.label}</p><p className="text-sm text-white font-medium truncate">${m.value}</p></div><i className="fa-solid fa-arrow-up-right-from-square text-gray-600 text-[10px] flex-shrink-0"></i></a>`;})}</div>
+                            <div className="mt-4 pt-4 border-t border-white/5"><div className="flex items-center gap-3 mb-2"><i className="fa-solid fa-location-dot text-primary text-xs"></i><p className="text-xs text-gray-500">Based in Pakistan</p></div><div className="flex items-center gap-3"><i className="fa-solid fa-clock text-primary text-xs"></i><p className="text-xs text-gray-500">Replies within 24 hours</p></div></div>
+                        </div>
+                        <div className="ct-r reveal glass-strong rounded-2xl p-5 md:p-6 flex flex-col overflow-hidden">
+                            <div className="flex items-center gap-3 mb-5"><div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0"><i className="fa-solid fa-paper-plane text-primary text-sm"></i></div><div><h3 className="text-base font-bold">Send a Message</h3><p className="text-[10px] text-gray-500">Fill the form and I'll respond via email</p></div></div>
+                            <form onSubmit=${handleSubmit} className="flex-1 flex flex-col min-w-0">
+                                <div className="mb-3"><label className="form-label block mb-1">Your Name</label><input type="text" placeholder="e.g. Ahmed Khan" value=${form.name} onChange=${ch('name')} className=${ic('name')} />${errors.name && html`<p className="text-red-400 text-[10px] mt-0.5"><i className="fa-solid fa-circle-exclamation text-[8px]"></i> ${errors.name}</p>`}</div>
+                                <div className="mb-3"><label className="form-label block mb-1">Your Email</label><input type="email" placeholder="e.g. ahmed@example.com" value=${form.email} onChange=${ch('email')} className=${ic('email')} />${errors.email && html`<p className="text-red-400 text-[10px] mt-0.5"><i className="fa-solid fa-circle-exclamation text-[8px]"></i> ${errors.email}</p>`}</div>
+                                <div className="mb-3"><label className="form-label block mb-1">Subject</label><input type="text" placeholder="e.g. Project Collaboration" value=${form.subject} onChange=${ch('subject')} className=${ic('subject')} />${errors.subject && html`<p className="text-red-400 text-[10px] mt-0.5"><i className="fa-solid fa-circle-exclamation text-[8px]"></i> ${errors.subject}</p>`}</div>
+                                <div className="mb-4 flex-1 flex flex-col min-w-0"><label className="form-label block mb-1">Message</label><textarea rows="3" placeholder="Write your message here..." value=${form.message} onChange=${ch('message')} className=${ic('message')+' resize-none flex-1 min-w-0'}></textarea>${errors.message && html`<p className="text-red-400 text-[10px] mt-0.5"><i className="fa-solid fa-circle-exclamation text-[8px]"></i> ${errors.message}</p>`}</div>
+                                <button type="submit" disabled=${sending} className="btn-primary w-full py-3 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 flex-shrink-0">${sending?html`<span className="spinner"></span> Sending...`:html`<i className="fa-solid fa-paper-plane text-xs"></i> Send Message`}</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>`;
+        }
+
+        function Footer() {
+            return html`<footer className="relative border-t border-white/5 py-6">
+                <div className="max-w-7xl mx-auto px-5">
+                    <div className="flex flex-col md:flex-row items-center justify-between gap-3">
+                        <div className="flex items-center gap-2"><span className="text-lg font-black">F<span className="text-primary">K</span></span><span className="text-gray-600 text-xs">|</span><span className="text-xs text-gray-500">Frontend Developer</span></div>
+                        <p className="text-xs text-gray-600">© 2025 <span className="footer-name font-bold">Fardeen Khan</span>. Built with <span className="text-primary">❤</span> and ☕</p>
+                        <div className="flex items-center gap-4">
+                            <a href=${SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-white transition-colors"><i className="fa-brands fa-github"></i></a>
+                            <a href=${SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-white transition-colors"><i className="fa-brands fa-linkedin"></i></a>
+                            <a href=${SOCIAL_LINKS.email} className="text-gray-500 hover:text-white transition-colors"><i className="fa-solid fa-envelope"></i></a>
+                            <a href=${SOCIAL_LINKS.whatsapp} target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-white transition-colors"><i className="fa-brands fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </footer>`;
+        }
+
+        function BackToTop() {
+            var sy = useScrollY();
+            return html`<button onClick=${function(){window.scrollTo({top:0,behavior:'smooth'})}} className=${'back-top fixed bottom-6 right-6 w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center z-40 shadow-lg '+(sy>500?'visible':'')} aria-label="Back to top"><i className="fa-solid fa-arrow-up text-sm"></i></button>`;
+        }
+
+        function App() {
+            return html`<${Fragment}><${Preloader} /><${Navbar} /><${Hero} /><${About} /><${Skills} /><${Projects} /><${Contact} /><${Footer} /><${BackToTop} /><//>`;
+        }
+
+        try { ReactDOM.createRoot(document.getElementById('root')).render(html`<${ErrorBoundaryWrap}><${App} /><//>`); }
+        catch(err) { console.error('Render Error:',err); var pl=document.getElementById('preloader'); if(pl)pl.classList.add('hidden'); document.getElementById('root').innerHTML='<div style="display:flex;align-items:center;justify-content:center;min-height:100vh;padding:2rem;text-align:center"><div><p style="color:#ef4444;font-size:1.2rem;margin-bottom:1rem">Error: '+err.message+'</p><button onclick="location.reload()" style="background:#0088FF;color:#fff;border:none;padding:.75rem 2rem;border-radius:9999px;cursor:pointer;font-weight:600">Reload</button></div></div>'; }
+    })();
+    </script>
+</body>
+</html>
