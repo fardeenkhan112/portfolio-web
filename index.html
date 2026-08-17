@@ -3,8 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Fardeen Khan | Frontend Developer</title>
-    <meta name="description" content="Frontend Developer specializing in modern web technologies, with hands-on experience building responsive and user-friendly web applications. Skilled in HTML, CSS, JavaScript, TypeScript, React.js, Tailwind CSS, Bootstrap, and Firebase.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%230088FF'/%3E%3Cstop offset='100%25' style='stop-color:%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='20' fill='url(%23g)'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='48' font-weight='900' fill='white' text-anchor='middle'%3EFK%3C/text%3E%3C/svg%3E">
+    <title>Fardeen Khan | Frontend Developer & Junior Full Stack Developer</title>
+    <meta name="description" content="Frontend Developer and Junior Full Stack Developer skilled in React, JavaScript, Node.js, Express.js, MongoDB, and modern web technologies. Building responsive and scalable web applications.">
+    <meta property="og:title" content="Fardeen Khan | Frontend Developer & Junior Full Stack Developer">
+    <meta property="og:description" content="Frontend Developer and Junior Full Stack Developer skilled in React, JavaScript, Node.js, Express.js, MongoDB, and modern web technologies.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Fardeen Khan | Frontend Developer & Junior Full Stack Developer">
+    <meta name="twitter:description" content="Frontend Developer and Junior Full Stack Developer skilled in React, JavaScript, Node.js, Express.js, MongoDB, and modern web technologies.">
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -25,70 +32,90 @@
 
     <style>
         html,body{overflow-x:hidden;scrollbar-gutter:stable}
-        *{margin:0;padding:0;box-sizing:border-box}
-        body{font-family:'Inter',sans-serif;background:#050505;color:#fff}
-        ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#050505}::-webkit-scrollbar-thumb{background:#0088FF;border-radius:10px}
-        .preloader{position:fixed;inset:0;z-index:9999;background:#050505;display:flex;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
-        .preloader.hidden{opacity:0;visibility:hidden;pointer-events:none}
-        .loader-ring{width:50px;height:50px;border:3px solid rgba(0,136,255,.15);border-top-color:#0088FF;border-radius:50%;animation:spin .8s linear infinite}
-        @keyframes spin{to{transform:rotate(360deg)}}
-        .blob{position:absolute;border-radius:50%;filter:blur(120px);opacity:.08;pointer-events:none}
-        .blob-1{width:400px;height:400px;background:#0088FF;top:5%;left:5%;animation:bm1 10s ease-in-out infinite}
-        .blob-2{width:300px;height:300px;background:#a855f7;top:50%;right:5%;animation:bm2 12s ease-in-out infinite}
-        .blob-3{width:250px;height:250px;background:#0088FF;bottom:5%;left:35%;animation:bm3 14s ease-in-out infinite}
-        @keyframes bm1{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-30px) scale(1.1)}66%{transform:translate(-20px,20px) scale(.9)}}
-        @keyframes bm2{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(-20px,30px) scale(.9)}66%{transform:translate(30px,-20px) scale(1.1)}}
-        @keyframes bm3{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(15px,20px) scale(1.05)}66%{transform:translate(-30px,-15px) scale(.95)}}
-        .dot-grid{background-image:radial-gradient(rgba(255,255,255,.03) 1px,transparent 1px);background-size:28px 28px}
-        .glass{background:rgba(255,255,255,.03);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.06)}
-        .glass-strong{background:rgba(255,255,255,.04);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.07)}
-        .glass-nav{background:rgba(5,5,5,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.05)}
-        .gradient-text{background:linear-gradient(135deg,#fff 0%,#0088FF 60%,#a855f7 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-        .gradient-text-blue{background:linear-gradient(135deg,#0088FF,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-        .footer-name{background:linear-gradient(135deg,#0088FF,#a855f7,#0088FF);background-size:200% 200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:nameGlow 3s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(0,136,255,.4))}
-        @keyframes nameGlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-        .cursor-blink{display:inline-block;width:3px;height:.9em;background:#0088FF;margin-left:2px;vertical-align:text-bottom;animation:cb .7s step-end infinite}
-        @keyframes cb{0%,100%{opacity:1}50%{opacity:0}}
-        .nav-link{position:relative;transition:color .3s}.nav-link::after{content:'';position:absolute;bottom:-4px;left:50%;width:0;height:2px;background:#0088FF;transition:all .3s;transform:translateX(-50%);border-radius:2px}.nav-link:hover::after,.nav-link.active::after{width:100%}.nav-link:hover,.nav-link.active{color:#fff}
-        .skill-card{transition:all .4s cubic-bezier(.16,1,.3,1)}.skill-card:hover{transform:translateY(-6px);border-color:rgba(0,136,255,.25);box-shadow:0 20px 40px rgba(0,0,0,.3)}.skill-card:hover .skill-icon{transform:scale(1.1) rotate(-5deg)}.skill-icon{transition:transform .4s cubic-bezier(.16,1,.3,1)}
-        .progress-bar{height:4px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden}.progress-fill{height:100%;border-radius:4px;transition:width 1.5s cubic-bezier(.16,1,.3,1);width:0}
-        .project-card{transition:all .5s cubic-bezier(.16,1,.3,1)}.project-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,.3)}.project-card:hover .project-img{transform:scale(1.05)}.project-img{transition:transform .7s cubic-bezier(.16,1,.3,1)}
-        .project-overlay{opacity:0;transition:all .5s}
-        .project-card:hover .project-overlay{opacity:1}
-        .stat-card{transition:all .3s}.stat-card:hover{transform:translateY(-3px);border-color:rgba(0,136,255,.15)}
-        .reveal{opacity:0;transform:translateY(40px)}.reveal-left{opacity:0;transform:translateX(-40px)}.reveal-right{opacity:0;transform:translateX(40px)}.reveal-scale{opacity:0;transform:scale(.92)}
-        .section-line{width:50px;height:3px;background:linear-gradient(90deg,#0088FF,#a855f7);border-radius:3px}
-        .badge-glow{box-shadow:0 0 10px rgba(0,136,255,.2)}
-        .btn-primary{background:#0088FF;color:#fff;transition:all .3s;position:relative;overflow:hidden}.btn-primary:hover:not(:disabled){background:#fff;color:#000;transform:translateY(-2px)}.btn-primary:disabled{opacity:.6;cursor:not-allowed}.btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,.1),transparent);transform:translateX(-100%);transition:transform .5s}.btn-primary:hover:not(:disabled)::before{transform:translateX(100%)}
-        .btn-outline{border:1px solid rgba(255,255,255,.15);color:#fff;transition:all .3s}.btn-outline:hover{border-color:#0088FF;color:#0088FF;background:rgba(0,136,255,.05);transform:translateY(-2px)}
-        .back-top{opacity:0;visibility:hidden;transition:all .3s}.back-top.visible{opacity:1;visibility:visible}.back-top:hover{transform:translateY(-3px)}
-        .mobile-menu{transform:translateX(100%);transition:transform .4s cubic-bezier(.16,1,.3,1)}.mobile-menu.open{transform:translateX(0)}
-        .tech-tag{background:rgba(0,136,255,.08);border:1px solid rgba(0,136,255,.12);color:#7dd3fc;transition:all .2s}.tech-tag:hover{background:rgba(0,136,255,.15);border-color:rgba(0,136,255,.25)}
-        .float-slow{animation:floatSlow 6s ease-in-out infinite}@keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
-        .contact-link{transition:all .3s}.contact-link:hover{transform:translateX(6px);border-color:rgba(255,255,255,.1)}.contact-link:hover .contact-icon{background:#0088FF;color:#fff;border-color:#0088FF}.contact-icon{transition:all .3s}
-        .timeline-dot{width:12px;height:12px;background:#0088FF;border-radius:50%;box-shadow:0 0 10px rgba(0,136,255,.3)}
-        .particle{position:absolute;border-radius:50%;opacity:0;pointer-events:none}
-        .form-input{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);color:#fff;transition:all .3s;outline:none;min-width:0}.form-input:focus{border-color:#0088FF;box-shadow:0 0 0 3px rgba(0,136,255,.08);background:rgba(255,255,255,.04)}.form-input::placeholder{color:#4b5563}
-        .form-label{color:#9ca3af;font-size:11px;font-weight:500;letter-spacing:.5px}
-        .toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(100px);z-index:9999;transition:all .4s cubic-bezier(.16,1,.3,1);opacity:0;pointer-events:none}.toast.show{transform:translateX(-50%) translateY(0);opacity:1;pointer-events:auto}
-        .spinner{width:18px;height:18px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;display:inline-block}
-        .contact-grid{display:grid;grid-template-columns:1fr;gap:1.25rem}@media(min-width:768px){.contact-grid{grid-template-columns:1fr 1fr}}
-        .error-fallback{position:fixed;inset:0;z-index:99999;background:#050505;display:flex;align-items:center;justify-content:center;padding:2rem}
-        .error-fallback pre{background:rgba(255,255,255,.05);padding:1.5rem;border-radius:1rem;overflow:auto;max-width:600px;max-height:50vh;font-size:11px;color:#ef4444;border:1px solid rgba(239,68,68,.2);text-align:left;white-space:pre-wrap;word-break:break-all}
-        .project-img-wrap{position:relative;background:linear-gradient(135deg,#0a0a0a,#111,#0d1117);overflow:hidden}
-        .project-img-wrap::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,136,255,.03) 0%,transparent 70%);z-index:1;pointer-events:none}
-        .project-img-wrap img{position:relative;z-index:0;width:100%;height:100%;object-fit:contain;object-position:center top;padding:0.75rem}
-        .project-img-wrap .project-overlay{z-index:2}
-        @media(max-width:374px){.hero-name{font-size:2.6rem!important;line-height:1!important}.hero-typing{font-size:.95rem!important}.hero-btns{flex-direction:column;width:100%}.hero-btns a{width:100%;justify-content:center}.blob,.particle{display:none!important}.stat-card{padding:.6rem!important}.stat-card p:first-child{font-size:1.4rem!important}.skill-card{padding:.75rem!important}.skill-icon{width:2.2rem!important;height:2.2rem!important;min-width:2.2rem!important}.skill-icon i{font-size:.8rem!important}.skill-card h3{font-size:.68rem!important}.project-card h3{font-size:1rem!important}.contact-link{padding:.65rem!important}.contact-icon{width:2.4rem!important;height:2.4rem!important;min-width:2.4rem!important}.form-input{padding:.5rem .6rem!important;font-size:.75rem!important}}
-        @media(min-width:375px) and (max-width:479px){.hero-name{font-size:3rem!important}.hero-typing{font-size:1.1rem!important}.skill-card{padding:.9rem!important}.contact-link{padding:.75rem!important}}
-        @media(min-width:480px) and (max-width:639px){.hero-name{font-size:3.6rem!important}.hero-typing{font-size:1.25rem!important}}
-        @media(min-width:640px) and (max-width:767px){.hero-name{font-size:4.5rem!important}.hero-typing{font-size:1.5rem!important}#skills-grid{grid-template-columns:repeat(3,1fr)!important}}
-        @media(min-width:768px) and (max-width:1023px){.hero-name{font-size:5.5rem!important}.about-image-wrapper{max-width:360px!important}}
-        @media(min-width:1024px) and (max-width:1279px){.about-image-wrapper{max-width:400px!important}}
-        @media(hover:none) and (pointer:coarse){.project-overlay{opacity:1!important}}
-        @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.blob,.particle{display:none!important}.cursor-blink{animation:none!important;opacity:1!important}}
-        @supports(padding:env(safe-area-inset-bottom)){.back-top{bottom:calc(1.5rem + env(safe-area-inset-bottom))!important}.toast{bottom:calc(1.5rem + env(safe-area-inset-bottom))!important}}
-        @media(max-height:500px) and (orientation:landscape){#home{min-height:auto!important;padding-top:5rem!important;padding-bottom:2rem!important}.hero-scroll{display:none!important}.hero-badge{margin-bottom:.3rem!important}.hero-greeting{margin-bottom:.15rem!important}.hero-name{margin-bottom:.15rem!important}.hero-typing{margin-bottom:.3rem!important;height:auto!important}.hero-desc{margin-bottom:.5rem!important}}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#050505;color:#fff}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#050505}::-webkit-scrollbar-thumb{background:#0088FF;border-radius:10px}
+.preloader{position:fixed;inset:0;z-index:9999;background:#050505;display:flex;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
+.preloader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loader-ring{width:50px;height:50px;border:3px solid rgba(0,136,255,.15);border-top-color:#0088FF;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.blob{position:absolute;border-radius:50%;filter:blur(120px);opacity:.08;pointer-events:none}
+.blob-1{width:400px;height:400px;background:#0088FF;top:5%;left:5%;animation:bm1 10s ease-in-out infinite}
+.blob-2{width:300px;height:300px;background:#a855f7;top:50%;right:5%;animation:bm2 12s ease-in-out infinite}
+.blob-3{width:250px;height:250px;background:#0088FF;bottom:5%;left:35%;animation:bm3 14s ease-in-out infinite}
+@keyframes bm1{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-30px) scale(1.1)}66%{transform:translate(-20px,20px) scale(.9)}}
+@keyframes bm2{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(-20px,30px) scale(.9)}66%{transform:translate(30px,-20px) scale(1.1)}}
+@keyframes bm3{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(15px,20px) scale(1.05)}66%{transform:translate(-30px,-15px) scale(.95)}}
+.dot-grid{background-image:radial-gradient(rgba(255,255,255,.03) 1px,transparent 1px);background-size:28px 28px}
+.glass{background:rgba(255,255,255,.03);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.06)}
+.glass-strong{background:rgba(255,255,255,.04);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.07)}
+.glass-nav{background:rgba(5,5,5,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.05)}
+.gradient-text{background:linear-gradient(135deg,#fff 0%,#0088FF 60%,#a855f7 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.gradient-text-blue{background:linear-gradient(135deg,#0088FF,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.footer-name{background:linear-gradient(135deg,#0088FF,#a855f7,#0088FF);background-size:200% 200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:nameGlow 3s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(0,136,255,.4))}
+@keyframes nameGlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.cursor-blink{display:inline-block;width:3px;height:.9em;background:#0088FF;margin-left:2px;vertical-align:text-bottom;animation:cb .7s step-end infinite}
+@keyframes cb{0%,100%{opacity:1}50%{opacity:0}}
+.nav-link{position:relative;transition:color .3s}.nav-link::after{content:'';position:absolute;bottom:-4px;left:50%;width:0;height:2px;background:#0088FF;transition:all .3s;transform:translateX(-50%);border-radius:2px}.nav-link:hover::after,.nav-link.active::after{width:100%}.nav-link:hover,.nav-link.active{color:#fff}
+.skill-category{transition:all .4s cubic-bezier(.16,1,.3,1)}.skill-category:hover{transform:translateY(-6px);border-color:rgba(0,136,255,.25);box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.skill-item{transition:all .3s}.skill-item:hover{transform:scale(1.08)}
+.project-card{transition:all .5s cubic-bezier(.16,1,.3,1)}.project-card:hover{transform:translateY(-6px);box-shadow:0 25px 50px rgba(0,0,0,.4)}.project-card:hover .project-img{transform:scale(1.04)}.project-img{transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.project-overlay{opacity:0;transition:all .5s}
+.project-card:hover .project-overlay{opacity:1}
+.stat-card{transition:all .3s}.stat-card:hover{transform:translateY(-3px);border-color:rgba(0,136,255,.15)}
+.reveal{opacity:0;transform:translateY(40px)}.reveal-left{opacity:0;transform:translateX(-40px)}.reveal-right{opacity:0;transform:translateX(40px)}.reveal-scale{opacity:0;transform:scale(.92)}
+.section-line{width:50px;height:3px;background:linear-gradient(90deg,#0088FF,#a855f7);border-radius:3px}
+.badge-glow{box-shadow:0 0 10px rgba(0,136,255,.2)}
+.btn-primary{background:#0088FF;color:#fff;transition:all .3s;position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center}.btn-primary:hover:not(:disabled){background:#fff;color:#000;transform:translateY(-2px)}.btn-primary:disabled{opacity:.6;cursor:not-allowed}.btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,.1),transparent);transform:translateX(-100%);transition:transform .5s}.btn-primary:hover:not(:disabled)::before{transform:translateX(100%)}
+.btn-outline{border:1px solid rgba(255,255,255,.15);color:#fff;transition:all .3s;display:inline-flex;align-items:center;justify-content:center}.btn-outline:hover{border-color:#0088FF;color:#0088FF;background:rgba(0,136,255,.05);transform:translateY(-2px)}
+.btn-sm{padding:.5rem 1rem;font-size:.7rem;border-radius:.625rem;gap:.375rem}
+.btn-md{padding:.625rem 1.25rem;font-size:.75rem;border-radius:.75rem;gap:.5rem}
+.back-top{opacity:0;visibility:hidden;transition:all .3s}.back-top.visible{opacity:1;visibility:visible}.back-top:hover{transform:translateY(-3px)}
+.mobile-menu{transform:translateX(100%);transition:transform .4s cubic-bezier(.16,1,.3,1)}.mobile-menu.open{transform:translateX(0)}
+.tech-tag{background:rgba(0,136,255,.08);border:1px solid rgba(0,136,255,.12);color:#7dd3fc;transition:all .2s;white-space:nowrap}.tech-tag:hover{background:rgba(0,136,255,.15);border-color:rgba(0,136,255,.25)}
+.float-slow{animation:floatSlow 6s ease-in-out infinite}@keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+.contact-link{transition:all .3s}.contact-link:hover{transform:translateX(6px);border-color:rgba(255,255,255,.1)}.contact-link:hover .contact-icon{background:#0088FF;color:#fff;border-color:#0088FF}.contact-icon{transition:all .3s}
+.timeline-dot{width:12px;height:12px;background:#0088FF;border-radius:50%;box-shadow:0 0 10px rgba(0,136,255,.3)}
+.particle{position:absolute;border-radius:50%;opacity:0;pointer-events:none}
+.form-input{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);color:#fff;transition:all .3s;outline:none;min-width:0;width:100%}.form-input:focus{border-color:#0088FF;box-shadow:0 0 0 3px rgba(0,136,255,.08);background:rgba(255,255,255,.04)}.form-input::placeholder{color:#4b5563}
+.form-label{color:#9ca3af;font-size:11px;font-weight:500;letter-spacing:.5px}
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(100px);z-index:9999;transition:all .4s cubic-bezier(.16,1,.3,1);opacity:0;pointer-events:none}.toast.show{transform:translateX(-50%) translateY(0);opacity:1;pointer-events:auto}
+.spinner{width:18px;height:18px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;display:inline-block}
+.contact-grid{display:grid;grid-template-columns:1fr;gap:1.25rem}@media(min-width:768px){.contact-grid{grid-template-columns:1fr 1fr}}
+.error-fallback{position:fixed;inset:0;z-index:99999;background:#050505;display:flex;align-items:center;justify-content:center;padding:2rem}
+.error-fallback pre{background:rgba(255,255,255,.05);padding:1.5rem;border-radius:1rem;overflow:auto;max-width:600px;max-height:50vh;font-size:11px;color:#ef4444;border:1px solid rgba(239,68,68,.2);text-align:left;white-space:pre-wrap;word-break:break-all}
+.project-img-wrap{position:relative;background:linear-gradient(135deg,#080808,#0d0d0d,#0a0a0f);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.project-img-wrap::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,136,255,.04) 0%,transparent 70%);z-index:1;pointer-events:none}
+.project-img-wrap img{position:relative;z-index:0;width:100%;height:100%;object-fit:contain;object-position:center top;padding:.75rem}
+.project-img-wrap .project-overlay{z-index:2}
+.img-fallback{position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;background:linear-gradient(135deg,rgba(0,136,255,.05),rgba(168,85,247,.05))}
+.img-fallback i{font-size:2rem;color:rgba(255,255,255,.08)}
+.img-fallback span{font-size:.65rem;color:rgba(255,255,255,.1);font-weight:500;letter-spacing:1px;text-transform:uppercase}
+.featured-card{position:relative;border:1px solid rgba(0,136,255,.15);overflow:hidden}
+.featured-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#0088FF,#a855f7,#0088FF);background-size:200% 100%;animation:borderShimmer 3s linear infinite;z-index:5}
+@keyframes borderShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.featured-badge{background:linear-gradient(135deg,#0088FF,#a855f7);animation:featuredPulse 2s ease-in-out infinite}
+@keyframes featuredPulse{0%,100%{box-shadow:0 0 10px rgba(0,136,255,.3)}50%{box-shadow:0 0 20px rgba(0,136,255,.5)}}
+.journey-step{position:relative;padding-left:2rem}
+.journey-step::before{content:'';position:absolute;left:0.4rem;top:1.5rem;bottom:-1.5rem;width:2px;background:linear-gradient(180deg,#0088FF,#a855f7)}
+.journey-step:last-child::before{display:none}
+.journey-dot{position:absolute;left:0;top:0.6rem;width:1rem;height:1rem;background:#0088FF;border-radius:50%;box-shadow:0 0 10px rgba(0,136,255,.4)}
+.project-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.project-actions a{flex-shrink:0}
+#skills-grid{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center}
+#skills-grid>.sk-r{width:100%}
+@media(min-width:640px){#skills-grid>.sk-r{width:calc(50% - .5rem)}}
+@media(min-width:1024px){#skills-grid>.sk-r{width:calc(33.333% - .667rem)}}
+@media(max-width:374px){.hero-name{font-size:2.6rem!important;line-height:1!important}.hero-typing{font-size:.95rem!important}.hero-btns{flex-direction:column;width:100%}.hero-btns a{width:100%;justify-content:center}.blob,.particle{display:none!important}.stat-card{padding:.6rem!important}.stat-card p:first-child{font-size:1.4rem!important}.skill-category{padding:.75rem!important}.skill-icon{width:2.2rem!important;height:2.2rem!important;min-width:2.2rem!important}.skill-icon i{font-size:.8rem!important}.project-card h3{font-size:1rem!important}.contact-link{padding:.65rem!important}.contact-icon{width:2.4rem!important;height:2.4rem!important;min-width:2.4rem!important}.form-input{padding:.5rem .6rem!important;font-size:.75rem!important}.project-actions{gap:.375rem}.project-actions a{font-size:.6rem!important;padding:.4rem .75rem!important}#skills-grid>.sk-r{width:100%!important}.project-img-wrap img{padding:.4rem!important}}
+@media(min-width:375px) and (max-width:479px){.hero-name{font-size:3rem!important}.hero-typing{font-size:1.1rem!important}.skill-category{padding:.9rem!important}.contact-link{padding:.75rem!important}}
+@media(min-width:480px) and (max-width:639px){.hero-name{font-size:3.6rem!important}.hero-typing{font-size:1.25rem!important}}
+@media(min-width:640px) and (max-width:767px){.hero-name{font-size:4.5rem!important}.hero-typing{font-size:1.5rem!important}#skills-grid>.sk-r{width:calc(50% - .5rem)!important}}
+@media(min-width:768px) and (max-width:1023px){.hero-name{font-size:5.5rem!important}.about-image-wrapper{max-width:360px!important}#skills-grid>.sk-r{width:calc(50% - .5rem)!important}}
+@media(min-width:1024px) and (max-width:1279px){.about-image-wrapper{max-width:400px!important}}
+@media(hover:none) and (pointer:coarse){.project-overlay{opacity:1!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.blob,.particle{display:none!important}.cursor-blink{animation:none!important;opacity:1!important}}
+@supports(padding:env(safe-area-inset-bottom)){.back-top{bottom:calc(1.5rem + env(safe-area-inset-bottom))!important}.toast{bottom:calc(1.5rem + env(safe-area-inset-bottom))!important}}
+@media(max-height:500px) and (orientation:landscape){#home{min-height:auto!important;padding-top:5rem!important;padding-bottom:2rem!important}.hero-scroll{display:none!important}.hero-badge{margin-bottom:.3rem!important}.hero-greeting{margin-bottom:.15rem!important}.hero-name{margin-bottom:.15rem!important}.hero-typing{margin-bottom:.3rem!important;height:auto!important}.hero-desc{margin-bottom:.5rem!important}}
     </style>
 </head>
 <body>
@@ -116,7 +143,7 @@
         var Fragment = React.Fragment;
 
         var EMAILJS_PUBLIC_KEY = 'dIc-pfo-rSoJgTagJ';
-        var EMAILJS_SERVICE_ID = 'service_u0j9tja';
+        var EMAILJS_SERVICE_ID = 'service_uvsuxr9';
         var EMAILJS_TEMPLATE_ID = 'template_sizguld';
         var EMAILJS_API_URL = 'https://api.emailjs.com/api/v1.0/email/send';
 
@@ -128,35 +155,142 @@
             { label: 'Contact', href: '#contact' }
         ];
 
-        var SKILLS = [
-            { name: 'HTML5', icon: 'fa-brands fa-html5', color: '#E34F26', level: 92 },
-            { name: 'CSS3', icon: 'fa-brands fa-css3-alt', color: '#1572B6', level: 88 },
-            { name: 'JavaScript', icon: 'fa-brands fa-js', color: '#F7DF1E', level: 85 },
-            { name: 'Tailwind CSS', icon: 'fa-solid fa-wind', color: '#06B6D4', level: 85 },
-            { name: 'React.js', icon: 'fa-brands fa-react', color: '#61DAFB', level: 85 },
-            { name: 'Bootstrap', icon: 'fa-brands fa-bootstrap', color: '#7952B3', level: 85 },
-            { name: 'Git', icon: 'fa-brands fa-git-alt', color: '#F05032', level: 75 },
-            { name: 'GitHub', icon: 'fa-brands fa-github', color: '#ffffff', level: 80 },
-            { name: 'Firebase', icon: 'fa-solid fa-fire', color: '#FFCA28', level: 68 },
-            { name: 'Netlify / Vercel', icon: 'fa-solid fa-cloud-arrow-up', color: '#00C7B7', level: 78 },
-            { name: 'TypeScript', icon: 'fa-solid fa-code', color: '#3178C6', level: 30, learning: true },
-            { name: 'Redux', icon: 'fa-solid fa-layer-group', color: '#764ABC', level: 15, learning: true },
-            { name: 'Python', icon: 'fa-brands fa-python', color: '#3776AB', level: 20, learning: true },
-            { name: 'OOP Concepts', icon: 'fa-solid fa-cubes', color: '#a855f7', level: 65 },
-            { name: 'Responsive Design', icon: 'fa-solid fa-mobile-screen-button', color: '#38bdf8', level: 90 }
+        var SKILL_CATEGORIES = [
+            {
+                title: 'Frontend Development',
+                icon: 'fa-solid fa-laptop-code',
+                color: '#61DAFB',
+                skills: [
+                    { name: 'HTML5', icon: 'fa-brands fa-html5', color: '#E34F26' },
+                    { name: 'CSS3', icon: 'fa-brands fa-css3-alt', color: '#1572B6' },
+                    { name: 'JavaScript', icon: 'fa-brands fa-js', color: '#F7DF1E' },
+                    { name: 'React.js', icon: 'fa-brands fa-react', color: '#61DAFB' },
+                    { name: 'React Hooks', icon: 'fa-solid fa-code', color: '#61DAFB' },
+                    { name: 'React Router', icon: 'fa-solid fa-route', color: '#61DAFB' },
+                    { name: 'Tailwind CSS', icon: 'fa-solid fa-wind', color: '#06B6D4' },
+                    { name: 'Bootstrap', icon: 'fa-brands fa-bootstrap', color: '#7952B3' },
+                    { name: 'Responsive Design', icon: 'fa-solid fa-mobile-screen-button', color: '#38bdf8' }
+                ]
+            },
+            {
+                title: 'Backend Development',
+                icon: 'fa-solid fa-server',
+                color: '#68A063',
+                skills: [
+                    { name: 'Node.js', icon: 'fa-brands fa-node-js', color: '#68A063' },
+                    { name: 'Express.js', icon: 'fa-solid fa-server', color: '#68A063' },
+                    { name: 'REST APIs', icon: 'fa-solid fa-plug', color: '#68A063' },
+                    { name: 'CORS', icon: 'fa-solid fa-shield-halved', color: '#68A063' },
+                    { name: 'dotenv', icon: 'fa-solid fa-gear', color: '#68A063' },
+                    { name: 'Nodemon', icon: 'fa-solid fa-rotate', color: '#68A063' }
+                ]
+            },
+            {
+                title: 'Database & Auth',
+                icon: 'fa-solid fa-database',
+                color: '#47A248',
+                skills: [
+                    { name: 'MongoDB', icon: 'fa-solid fa-database', color: '#47A248' },
+                    { name: 'Mongoose', icon: 'fa-solid fa-cube', color: '#47A248' },
+                    { name: 'MongoDB Atlas', icon: 'fa-solid fa-cloud', color: '#47A248' },
+                    { name: 'Firebase Auth', icon: 'fa-solid fa-fire', color: '#FFCA28' },
+                    { name: 'Firestore', icon: 'fa-solid fa-fire-flame-curved', color: '#FFCA28' },
+                    { name: 'RT Database', icon: 'fa-solid fa-bolt', color: '#FFCA28' }
+                ]
+            },
+            {
+                title: 'Tools & Deploy',
+                icon: 'fa-solid fa-toolbox',
+                color: '#00C7B7',
+                skills: [
+                    { name: 'Git', icon: 'fa-brands fa-git-alt', color: '#F05032' },
+                    { name: 'GitHub', icon: 'fa-brands fa-github', color: '#ffffff' },
+                    { name: 'VS Code', icon: 'fa-solid fa-code', color: '#007ACC' },
+                    { name: 'Postman', icon: 'fa-solid fa-paper-plane', color: '#FF6C37' },
+                    { name: 'npm', icon: 'fa-brands fa-npm', color: '#CB3837' },
+                    { name: 'Netlify', icon: 'fa-solid fa-cloud-arrow-up', color: '#00C7B7' },
+                    { name: 'Vercel', icon: 'fa-solid fa-cloud-arrow-up', color: '#ffffff' },
+                    { name: 'Northflank', icon: 'fa-solid fa-cloud', color: '#4F46E5' }
+                ]
+            },
+            {
+                title: 'Currently Learning',
+                icon: 'fa-solid fa-graduation-cap',
+                color: '#F59E0B',
+                isLearning: true,
+                skills: [
+                    { name: 'TypeScript', icon: 'fa-solid fa-code', color: '#3178C6' },
+                    { name: 'Next.js', icon: 'fa-solid fa-n', color: '#ffffff' },
+                    { name: 'Advanced React', icon: 'fa-brands fa-react', color: '#61DAFB' },
+                    { name: 'Full-Stack Patterns', icon: 'fa-solid fa-layer-group', color: '#a855f7' }
+                ]
+            }
         ];
 
         var PROJECTS = [
-            { title: 'Naseeb Biryani', subtitle: 'Restaurant Website', description: 'A production-ready restaurant website for Naseeb Biryani, Karachi. Dynamic menu, WhatsApp ordering, real-time reviews, and admin panel — built with React, Tailwind CSS, and Firebase.', tech: ['HTML5','CSS3','JavaScript','React','Tailwind CSS','Firebase Auth','Firebase RTDB'], image: './images/naseb.png', link: 'https://naseebbiryani.netlify.app/', status: 'Completed', statusColor: '#22c55e' },
-            { title: 'Savory Kitchen', subtitle: 'Restaurant Website', description: 'A full-featured restaurant website built with Firebase Authentication and Realtime Database with user sign-up/login and dynamic menu management.', tech: ['HTML5','CSS3','JavaScript','Firebase Auth','Firebase RTDB'], image: './images/savourykitchen.png', link: 'https://savorykitchen.netlify.app/', status: 'Completed', statusColor: '#22c55e' },
-            { title: 'Shoe Store', subtitle: 'E-Commerce Website', description: 'An e-commerce website with complete cart system, WhatsApp ordering, email notifications, and Google Sign-In authentication.', tech: ['HTML5','CSS3','JavaScript','Firebase','EmailJS','WhatsApp API'], image: './images/shoes.png', link: 'https://fm-shoes.surge.sh', status: 'Completed', statusColor: '#22c55e' }
+            {
+                title: 'SHOP.CO',
+                subtitle: 'Full-Stack E-Commerce Website',
+                description: 'A full-stack e-commerce website built from a Figma design with React frontend and Node.js/Express/MongoDB backend. Features product listing, cart management, category pages, and REST API integration.',
+                tech: ['React', 'Vite', 'JavaScript', 'Tailwind CSS', 'React Router', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'REST API', 'Axios', 'Git', 'GitHub', 'Netlify', 'Northflank'],
+                image: './images/Homepage2.jpg',
+                link: 'https://shop-1-co.netlify.app/',
+                github: 'https://github.com/fardeenkhan112',
+                status: 'Live',
+                statusColor: '#22c55e',
+                featured: true
+            },
+            {
+                title: 'Naseeb Biryani',
+                subtitle: 'Restaurant Website',
+                description: 'A production-ready restaurant website with dynamic menu, WhatsApp ordering, real-time reviews, and admin panel.',
+                tech: ['HTML5', 'CSS3', 'JavaScript', 'React', 'Tailwind CSS', 'Firebase Auth', 'Firebase RTDB'],
+                image: './images/naseb.png',
+                link: 'https://naseebbiryani.netlify.app/',
+                github: 'https://github.com/fardeenkhan112',
+                status: 'Completed',
+                statusColor: '#22c55e',
+                featured: false
+            },
+            {
+                title: 'Savory Kitchen',
+                subtitle: 'Restaurant Website',
+                description: 'A full-featured restaurant website with Firebase Authentication and Realtime Database for user management.',
+                tech: ['HTML5', 'CSS3', 'JavaScript', 'Firebase Auth', 'Firebase RTDB'],
+                image: './images/savourykitchen.png',
+                link: 'https://savorykitchen.netlify.app/',
+                github: 'https://github.com/fardeenkhan112',
+                status: 'Completed',
+                statusColor: '#22c55e',
+                featured: false
+            },
+            {
+                title: 'Shoe Store',
+                subtitle: 'E-Commerce Website',
+                description: 'An e-commerce website with complete cart system, WhatsApp ordering, and Google Sign-In authentication.',
+                tech: ['HTML5', 'CSS3', 'JavaScript', 'Firebase', 'EmailJS', 'WhatsApp API'],
+                image: './images/shoes.png',
+                link: 'https://fm-shoes.surge.sh',
+                github: 'https://github.com/fardeenkhan112',
+                status: 'Completed',
+                statusColor: '#22c55e',
+                featured: false
+            }
         ];
 
-        var STATS = [
-            { number: 3, suffix: '+', label: 'Projects Built' },
-            { number: 1, suffix: '+', label: 'Year Learning' },
-            { number: 15, suffix: '+', label: 'Technologies' },
-            { number: 1000, suffix: '+', label: 'Hours Coded' }
+        var STATS = {
+            projects: { number: 10, suffix: '+', label: 'Projects Built' },
+            technologies: { number: 20, suffix: '+', label: 'Technologies Used' },
+            fullstack: { number: 3, suffix: '+', label: 'Full-Stack Projects' },
+            learning: { number: 4, suffix: '', label: 'Currently Learning' }
+        };
+
+        var DEVELOPMENT_JOURNEY = [
+            { title: 'Frontend Development', description: 'Started with HTML, CSS, and JavaScript fundamentals', icon: 'fa-solid fa-code' },
+            { title: 'React & Modern UI', description: 'Learned React.js, Tailwind CSS, and responsive design', icon: 'fa-brands fa-react' },
+            { title: 'Backend Development', description: 'Expanded to Node.js, Express.js, and REST APIs', icon: 'fa-solid fa-server' },
+            { title: 'MongoDB & Databases', description: 'Integrated MongoDB, Mongoose, and Firebase', icon: 'fa-solid fa-database' },
+            { title: 'Full-Stack Development', description: 'Building complete web applications end-to-end', icon: 'fa-solid fa-layer-group' }
         ];
 
         var SOCIAL_LINKS = {
@@ -206,8 +340,23 @@
         }
 
         function sendEmail(params) {
-            return fetch(EMAILJS_API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ service_id: EMAILJS_SERVICE_ID, template_id: EMAILJS_TEMPLATE_ID, user_id: EMAILJS_PUBLIC_KEY, template_params: params }) })
-            .then(function(r) { return r.status === 200 ? { success: true } : r.json().then(function(j) { return { success: false, error: j }; }); })
+            return fetch(EMAILJS_API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    service_id: EMAILJS_SERVICE_ID,
+                    template_id: EMAILJS_TEMPLATE_ID,
+                    user_id: EMAILJS_PUBLIC_KEY,
+                    template_params: params
+                })
+            })
+            .then(function(r) {
+                if (r.status === 200) return { success: true };
+                return r.text().then(function(txt) {
+                    try { return { success: false, error: JSON.parse(txt) }; }
+                    catch(e) { return { success: false, error: txt }; }
+                });
+            })
             .catch(function(e) { return { success: false, error: e.message }; });
         }
 
@@ -236,24 +385,24 @@
                         ${NAV_LINKS.map(function(l){return html`<a key=${l.href} href=${l.href} onClick=${function(e){go(e,l.href)}} className=${'nav-link text-sm font-medium '+(ac===l.href.slice(1)?'active text-white':'text-gray-400')}>${l.label}</a>`;})}
                         <a href="#contact" onClick=${function(e){go(e,'#contact')}} className="btn-primary px-5 py-2 rounded-full text-sm font-semibold">Hire Me</a>
                     </div>
-                    <button onClick=${function(){setMo(!mo)}} className="md:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5">
+                    <button onClick=${function(){setMo(!mo)}} className="md:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5" aria-label="Toggle menu">
                         <span className=${'w-6 h-0.5 bg-white transition-all duration-300 '+(mo?'rotate-45 translate-y-2':'')}></span>
                         <span className=${'w-6 h-0.5 bg-white transition-all duration-300 '+(mo?'opacity-0':'')}></span>
                         <span className=${'w-6 h-0.5 bg-white transition-all duration-300 '+(mo?'-rotate-45 -translate-y-2':'')}></span>
                     </button>
                 </div>
-                <div className=${'mobile-menu fixed top-0 right-0 w-72 h-full bg-dark-200/95 backdrop-blur-xl border-l border-white/5 md:hidden '+(mo?'open':'')+' z-50'}>
+                <div className=${'mobile-menu fixed top-0 right-0 w-72 h-full bg-dark-200/95 backdrop-blur-xl border-l border-white/5 md:hidden '+(mo?'open':'')} style=${{zIndex:60}}>
                     <div className="p-6 pt-20 flex flex-col gap-6">
                         ${NAV_LINKS.map(function(l){return html`<a key=${l.href} href=${l.href} onClick=${function(e){go(e,l.href)}} className=${'text-lg font-medium transition-colors '+(ac===l.href.slice(1)?'text-primary':'text-gray-400 hover:text-white')}>${l.label}</a>`;})}
                         <a href="#contact" onClick=${function(e){go(e,'#contact')}} className="btn-primary px-6 py-3 rounded-full text-sm font-semibold text-center mt-4">Hire Me</a>
                     </div>
                 </div>
-                ${mo && html`<div onClick=${function(){setMo(false)}} className="fixed inset-0 bg-black/50 z-40 md:hidden"></div>`}
+                ${mo && html`<div onClick=${function(){setMo(false)}} className="fixed inset-0 bg-black/50 md:hidden" style=${{zIndex:55}}></div>`}
             </nav>`;
         }
 
         function Hero() {
-            var typed = useTypingEffect(['Frontend Developer', 'Aspiring Full Stack Developer', 'React Enthusiast', 'Web Enthusiast']);
+            var typed = useTypingEffect(['Frontend Developer', 'Junior Full Stack Developer', 'React Developer', 'Web Developer']);
             useEffect(function() {
                 gsap.registerPlugin(ScrollTrigger);
                 var tl = gsap.timeline({ delay: 1.3 });
@@ -268,7 +417,7 @@
                     <p className="hero-greeting text-lg md:text-xl text-gray-400 font-light mb-3">Hello, I'm</p>
                     <h1 className="hero-name text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight leading-[.95] mb-5"><span className="gradient-text">Fardeen</span><br /><span className="text-white">Khan</span></h1>
                     <div className="hero-typing text-xl md:text-2xl lg:text-3xl font-light text-gray-300 mb-6 h-10 flex items-center justify-center"><span>${typed}</span><span className="cursor-blink"></span></div>
-                    <p className="hero-desc text-sm md:text-base text-gray-500 max-w-xl mx-auto mb-8 leading-relaxed">Frontend Developer specializing in modern web technologies, with hands-on experience building responsive and user-friendly web applications.</p>
+                    <p className="hero-desc text-sm md:text-base text-gray-500 max-w-xl mx-auto mb-8 leading-relaxed">I build responsive and modern web applications using React, JavaScript, Node.js, Express.js, MongoDB, and modern web technologies.</p>
                     <div className="hero-btns flex flex-wrap items-center justify-center gap-4">
                         <a href="#projects" onClick=${function(e){e.preventDefault();scrollTo('#projects')}} className="btn-primary px-7 py-3 rounded-full font-semibold text-sm flex items-center gap-2"><i className="fa-solid fa-rocket text-xs"></i> View Projects</a>
                         <a href="#contact" onClick=${function(e){e.preventDefault();scrollTo('#contact')}} className="btn-outline px-7 py-3 rounded-full font-semibold text-sm flex items-center gap-2"><i className="fa-solid fa-paper-plane text-xs"></i> Contact Me</a>
@@ -284,7 +433,7 @@
             useEffect(function() {
                 gsap.registerPlugin(ScrollTrigger);
                 gsap.utils.toArray('.ab-r').forEach(function(el,i){gsap.to(el,{scrollTrigger:{trigger:el,start:'top 88%'},opacity:1,y:0,x:0,scale:1,duration:.8,delay:i*.1,ease:'power3.out'});});
-                ScrollTrigger.create({trigger:sr.current,start:'top 82%',onEnter:function(){if(cr.current)return;cr.current=true;STATS.forEach(function(s){var el=document.getElementById('stat-'+s.label.replace(/\s/g,'-'));if(!el)return;var c=0,step=Math.ceil(s.number/60);var iv=setInterval(function(){c+=step;if(c>=s.number){c=s.number;clearInterval(iv);}el.textContent=c+s.suffix;},25);});}});
+                ScrollTrigger.create({trigger:sr.current,start:'top 82%',onEnter:function(){if(cr.current)return;cr.current=true;Object.keys(STATS).forEach(function(key){var s=STATS[key];var el=document.getElementById('stat-'+key);if(!el)return;var c=0,step=Math.ceil(s.number/60);var iv=setInterval(function(){c+=step;if(c>=s.number){c=s.number;clearInterval(iv);}el.textContent=c+s.suffix;},25);});}});
             }, []);
             return html`<section id="about" className="relative py-14 md:py-16">
                 <div className="max-w-7xl mx-auto px-5">
@@ -293,16 +442,17 @@
                         <div className="ab-r reveal-left relative">
                             <div className="relative about-image-wrapper max-w-md mx-auto">
                                 <div className="glass-strong rounded-2xl overflow-hidden aspect-[4/5]"><img src="./images/myimg.png" alt="Fardeen Khan" className="w-full h-full object-cover opacity-90" onError=${function(e){e.target.style.display='none'}} /><div className="absolute inset-0 bg-gradient-to-t from-dark-300 via-transparent to-transparent"></div></div>
-                                <div className="absolute -bottom-4 -right-4 md:bottom-6 md:right-4 glass-strong rounded-xl px-4 py-3 float-slow"><div className="flex items-center gap-2"><div className="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center"><i className="fa-solid fa-code text-primary text-sm"></i></div><div><p className="text-xs font-semibold">Frontend Dev</p><p className="text-[10px] text-gray-500">Always Learning</p></div></div></div>
+                                <div className="absolute -bottom-4 -right-4 md:bottom-6 md:right-4 glass-strong rounded-xl px-4 py-3 float-slow"><div className="flex items-center gap-2"><div className="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center"><i className="fa-solid fa-code text-primary text-sm"></i></div><div><p className="text-xs font-semibold">Full-Stack Dev</p><p className="text-[10px] text-gray-500">Always Learning</p></div></div></div>
                                 <div className="absolute -top-3 -left-3 w-16 h-16 border-t-2 border-l-2 border-primary/30 rounded-tl-2xl"></div>
                                 <div className="absolute -bottom-3 -right-3 w-16 h-16 border-b-2 border-r-2 border-primary/30 rounded-br-2xl"></div>
                             </div>
                         </div>
                         <div className="ab-r reveal-right text-center lg:text-left">
                             <div className="space-y-4 text-gray-400 text-sm md:text-[15px] leading-relaxed max-w-lg mx-auto lg:mx-0">
-                                <p>Frontend Developer specializing in <span className="text-white font-medium">modern web technologies</span>, with hands-on experience building <span className="text-white">responsive and user-friendly</span> web applications.</p>
-                                <p>Skilled in <span className="text-white font-medium">HTML, CSS, JavaScript, TypeScript, React.js, Tailwind CSS, Bootstrap, and Firebase</span>. Currently expanding my expertise in advanced React concepts and backend development to become a <span className="text-primary font-medium">Full Stack Developer</span>.</p>
-                                <p>Passionate about creating <span className="text-white">clean, efficient, and scalable solutions</span> while continuously learning and improving my technical skills. Strong problem-solving mindset, adaptability, and commitment to delivering high-quality work make me a valuable addition to any development team.</p>
+                                <p>I started my web development journey with <span className="text-white font-medium">frontend development</span>, building responsive and user-friendly interfaces using HTML, CSS, and JavaScript.</p>
+                                <p>Over time, I expanded my skill set to include <span className="text-white font-medium">React.js for modern UI development</span> and then progressed into <span className="text-primary font-medium">backend development</span> with Node.js, Express.js, and MongoDB.</p>
+                                <p>Now I have hands-on experience building <span className="text-white font-medium">complete web applications</span> using React, Node.js, Express, MongoDB, Firebase, REST APIs, and modern deployment platforms like Netlify and Northflank.</p>
+                                <p>I'm passionate about creating <span className="text-white">clean, efficient, and scalable solutions</span> while continuously learning and improving my technical skills to become a proficient Full-Stack Developer.</p>
                                 <div className="flex flex-col gap-1.5 pt-2">
                                     <a href="https://fardeen-khan.netlify.app/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-primary hover:text-white transition-colors text-sm font-medium"><i className="fa-solid fa-globe text-xs"></i> fardeen-khan.netlify.app</a>
                                     <a href="https://github.com/fardeenkhan112" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-primary hover:text-white transition-colors text-sm font-medium"><i className="fa-brands fa-github text-xs"></i> github.com/fardeenkhan112</a>
@@ -312,7 +462,22 @@
                         </div>
                     </div>
                     <div ref=${sr} className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-12">
-                        ${STATS.map(function(s){return html`<div key=${s.label} className="ab-r reveal-scale stat-card glass rounded-xl p-5 text-center"><p id=${'stat-'+s.label.replace(/\s/g,'-')} className="text-2xl md:text-3xl font-bold gradient-text-blue mb-1">0${s.suffix}</p><p className="text-xs text-gray-500 font-medium">${s.label}</p></div>`;})}
+                        ${Object.keys(STATS).map(function(key){var s=STATS[key];return html`<div key=${key} className="ab-r reveal-scale stat-card glass rounded-xl p-5 text-center"><p id=${'stat-'+key} className="text-2xl md:text-3xl font-bold gradient-text-blue mb-1">0${s.suffix}</p><p className="text-xs text-gray-500 font-medium">${s.label}</p></div>`;})}
+                    </div>
+                    <div className="ab-r reveal mt-12">
+                        <h3 className="text-lg font-bold mb-6 text-center"><span className="gradient-text-blue">Development Journey</span></h3>
+                        <div className="max-w-2xl mx-auto space-y-4">
+                            ${DEVELOPMENT_JOURNEY.map(function(step, i){return html`<div key=${i} className="journey-step">
+                                <div className="journey-dot"></div>
+                                <div className="glass rounded-xl p-4">
+                                    <div className="flex items-center gap-3 mb-1">
+                                        <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0"><i className=${step.icon+' text-primary text-sm'}></i></div>
+                                        <h4 className="text-sm font-bold">${step.title}</h4>
+                                    </div>
+                                    <p className="text-xs text-gray-500 ml-11">${step.description}</p>
+                                </div>
+                            </div>`;})}
+                        </div>
                     </div>
                 </div>
             </section>`;
@@ -321,24 +486,78 @@
         function Skills() {
             useEffect(function() {
                 gsap.registerPlugin(ScrollTrigger);
-                gsap.utils.toArray('.sk-r').forEach(function(el,i){gsap.to(el,{scrollTrigger:{trigger:el,start:'top 90%'},opacity:1,y:0,duration:.6,delay:i*.04,ease:'power3.out'});});
-                ScrollTrigger.create({trigger:'#skills-grid',start:'top 78%',onEnter:function(){document.querySelectorAll('.progress-fill').forEach(function(b){setTimeout(function(){b.style.width=b.dataset.width+'%';},200);});}});
+                gsap.utils.toArray('.sk-r').forEach(function(el,i){gsap.to(el,{scrollTrigger:{trigger:el,start:'top 90%'},opacity:1,y:0,duration:.6,delay:i*.08,ease:'power3.out'});});
             }, []);
             return html`<section id="skills" className="relative py-14 md:py-16">
                 <div className="blob blob-3"></div>
                 <div className="max-w-7xl mx-auto px-5 relative z-10">
-                    <div className="sk-r reveal text-center mb-10"><p className="text-xs font-semibold tracking-[4px] uppercase text-primary mb-2">What I Know</p><h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-3">My <span className="gradient-text-blue">Skills</span></h2><div className="section-line mx-auto"></div><p className="text-gray-500 text-sm mt-3 max-w-md mx-auto">Technologies and tools I've learned — and still growing every day.</p></div>
-                    <div id="skills-grid" className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-                        ${SKILLS.map(function(s){return html`<div key=${s.name} className="sk-r reveal skill-card glass rounded-xl p-4 relative overflow-hidden group">
-                            ${s.learning && html`<span className="absolute top-3 right-3 text-[9px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">Learning</span>`}
-                            <div className="skill-icon w-10 h-10 rounded-lg flex items-center justify-center mb-3" style=${{background:s.color+'15'}}><i className=${s.icon+' text-lg'} style=${{color:s.color}}></i></div>
-                            <h3 className="text-sm font-semibold mb-2">${s.name}</h3>
-                            <div className="progress-bar"><div className="progress-fill" data-width=${s.level} style=${{background:'linear-gradient(90deg, '+s.color+', '+s.color+'88)'}}></div></div>
-                            <p className="text-[10px] text-gray-600 mt-1 text-right font-medium">${s.level}%</p>
+                    <div className="sk-r reveal text-center mb-10"><p className="text-xs font-semibold tracking-[4px] uppercase text-primary mb-2">What I Know</p><h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-3">My <span className="gradient-text-blue">Skills</span></h2><div className="section-line mx-auto"></div><p className="text-gray-500 text-sm mt-3 max-w-md mx-auto">Technologies and tools I work with — and still growing every day.</p></div>
+                    <div id="skills-grid">
+                        ${SKILL_CATEGORIES.map(function(cat){return html`<div key=${cat.title} className="sk-r reveal skill-category glass rounded-xl p-5 relative overflow-hidden">
+                            ${cat.isLearning && html`<span className="absolute top-3 right-3 text-[9px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">In Progress</span>`}
+                            <div className="flex items-center gap-3 mb-4">
+                                <div className="skill-icon w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style=${{background:cat.color+'15'}}><i className=${cat.icon+' text-lg'} style=${{color:cat.color}}></i></div>
+                                <h3 className="text-sm font-bold">${cat.title}</h3>
+                            </div>
+                            <div className="grid grid-cols-3 gap-2">
+                                ${cat.skills.map(function(s){return html`<div key=${s.name} className="skill-item flex flex-col items-center gap-1.5 p-2 rounded-lg hover:bg-white/5 cursor-default">
+                                    <div className="w-8 h-8 rounded-lg flex items-center justify-center" style=${{background:s.color+'15'}}><i className=${s.icon+' text-sm'} style=${{color:s.color}}></i></div>
+                                    <span className="text-[10px] text-gray-400 font-medium text-center leading-tight">${s.name}</span>
+                                </div>`;})}
+                            </div>
                         </div>`;})}
                     </div>
                 </div>
             </section>`;
+        }
+
+        function ProjectCard(p) {
+            var imgRef = useRef(null);
+            var imgState = useState(true), imgOk = imgState[0], setImgOk = imgState[1];
+            function onImgError() { setImgOk(false); }
+
+            if (p.featured) {
+                return html`<div className="pj-r reveal project-card featured-card glass rounded-2xl overflow-hidden group">
+                    <div className="flex flex-col md:flex-row">
+                        <div className="project-img-wrap relative md:w-1/2 h-56 sm:h-64 md:h-auto min-h-[220px]">
+                            ${imgOk ? html`<img ref=${imgRef} src=${p.image} alt=${p.title} className="project-img" onError=${onImgError} />` : null}
+                            ${!imgOk ? html`<div className="img-fallback"><i className="fa-solid fa-image"></i><span>${p.title}</span></div>` : null}
+                            <div className="absolute top-3 left-3 flex gap-2" style=${{zIndex:3}}>
+                                <span className="text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full featured-badge text-white">Featured</span>
+                                <span className="text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full badge-glow" style=${{background:p.statusColor+'20',color:p.statusColor,border:'1px solid '+p.statusColor+'30'}}>${p.status}</span>
+                            </div>
+                        </div>
+                        <div className="md:w-1/2 p-5 md:p-7 flex flex-col justify-center">
+                            <p className="text-[10px] font-semibold tracking-[3px] uppercase text-primary mb-1.5">${p.subtitle}</p>
+                            <h3 className="text-xl md:text-2xl font-bold mb-3 tracking-tight">${p.title}</h3>
+                            <p className="text-gray-400 text-sm leading-relaxed mb-4">${p.description}</p>
+                            <div className="flex flex-wrap gap-1.5 mb-5">${p.tech.map(function(t){return html`<span key=${t} className="tech-tag text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-md">${t}</span>`;})}</div>
+                            <div className="project-actions">
+                                <a href=${p.link} target="_blank" rel="noopener noreferrer" className="btn-primary btn-md font-semibold"><i className="fa-solid fa-arrow-up-right-from-square text-xs"></i> Live Demo</a>
+                                <a href=${p.github} target="_blank" rel="noopener noreferrer" className="btn-outline btn-md font-semibold border-white/20"><i className="fa-brands fa-github text-xs"></i> View Code</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            }
+
+            return html`<div className="pj-r reveal project-card glass rounded-2xl overflow-hidden group h-full flex flex-col">
+                <div className="project-img-wrap relative h-48 md:h-52 flex-shrink-0">
+                    ${imgOk ? html`<img src=${p.image} alt=${p.title} className="project-img" onError=${onImgError} />` : null}
+                    ${!imgOk ? html`<div className="img-fallback"><i className="fa-solid fa-image"></i><span>${p.title}</span></div>` : null}
+                    <span className="absolute top-3 right-3 text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full badge-glow" style=${{background:p.statusColor+'20',color:p.statusColor,border:'1px solid '+p.statusColor+'30',zIndex:3}}>${p.status}</span>
+                </div>
+                <div className="p-4 md:p-5 flex flex-col flex-1">
+                    <p className="text-[10px] font-semibold tracking-[3px] uppercase text-gray-500 mb-1">${p.subtitle}</p>
+                    <h3 className="text-base md:text-lg font-bold mb-2 tracking-tight">${p.title}</h3>
+                    <p className="text-gray-400 text-xs md:text-sm leading-relaxed mb-3 flex-1">${p.description}</p>
+                    <div className="flex flex-wrap gap-1.5 mb-4">${p.tech.map(function(t){return html`<span key=${t} className="tech-tag text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-md">${t}</span>`;})}</div>
+                    <div className="project-actions pt-3 border-t border-white/5 mt-auto">
+                        <a href=${p.link} target="_blank" rel="noopener noreferrer" className="btn-primary btn-sm font-semibold"><i className="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> Live Demo</a>
+                        <a href=${p.github} target="_blank" rel="noopener noreferrer" className="btn-outline btn-sm font-semibold border-white/20"><i className="fa-brands fa-github text-[10px]"></i> GitHub</a>
+                    </div>
+                </div>
+            </div>`;
         }
 
         function Projects() {
@@ -346,28 +565,19 @@
                 gsap.registerPlugin(ScrollTrigger);
                 gsap.utils.toArray('.pj-r').forEach(function(el,i){gsap.to(el,{scrollTrigger:{trigger:el,start:'top 88%'},opacity:1,y:0,duration:.8,delay:i*.12,ease:'power3.out'});});
             }, []);
+            var featured = PROJECTS.filter(function(p){return p.featured});
+            var others = PROJECTS.filter(function(p){return !p.featured});
             return html`<section id="projects" className="relative py-14 md:py-16">
                 <div className="max-w-7xl mx-auto px-5">
-                    <div className="pj-r reveal text-center mb-10"><p className="text-xs font-semibold tracking-[4px] uppercase text-primary mb-2">My Work</p><h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-3">Featured <span className="gradient-text-blue">Projects</span></h2><div className="section-line mx-auto"></div><p className="text-gray-500 text-sm mt-3 max-w-md mx-auto">Hands-on projects demonstrating frontend development, Firebase integration, and modern web patterns.</p></div>
-                    <div className="grid md:grid-cols-2 gap-5">
-                        ${PROJECTS.map(function(p){return html`<div key=${p.title} className="pj-r reveal project-card glass rounded-2xl overflow-hidden group">
-                            <div className="project-img-wrap relative h-52 md:h-60">
-                                <img src=${p.image} alt=${p.title} className="project-img" onError=${function(e){e.target.style.display='none'}} />
-                                <div className="project-overlay absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex items-end p-5">
-                                    <a href=${p.link} target="_blank" rel="noopener noreferrer" className="btn-primary px-5 py-2.5 rounded-full text-xs font-semibold flex items-center gap-2"><i className="fa-solid fa-arrow-up-right-from-square"></i> View Project</a>
-                                </div>
-                                <span className="absolute top-3 right-3 text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full badge-glow" style=${{background:p.statusColor+'20',color:p.statusColor,border:'1px solid '+p.statusColor+'30',zIndex:3}}>${p.status}</span>
-                            </div>
-                            <div className="p-5 md:p-6">
-                                <p className="text-[10px] font-semibold tracking-[3px] uppercase text-gray-500 mb-1.5">${p.subtitle}</p>
-                                <h3 className="text-lg md:text-xl font-bold mb-2 tracking-tight">${p.title}</h3>
-                                <p className="text-gray-400 text-sm leading-relaxed mb-4">${p.description}</p>
-                                <div className="flex flex-wrap gap-1.5">${p.tech.map(function(t){return html`<span key=${t} className="tech-tag text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-md">${t}</span>`;})}</div>
-                            </div>
-                        </div>`;})}
+                    <div className="pj-r reveal text-center mb-10"><p className="text-xs font-semibold tracking-[4px] uppercase text-primary mb-2">My Work</p><h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-3">Featured <span className="gradient-text-blue">Projects</span></h2><div className="section-line mx-auto"></div><p className="text-gray-500 text-sm mt-3 max-w-md mx-auto">Hands-on projects demonstrating frontend and full-stack development with modern web technologies.</p></div>
+                    <div className="space-y-5 mb-5">
+                        ${featured.map(function(p){return html`<${ProjectCard} key=${p.title} ...${p} />`;})}
+                    </div>
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        ${others.map(function(p){return html`<${ProjectCard} key=${p.title} ...${p} />`;})}
                     </div>
                     <div className="pj-r reveal text-center mt-8">
-                        <div className="inline-flex items-center gap-2 glass-strong rounded-full px-4 py-2"><i className="fa-solid fa-wand-magic-sparkles text-primary text-xs"></i><span className="text-xs text-gray-400 font-medium">More projects coming as I learn Redux & Python</span></div>
+                        <div className="inline-flex items-center gap-2 glass-strong rounded-full px-4 py-2"><i className="fa-solid fa-wand-magic-sparkles text-primary text-xs"></i><span className="text-xs text-gray-400 font-medium">More projects coming as I expand my full-stack skills</span></div>
                     </div>
                 </div>
             </section>`;
@@ -379,8 +589,8 @@
             var ref3 = useState({}), errors = ref3[0], setErrors = ref3[1];
             useEffect(function(){gsap.registerPlugin(ScrollTrigger);gsap.utils.toArray('.ct-r').forEach(function(el,i){gsap.to(el,{scrollTrigger:{trigger:el,start:'top 88%'},opacity:1,y:0,duration:.7,delay:i*.08,ease:'power3.out'});});},[]);
             function validate(){var e={};if(!form.name.trim())e.name='Name is required';if(!form.email.trim())e.email='Email is required';else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))e.email='Invalid email format';if(!form.subject.trim())e.subject='Subject is required';if(!form.message.trim())e.message='Message is required';else if(form.message.trim().length<10)e.message='Min 10 characters';setErrors(e);return Object.keys(e).length===0;}
-            function ch(f){return function(e){var n={};for(var k in form)n[k]=form[k];n[f]=e.target.value;setForm(n);if(errors[f]){var ne={};for(var k2 in errors)ne[k2]=errors[k2];ne[f]='';setErrors(ne);}};}
-            function handleSubmit(e){e.preventDefault();if(!validate())return;setSending(true);sendEmail({from_name:form.name,from_email:form.email,subject:form.subject,message:form.message,to_name:'Fardeen Khan'}).then(function(r){if(r.success){showToast("Message sent! I'll get back to you soon.",'success');setForm({name:'',email:'',subject:'',message:''});}else{showToast('Failed to send. Try again or contact me directly.','error');}setSending(false);});}
+            function ch(f){return function(ev){var n={};for(var k in form)n[k]=form[k];n[f]=ev.target.value;setForm(n);if(errors[f]){var ne={};for(var k2 in errors)ne[k2]=errors[k2];ne[f]='';setErrors(ne);}};}
+            function handleSubmit(ev){ev.preventDefault();if(!validate())return;setSending(true);sendEmail({from_name:form.name,from_email:form.email,subject:form.subject,message:form.message,to_name:'Fardeen Khan'}).then(function(r){if(r.success){showToast("Message sent! I'll get back to you soon.",'success');setForm({name:'',email:'',subject:'',message:''});}else{showToast('Failed to send. Try again or contact me directly.','error');console.error('EmailJS error:',r.error);}setSending(false);}).catch(function(err){showToast('Network error. Please check your connection.','error');console.error('Send error:',err);setSending(false);});}
             function ic(f){return 'form-input w-full rounded-xl px-3.5 py-2.5 text-sm '+(errors[f]?'border-red-500/50':'');}
             var methods=[
                 {icon:'fa-solid fa-envelope',label:'Email',value:'shahidkhan20201977@gmail.com',href:'mailto:shahidkhan20201977@gmail.com',color:'#0088FF'},
@@ -400,10 +610,10 @@
                         <div className="ct-r reveal glass-strong rounded-2xl p-5 md:p-6 flex flex-col overflow-hidden">
                             <div className="flex items-center gap-3 mb-5"><div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0"><i className="fa-solid fa-paper-plane text-primary text-sm"></i></div><div><h3 className="text-base font-bold">Send a Message</h3><p className="text-[10px] text-gray-500">Fill the form and I'll respond via email</p></div></div>
                             <form onSubmit=${handleSubmit} className="flex-1 flex flex-col min-w-0">
-                                <div className="mb-3"><label className="form-label block mb-1">Your Name</label><input type="text" placeholder="e.g. Ahmed Khan" value=${form.name} onChange=${ch('name')} className=${ic('name')} />${errors.name && html`<p className="text-red-400 text-[10px] mt-0.5"><i className="fa-solid fa-circle-exclamation text-[8px]"></i> ${errors.name}</p>`}</div>
-                                <div className="mb-3"><label className="form-label block mb-1">Your Email</label><input type="email" placeholder="e.g. ahmed@example.com" value=${form.email} onChange=${ch('email')} className=${ic('email')} />${errors.email && html`<p className="text-red-400 text-[10px] mt-0.5"><i className="fa-solid fa-circle-exclamation text-[8px]"></i> ${errors.email}</p>`}</div>
-                                <div className="mb-3"><label className="form-label block mb-1">Subject</label><input type="text" placeholder="e.g. Project Collaboration" value=${form.subject} onChange=${ch('subject')} className=${ic('subject')} />${errors.subject && html`<p className="text-red-400 text-[10px] mt-0.5"><i className="fa-solid fa-circle-exclamation text-[8px]"></i> ${errors.subject}</p>`}</div>
-                                <div className="mb-4 flex-1 flex flex-col min-w-0"><label className="form-label block mb-1">Message</label><textarea rows="3" placeholder="Write your message here..." value=${form.message} onChange=${ch('message')} className=${ic('message')+' resize-none flex-1 min-w-0'}></textarea>${errors.message && html`<p className="text-red-400 text-[10px] mt-0.5"><i className="fa-solid fa-circle-exclamation text-[8px]"></i> ${errors.message}</p>`}</div>
+                                <div className="mb-3"><label className="form-label block mb-1">Your Name</label><input type="text" name="from_name" placeholder="e.g. Ahmed Khan" value=${form.name} onChange=${ch('name')} className=${ic('name')} />${errors.name && html`<p className="text-red-400 text-[10px] mt-0.5"><i className="fa-solid fa-circle-exclamation text-[8px]"></i> ${errors.name}</p>`}</div>
+                                <div className="mb-3"><label className="form-label block mb-1">Your Email</label><input type="email" name="from_email" placeholder="e.g. ahmed@example.com" value=${form.email} onChange=${ch('email')} className=${ic('email')} />${errors.email && html`<p className="text-red-400 text-[10px] mt-0.5"><i className="fa-solid fa-circle-exclamation text-[8px]"></i> ${errors.email}</p>`}</div>
+                                <div className="mb-3"><label className="form-label block mb-1">Subject</label><input type="text" name="subject" placeholder="e.g. Project Collaboration" value=${form.subject} onChange=${ch('subject')} className=${ic('subject')} />${errors.subject && html`<p className="text-red-400 text-[10px] mt-0.5"><i className="fa-solid fa-circle-exclamation text-[8px]"></i> ${errors.subject}</p>`}</div>
+                                <div className="mb-4 flex-1 flex flex-col min-w-0"><label className="form-label block mb-1">Message</label><textarea name="message" rows="3" placeholder="Write your message here..." value=${form.message} onChange=${ch('message')} className=${ic('message')+' resize-none flex-1 min-w-0'}></textarea>${errors.message && html`<p className="text-red-400 text-[10px] mt-0.5"><i className="fa-solid fa-circle-exclamation text-[8px]"></i> ${errors.message}</p>`}</div>
                                 <button type="submit" disabled=${sending} className="btn-primary w-full py-3 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 flex-shrink-0">${sending?html`<span className="spinner"></span> Sending...`:html`<i className="fa-solid fa-paper-plane text-xs"></i> Send Message`}</button>
                             </form>
                         </div>
@@ -416,7 +626,7 @@
             return html`<footer className="relative border-t border-white/5 py-6">
                 <div className="max-w-7xl mx-auto px-5">
                     <div className="flex flex-col md:flex-row items-center justify-between gap-3">
-                        <div className="flex items-center gap-2"><span className="text-lg font-black">F<span className="text-primary">K</span></span><span className="text-gray-600 text-xs">|</span><span className="text-xs text-gray-500">Frontend Developer</span></div>
+                        <div className="flex items-center gap-2"><span className="text-lg font-black">F<span className="text-primary">K</span></span><span className="text-gray-600 text-xs">|</span><span className="text-xs text-gray-500">Frontend Developer & Junior Full Stack Developer</span></div>
                         <p className="text-xs text-gray-600">© 2025 <span className="footer-name font-bold">Fardeen Khan</span>. Built with <span className="text-primary">❤</span> and ☕</p>
                         <div className="flex items-center gap-4">
                             <a href=${SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-white transition-colors"><i className="fa-brands fa-github"></i></a>
@@ -431,15 +641,27 @@
 
         function BackToTop() {
             var sy = useScrollY();
-            return html`<button onClick=${function(){window.scrollTo({top:0,behavior:'smooth'})}} className=${'back-top fixed bottom-6 right-6 w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center z-40 shadow-lg '+(sy>500?'visible':'')} aria-label="Back to top"><i className="fa-solid fa-arrow-up text-sm"></i></button>`;
+            return html`<button onClick=${function(){scrollTo('#home')}} className=${'back-top fixed bottom-6 right-6 w-10 h-10 rounded-full glass-strong flex items-center justify-center z-40 '+(sy>400?'visible':'')} aria-label="Back to top"><i className="fa-solid fa-arrow-up text-primary text-sm"></i></button>`;
         }
 
         function App() {
-            return html`<${Fragment}><${Preloader} /><${Navbar} /><${Hero} /><${About} /><${Skills} /><${Projects} /><${Contact} /><${Footer} /><${BackToTop} /><//>`;
+            return html`<${ErrorBoundaryWrap}>
+                <${Preloader} />
+                <${Navbar} />
+                <main>
+                    <${Hero} />
+                    <${About} />
+                    <${Skills} />
+                    <${Projects} />
+                    <${Contact} />
+                </main>
+                <${Footer} />
+                <${BackToTop} />
+            </${ErrorBoundaryWrap}>`;
         }
 
-        try { ReactDOM.createRoot(document.getElementById('root')).render(html`<${ErrorBoundaryWrap}><${App} /><//>`); }
-        catch(err) { console.error('Render Error:',err); var pl=document.getElementById('preloader'); if(pl)pl.classList.add('hidden'); document.getElementById('root').innerHTML='<div style="display:flex;align-items:center;justify-content:center;min-height:100vh;padding:2rem;text-align:center"><div><p style="color:#ef4444;font-size:1.2rem;margin-bottom:1rem">Error: '+err.message+'</p><button onclick="location.reload()" style="background:#0088FF;color:#fff;border:none;padding:.75rem 2rem;border-radius:9999px;cursor:pointer;font-weight:600">Reload</button></div></div>'; }
+        var root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(html`<${App} />`);
     })();
     </script>
 </body>
