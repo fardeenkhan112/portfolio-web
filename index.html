@@ -4,14 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%230088FF'/%3E%3Cstop offset='100%25' style='stop-color:%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='20' fill='url(%23g)'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='48' font-weight='900' fill='white' text-anchor='middle'%3EFK%3C/text%3E%3C/svg%3E">
-    <title>Fardeen Khan | Frontend Developer & Junior Full Stack Developer</title>
-    <meta name="description" content="Frontend Developer and Junior Full Stack Developer skilled in React, JavaScript, Node.js, Express.js, MongoDB, and modern web technologies. Building responsive and scalable web applications.">
-    <meta property="og:title" content="Fardeen Khan | Frontend Developer & Junior Full Stack Developer">
-    <meta property="og:description" content="Frontend Developer and Junior Full Stack Developer skilled in React, JavaScript, Node.js, Express.js, MongoDB, and modern web technologies.">
+    <title>Fardeen Khan | Mern-Stack Web Developer</title>
+    <meta name="description" content="Mern-Stack Web Developer skilled in React, JavaScript, TypeScript, Node.js, Express.js, MongoDB, PostgreSQL, and modern web technologies. Building responsive, scalable and production-oriented web applications.">
+    <meta property="og:title" content="Fardeen Khan | Mern-Stack Web Developer">
+    <meta property="og:description" content="Mern-Stack Web Developer skilled in React, JavaScript, TypeScript, Node.js, Express.js, MongoDB, PostgreSQL, and modern web technologies.">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Fardeen Khan | Frontend Developer & Junior Full Stack Developer">
-    <meta name="twitter:description" content="Frontend Developer and Junior Full Stack Developer skilled in React, JavaScript, Node.js, Express.js, MongoDB, and modern web technologies.">
+    <meta name="twitter:title" content="Fardeen Khan | Mern Web Developer">
+    <meta name="twitter:description" content="Mern Web Developer skilled in React, JavaScript, TypeScript, Node.js, Express.js, MongoDB, PostgreSQL, and modern web technologies.">
+    <meta name="theme-color" content="#0088FF">
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -29,17 +30,19 @@
     <script src="https://unpkg.com/htm@3.1.1/dist/htm.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
     <style>
         html,body{overflow-x:hidden;scrollbar-gutter:stable}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Inter',sans-serif;background:#050505;color:#fff}
-::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#050505}::-webkit-scrollbar-thumb{background:#0088FF;border-radius:10px}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#050505}::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#0088FF,#a855f7);border-radius:10px}
 .preloader{position:fixed;inset:0;z-index:9999;background:#050505;display:flex;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
 .preloader.hidden{opacity:0;visibility:hidden;pointer-events:none}
 .loader-ring{width:50px;height:50px;border:3px solid rgba(0,136,255,.15);border-top-color:#0088FF;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.blob{position:absolute;border-radius:50%;filter:blur(120px);opacity:.08;pointer-events:none}
+.scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#0088FF,#a855f7);z-index:9998;pointer-events:none;width:0}
+.blob{position:absolute;border-radius:50%;filter:blur(120px);opacity:.07;pointer-events:none}
 .blob-1{width:400px;height:400px;background:#0088FF;top:5%;left:5%;animation:bm1 10s ease-in-out infinite}
 .blob-2{width:300px;height:300px;background:#a855f7;top:50%;right:5%;animation:bm2 12s ease-in-out infinite}
 .blob-3{width:250px;height:250px;background:#0088FF;bottom:5%;left:35%;animation:bm3 14s ease-in-out infinite}
@@ -49,25 +52,25 @@ body{font-family:'Inter',sans-serif;background:#050505;color:#fff}
 .dot-grid{background-image:radial-gradient(rgba(255,255,255,.03) 1px,transparent 1px);background-size:28px 28px}
 .glass{background:rgba(255,255,255,.03);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.06)}
 .glass-strong{background:rgba(255,255,255,.04);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.07)}
-.glass-nav{background:rgba(5,5,5,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.05)}
+.glass-nav{background:rgba(5,5,5,.8);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid rgba(255,255,255,.05)}
 .gradient-text{background:linear-gradient(135deg,#fff 0%,#0088FF 60%,#a855f7 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .gradient-text-blue{background:linear-gradient(135deg,#0088FF,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .footer-name{background:linear-gradient(135deg,#0088FF,#a855f7,#0088FF);background-size:200% 200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:nameGlow 3s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(0,136,255,.4))}
 @keyframes nameGlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .cursor-blink{display:inline-block;width:3px;height:.9em;background:#0088FF;margin-left:2px;vertical-align:text-bottom;animation:cb .7s step-end infinite}
 @keyframes cb{0%,100%{opacity:1}50%{opacity:0}}
-.nav-link{position:relative;transition:color .3s}.nav-link::after{content:'';position:absolute;bottom:-4px;left:50%;width:0;height:2px;background:#0088FF;transition:all .3s;transform:translateX(-50%);border-radius:2px}.nav-link:hover::after,.nav-link.active::after{width:100%}.nav-link:hover,.nav-link.active{color:#fff}
+.nav-link{position:relative;transition:color .3s}.nav-link::after{content:'';position:absolute;bottom:-4px;left:50%;width:0;height:2px;background:linear-gradient(90deg,#0088FF,#a855f7);transition:all .3s;transform:translateX(-50%);border-radius:2px}.nav-link:hover::after,.nav-link.active::after{width:100%}.nav-link:hover,.nav-link.active{color:#fff}
 .skill-category{transition:all .4s cubic-bezier(.16,1,.3,1)}.skill-category:hover{transform:translateY(-6px);border-color:rgba(0,136,255,.25);box-shadow:0 20px 40px rgba(0,0,0,.3)}
 .skill-item{transition:all .3s}.skill-item:hover{transform:scale(1.08)}
-.project-card{transition:all .5s cubic-bezier(.16,1,.3,1)}.project-card:hover{transform:translateY(-6px);box-shadow:0 25px 50px rgba(0,0,0,.4)}.project-card:hover .project-img{transform:scale(1.04)}.project-img{transition:transform .7s cubic-bezier(.16,1,.3,1)}
-.project-overlay{opacity:0;transition:all .5s}
-.project-card:hover .project-overlay{opacity:1}
+.project-card{transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s cubic-bezier(.16,1,.3,1)}.project-card:hover{box-shadow:0 25px 50px rgba(0,0,0,.4)}.project-card:hover .project-img{transform:scale(1.04)}.project-img{transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.project-overlay{opacity:0;transition:all .5s}.project-card:hover .project-overlay{opacity:1}
 .stat-card{transition:all .3s}.stat-card:hover{transform:translateY(-3px);border-color:rgba(0,136,255,.15)}
 .reveal{opacity:0;transform:translateY(40px)}.reveal-left{opacity:0;transform:translateX(-40px)}.reveal-right{opacity:0;transform:translateX(40px)}.reveal-scale{opacity:0;transform:scale(.92)}
 .section-line{width:50px;height:3px;background:linear-gradient(90deg,#0088FF,#a855f7);border-radius:3px}
 .badge-glow{box-shadow:0 0 10px rgba(0,136,255,.2)}
-.btn-primary{background:#0088FF;color:#fff;transition:all .3s;position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center}.btn-primary:hover:not(:disabled){background:#fff;color:#000;transform:translateY(-2px)}.btn-primary:disabled{opacity:.6;cursor:not-allowed}.btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,.1),transparent);transform:translateX(-100%);transition:transform .5s}.btn-primary:hover:not(:disabled)::before{transform:translateX(100%)}
-.btn-outline{border:1px solid rgba(255,255,255,.15);color:#fff;transition:all .3s;display:inline-flex;align-items:center;justify-content:center}.btn-outline:hover{border-color:#0088FF;color:#0088FF;background:rgba(0,136,255,.05);transform:translateY(-2px)}
+.btn-primary{background:#0088FF;color:#fff;transition:all .3s;position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center}.btn-primary:hover:not(:disabled){background:#fff;color:#000;transform:translateY(-2px);box-shadow:0 8px 25px rgba(0,136,255,.25)}.btn-primary:disabled{opacity:.6;cursor:not-allowed}.btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,.1),transparent);transform:translateX(-100%);transition:transform .5s}.btn-primary:hover:not(:disabled)::before{transform:translateX(100%)}
+.btn-outline{border:1px solid rgba(255,255,255,.15);color:#fff;transition:all .3s;display:inline-flex;align-items:center;justify-content:center}.btn-outline:hover{border-color:#0088FF;color:#0088FF;background:rgba(0,136,255,.05);transform:translateY(-2px);box-shadow:0 4px 15px rgba(0,136,255,.1)}
+.btn-ghost{color:#9ca3af;transition:all .3s;display:inline-flex;align-items:center;justify-content:center}.btn-ghost:hover{color:#fff;background:rgba(255,255,255,.05);transform:translateY(-1px)}
 .btn-sm{padding:.5rem 1rem;font-size:.7rem;border-radius:.625rem;gap:.375rem}
 .btn-md{padding:.625rem 1.25rem;font-size:.75rem;border-radius:.75rem;gap:.5rem}
 .back-top{opacity:0;visibility:hidden;transition:all .3s}.back-top.visible{opacity:1;visibility:visible}.back-top:hover{transform:translateY(-3px)}
@@ -75,13 +78,10 @@ body{font-family:'Inter',sans-serif;background:#050505;color:#fff}
 .tech-tag{background:rgba(0,136,255,.08);border:1px solid rgba(0,136,255,.12);color:#7dd3fc;transition:all .2s;white-space:nowrap}.tech-tag:hover{background:rgba(0,136,255,.15);border-color:rgba(0,136,255,.25)}
 .float-slow{animation:floatSlow 6s ease-in-out infinite}@keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
 .contact-link{transition:all .3s}.contact-link:hover{transform:translateX(6px);border-color:rgba(255,255,255,.1)}.contact-link:hover .contact-icon{background:#0088FF;color:#fff;border-color:#0088FF}.contact-icon{transition:all .3s}
-.timeline-dot{width:12px;height:12px;background:#0088FF;border-radius:50%;box-shadow:0 0 10px rgba(0,136,255,.3)}
-.particle{position:absolute;border-radius:50%;opacity:0;pointer-events:none}
 .form-input{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);color:#fff;transition:all .3s;outline:none;min-width:0;width:100%}.form-input:focus{border-color:#0088FF;box-shadow:0 0 0 3px rgba(0,136,255,.08);background:rgba(255,255,255,.04)}.form-input::placeholder{color:#4b5563}
 .form-label{color:#9ca3af;font-size:11px;font-weight:500;letter-spacing:.5px}
 .toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(100px);z-index:9999;transition:all .4s cubic-bezier(.16,1,.3,1);opacity:0;pointer-events:none}.toast.show{transform:translateX(-50%) translateY(0);opacity:1;pointer-events:auto}
 .spinner{width:18px;height:18px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;display:inline-block}
-.contact-grid{display:grid;grid-template-columns:1fr;gap:1.25rem}@media(min-width:768px){.contact-grid{grid-template-columns:1fr 1fr}}
 .error-fallback{position:fixed;inset:0;z-index:99999;background:#050505;display:flex;align-items:center;justify-content:center;padding:2rem}
 .error-fallback pre{background:rgba(255,255,255,.05);padding:1.5rem;border-radius:1rem;overflow:auto;max-width:600px;max-height:50vh;font-size:11px;color:#ef4444;border:1px solid rgba(239,68,68,.2);text-align:left;white-space:pre-wrap;word-break:break-all}
 .project-img-wrap{position:relative;background:linear-gradient(135deg,#080808,#0d0d0d,#0a0a0f);overflow:hidden;display:flex;align-items:center;justify-content:center}
@@ -96,26 +96,39 @@ body{font-family:'Inter',sans-serif;background:#050505;color:#fff}
 @keyframes borderShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 .featured-badge{background:linear-gradient(135deg,#0088FF,#a855f7);animation:featuredPulse 2s ease-in-out infinite}
 @keyframes featuredPulse{0%,100%{box-shadow:0 0 10px rgba(0,136,255,.3)}50%{box-shadow:0 0 20px rgba(0,136,255,.5)}}
-.journey-step{position:relative;padding-left:2rem}
-.journey-step::before{content:'';position:absolute;left:0.4rem;top:1.5rem;bottom:-1.5rem;width:2px;background:linear-gradient(180deg,#0088FF,#a855f7)}
-.journey-step:last-child::before{display:none}
-.journey-dot{position:absolute;left:0;top:0.6rem;width:1rem;height:1rem;background:#0088FF;border-radius:50%;box-shadow:0 0 10px rgba(0,136,255,.4)}
-.project-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
-.project-actions a{flex-shrink:0}
+.project-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}.project-actions a,.project-actions button{flex-shrink:0}
 #skills-grid{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center}
 #skills-grid>.sk-r{width:100%}
 @media(min-width:640px){#skills-grid>.sk-r{width:calc(50% - .5rem)}}
 @media(min-width:1024px){#skills-grid>.sk-r{width:calc(33.333% - .667rem)}}
-@media(max-width:374px){.hero-name{font-size:2.6rem!important;line-height:1!important}.hero-typing{font-size:.95rem!important}.hero-btns{flex-direction:column;width:100%}.hero-btns a{width:100%;justify-content:center}.blob,.particle{display:none!important}.stat-card{padding:.6rem!important}.stat-card p:first-child{font-size:1.4rem!important}.skill-category{padding:.75rem!important}.skill-icon{width:2.2rem!important;height:2.2rem!important;min-width:2.2rem!important}.skill-icon i{font-size:.8rem!important}.project-card h3{font-size:1rem!important}.contact-link{padding:.65rem!important}.contact-icon{width:2.4rem!important;height:2.4rem!important;min-width:2.4rem!important}.form-input{padding:.5rem .6rem!important;font-size:.75rem!important}.project-actions{gap:.375rem}.project-actions a{font-size:.6rem!important;padding:.4rem .75rem!important}#skills-grid>.sk-r{width:100%!important}.project-img-wrap img{padding:.4rem!important}}
-@media(min-width:375px) and (max-width:479px){.hero-name{font-size:3rem!important}.hero-typing{font-size:1.1rem!important}.skill-category{padding:.9rem!important}.contact-link{padding:.75rem!important}}
-@media(min-width:480px) and (max-width:639px){.hero-name{font-size:3.6rem!important}.hero-typing{font-size:1.25rem!important}}
-@media(min-width:640px) and (max-width:767px){.hero-name{font-size:4.5rem!important}.hero-typing{font-size:1.5rem!important}#skills-grid>.sk-r{width:calc(50% - .5rem)!important}}
-@media(min-width:768px) and (max-width:1023px){.hero-name{font-size:5.5rem!important}.about-image-wrapper{max-width:360px!important}#skills-grid>.sk-r{width:calc(50% - .5rem)!important}}
-@media(min-width:1024px) and (max-width:1279px){.about-image-wrapper{max-width:400px!important}}
+.core-stack-item{transition:all .3s}.core-stack-item:hover{transform:translateY(-4px) scale(1.05);box-shadow:0 8px 20px rgba(0,136,255,.15);border-color:rgba(0,136,255,.3)}
+.wib-card{transition:all .4s cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden}.wib-card:hover{transform:translateY(-8px);border-color:rgba(0,136,255,.2)}.wib-card::before{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(135deg,transparent 40%,rgba(0,136,255,.15),transparent 60%);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:0;transition:opacity .4s}.wib-card:hover::before{opacity:1}
+.bc-card{transition:all .3s}.bc-card:hover{transform:translateY(-3px);border-color:rgba(0,136,255,.2);background:rgba(255,255,255,.04)}
+.filter-btn{transition:all .3s;position:relative}.filter-btn.active{color:#fff;background:rgba(0,136,255,.12);border-color:rgba(0,136,255,.3)}.filter-btn:hover:not(.active){color:#fff;background:rgba(255,255,255,.04)}
+.modal-overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:1.5rem;opacity:0;pointer-events:none;transition:opacity .3s}.modal-overlay.open{opacity:1;pointer-events:auto}
+.modal-content{max-width:700px;width:100%;max-height:85vh;overflow-y:auto;transform:translateY(30px) scale(.97);transition:transform .4s cubic-bezier(.16,1,.3,1)}.modal-overlay.open .modal-content{transform:translateY(0) scale(1)}
+.journey-line{position:absolute;left:5px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,#0088FF,#a855f7,transparent);transform-origin:top;transform:scaleY(0)}
+.journey-dot-outer{width:14px;height:14px;border-radius:50%;border:2px solid #0088FF;background:#050505;display:flex;align-items:center;justify-content:center;position:relative;z-index:2;transition:all .3s;flex-shrink:0}
+.journey-dot-outer::after{content:'';width:6px;height:6px;border-radius:50%;background:#0088FF}
+.journey-item:hover .journey-dot-outer{border-color:#a855f7;box-shadow:0 0 12px rgba(0,136,255,.4)}
+.about-card{transition:all .3s}.about-card:hover{transform:translateY(-3px);border-color:rgba(0,136,255,.2)}
+.three-container{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}.three-container canvas{width:100%!important;height:100%!important}
+.status-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px rgba(34,197,94,.4);animation:statusPulse 2s ease-in-out infinite;flex-shrink:0}
+@keyframes statusPulse{0%,100%{box-shadow:0 0 8px rgba(34,197,94,.4)}50%{box-shadow:0 0 16px rgba(34,197,94,.6)}}
+.link-underline{position:relative}.link-underline::after{content:'';position:absolute;bottom:-1px;left:0;width:0;height:1px;background:#0088FF;transition:width .3s}.link-underline:hover::after{width:100%}
+.social-icon{transition:all .3s}.social-icon:hover{transform:scale(1.15);color:#0088FF}
+.line-clamp-3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+@media(max-width:374px){.hero-name{font-size:2.6rem!important;line-height:1!important}.hero-typing{font-size:.95rem!important}.hero-btns{flex-direction:column;width:100%}.hero-btns a,.hero-btns button{width:100%;justify-content:center}.blob{display:none!important}.stat-card{padding:.6rem!important}.stat-card p:first-child{font-size:1.4rem!important}.skill-category{padding:.75rem!important}.project-card h3{font-size:1rem!important}.contact-link{padding:.65rem!important}.form-input{padding:.5rem .6rem!important;font-size:.75rem!important}.project-actions{gap:.375rem}.project-actions a,.project-actions button{font-size:.6rem!important;padding:.4rem .75rem!important}#skills-grid>.sk-r{width:100%!important}.project-img-wrap img{padding:.4rem!important}.wib-grid{grid-template-columns:1fr!important}.bc-grid{grid-template-columns:1fr!important}.core-stack-grid{gap:.375rem!important}}
+@media(min-width:375px) and (max-width:479px){.hero-name{font-size:3rem!important}.hero-typing{font-size:1.1rem!important}.skill-category{padding:.9rem!important}.contact-link{padding:.75rem!important}.wib-grid{grid-template-columns:1fr!important}.bc-grid{grid-template-columns:1fr 1fr!important}}
+@media(min-width:480px) and (max-width:639px){.hero-name{font-size:3.6rem!important}.hero-typing{font-size:1.25rem!important}.wib-grid{grid-template-columns:1fr 1fr!important}}
+@media(min-width:640px) and (max-width:767px){.hero-name{font-size:4.5rem!important}.hero-typing{font-size:1.5rem!important}#skills-grid>.sk-r{width:calc(50% - .5rem)!important}.wib-grid{grid-template-columns:1fr 1fr!important}.bc-grid{grid-template-columns:1fr 1fr!important}}
+@media(min-width:768px) and (max-width:1023px){.hero-name{font-size:5.5rem!important}#skills-grid>.sk-r{width:calc(50% - .5rem)!important}.bc-grid{grid-template-columns:repeat(3,1fr)!important}}
+@media(min-width:1024px) and (max-width:1279px){.bc-grid{grid-template-columns:repeat(4,1fr)!important}}
 @media(hover:none) and (pointer:coarse){.project-overlay{opacity:1!important}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.blob,.particle{display:none!important}.cursor-blink{animation:none!important;opacity:1!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.blob{display:none!important}.cursor-blink{animation:none!important;opacity:1!important}.three-container{display:none!important}.journey-line{transform:scaleY(1)!important}}
 @supports(padding:env(safe-area-inset-bottom)){.back-top{bottom:calc(1.5rem + env(safe-area-inset-bottom))!important}.toast{bottom:calc(1.5rem + env(safe-area-inset-bottom))!important}}
-@media(max-height:500px) and (orientation:landscape){#home{min-height:auto!important;padding-top:5rem!important;padding-bottom:2rem!important}.hero-scroll{display:none!important}.hero-badge{margin-bottom:.3rem!important}.hero-greeting{margin-bottom:.15rem!important}.hero-name{margin-bottom:.15rem!important}.hero-typing{margin-bottom:.3rem!important;height:auto!important}.hero-desc{margin-bottom:.5rem!important}}
+@media(max-height:500px) and (orientation:landscape){#home{min-height:auto!important;padding-top:5rem!important;padding-bottom:2rem!important}.hero-scroll{display:none!important}}
     </style>
 </head>
 <body>
@@ -131,168 +144,269 @@ body{font-family:'Inter',sans-serif;background:#050505;color:#fff}
             <p id="toast-msg" class="text-sm font-medium"></p>
         </div>
     </div>
+    <div id="scroll-progress" class="scroll-progress"></div>
     <div id="root"></div>
 
-    <script>
+        <script>
     (function() {
         'use strict';
         var html = htm.bind(React.createElement);
         var useState = React.useState;
         var useEffect = React.useEffect;
         var useRef = React.useRef;
+        var useCallback = React.useCallback;
         var Fragment = React.Fragment;
 
+        /* ─── EmailJS Config ─── */
         var EMAILJS_PUBLIC_KEY = 'dIc-pfo-rSoJgTagJ';
         var EMAILJS_SERVICE_ID = 'service_uvsuxr9';
         var EMAILJS_TEMPLATE_ID = 'template_sizguld';
         var EMAILJS_API_URL = 'https://api.emailjs.com/api/v1.0/email/send';
 
+        /* ─── Nav Links ─── */
         var NAV_LINKS = [
             { label: 'Home', href: '#home' },
             { label: 'About', href: '#about' },
             { label: 'Skills', href: '#skills' },
             { label: 'Projects', href: '#projects' },
+            { label: 'Journey', href: '#journey' },
             { label: 'Contact', href: '#contact' }
         ];
 
+        /* ─── Core Stack ─── */
+        var CORE_STACK = [
+            { name: 'React', icon: 'fa-brands fa-react', color: '#61DAFB' },
+            { name: 'JavaScript', icon: 'fa-brands fa-js', color: '#F7DF1E' },
+            { name: 'TypeScript', icon: 'fa-solid fa-code', color: '#3178C6' },
+            { name: 'Node.js', icon: 'fa-brands fa-node-js', color: '#68A063' },
+            { name: 'Express', icon: 'fa-solid fa-server', color: '#68A063' },
+            { name: 'MongoDB', icon: 'fa-solid fa-database', color: '#47A248' },
+            { name: 'PostgreSQL', icon: 'fa-solid fa-database', color: '#336791' },
+            { name: 'Tailwind', icon: 'fa-solid fa-wind', color: '#06B6D4' },
+            { name: 'Git', icon: 'fa-brands fa-git-alt', color: '#F05032' },
+            { name: 'Docker', icon: 'fa-brands fa-docker', color: '#2496ED' }
+        ];
+
+        /* ─── Skill Categories ─── */
         var SKILL_CATEGORIES = [
             {
                 title: 'Frontend Development',
                 icon: 'fa-solid fa-laptop-code',
                 color: '#61DAFB',
+                description: 'Modern interfaces with React, TypeScript & responsive design',
                 skills: [
                     { name: 'HTML5', icon: 'fa-brands fa-html5', color: '#E34F26' },
                     { name: 'CSS3', icon: 'fa-brands fa-css3-alt', color: '#1572B6' },
                     { name: 'JavaScript', icon: 'fa-brands fa-js', color: '#F7DF1E' },
+                    { name: 'TypeScript', icon: 'fa-solid fa-code', color: '#3178C6' },
                     { name: 'React.js', icon: 'fa-brands fa-react', color: '#61DAFB' },
+                    { name: 'Next.js', icon: 'fa-solid fa-n', color: '#ffffff' },
                     { name: 'React Hooks', icon: 'fa-solid fa-code', color: '#61DAFB' },
                     { name: 'React Router', icon: 'fa-solid fa-route', color: '#61DAFB' },
+                    { name: 'Redux Toolkit', icon: 'fa-solid fa-s', color: '#764ABC' },
+                    { name: 'Context API', icon: 'fa-solid fa-layer-group', color: '#61DAFB' },
                     { name: 'Tailwind CSS', icon: 'fa-solid fa-wind', color: '#06B6D4' },
                     { name: 'Bootstrap', icon: 'fa-brands fa-bootstrap', color: '#7952B3' },
-                    { name: 'Responsive Design', icon: 'fa-solid fa-mobile-screen-button', color: '#38bdf8' }
+                    { name: 'Material UI', icon: 'fa-solid fa-palette', color: '#0081CB' },
+                    { name: 'Responsive Design', icon: 'fa-solid fa-mobile-screen-button', color: '#38bdf8' },
+                    { name: 'GSAP', icon: 'fa-solid fa-wand-magic-sparkles', color: '#88CE02' }
                 ]
             },
             {
                 title: 'Backend Development',
                 icon: 'fa-solid fa-server',
                 color: '#68A063',
+                description: 'REST APIs, authentication, real-time & server-side logic',
                 skills: [
                     { name: 'Node.js', icon: 'fa-brands fa-node-js', color: '#68A063' },
                     { name: 'Express.js', icon: 'fa-solid fa-server', color: '#68A063' },
                     { name: 'REST APIs', icon: 'fa-solid fa-plug', color: '#68A063' },
-                    { name: 'CORS', icon: 'fa-solid fa-shield-halved', color: '#68A063' },
-                    { name: 'dotenv', icon: 'fa-solid fa-gear', color: '#68A063' },
-                    { name: 'Nodemon', icon: 'fa-solid fa-rotate', color: '#68A063' }
+                    { name: 'GraphQL', icon: 'fa-solid fa-diagram-project', color: '#E535AB' },
+                    { name: 'WebSockets', icon: 'fa-solid fa-plug-circle-bolt', color: '#68A063' },
+                    { name: 'Authentication', icon: 'fa-solid fa-shield-halved', color: '#22c55e' },
+                    { name: 'Authorization', icon: 'fa-solid fa-lock', color: '#22c55e' },
+                    { name: 'Multer', icon: 'fa-solid fa-cloud-arrow-up', color: '#68A063' },
+                    { name: 'Payment Integration', icon: 'fa-solid fa-credit-card', color: '#a855f7' }
                 ]
             },
             {
-                title: 'Database & Auth',
+                title: 'Databases',
                 icon: 'fa-solid fa-database',
                 color: '#47A248',
+                description: 'MongoDB, PostgreSQL, Firebase & data modeling',
                 skills: [
                     { name: 'MongoDB', icon: 'fa-solid fa-database', color: '#47A248' },
                     { name: 'Mongoose', icon: 'fa-solid fa-cube', color: '#47A248' },
                     { name: 'MongoDB Atlas', icon: 'fa-solid fa-cloud', color: '#47A248' },
-                    { name: 'Firebase Auth', icon: 'fa-solid fa-fire', color: '#FFCA28' },
+                    { name: 'PostgreSQL', icon: 'fa-solid fa-database', color: '#336791' },
+                    { name: 'Sequelize', icon: 'fa-solid fa-cube', color: '#336791' },
+                    { name: 'Firebase RTDB', icon: 'fa-solid fa-bolt', color: '#FFCA28' },
                     { name: 'Firestore', icon: 'fa-solid fa-fire-flame-curved', color: '#FFCA28' },
-                    { name: 'RT Database', icon: 'fa-solid fa-bolt', color: '#FFCA28' }
+                    { name: 'Supabase', icon: 'fa-solid fa-bolt', color: '#3ECF8E' }
                 ]
             },
             {
-                title: 'Tools & Deploy',
-                icon: 'fa-solid fa-toolbox',
+                title: 'DevOps / Deployment',
+                icon: 'fa-solid fa-rocket',
                 color: '#00C7B7',
+                description: 'Git workflows, Docker, CI/CD & cloud hosting',
                 skills: [
                     { name: 'Git', icon: 'fa-brands fa-git-alt', color: '#F05032' },
                     { name: 'GitHub', icon: 'fa-brands fa-github', color: '#ffffff' },
-                    { name: 'VS Code', icon: 'fa-solid fa-code', color: '#007ACC' },
-                    { name: 'Postman', icon: 'fa-solid fa-paper-plane', color: '#FF6C37' },
-                    { name: 'npm', icon: 'fa-brands fa-npm', color: '#CB3837' },
-                    { name: 'Netlify', icon: 'fa-solid fa-cloud-arrow-up', color: '#00C7B7' },
+                    { name: 'Docker', icon: 'fa-brands fa-docker', color: '#2496ED' },
+                    { name: 'CI/CD', icon: 'fa-solid fa-arrows-spin', color: '#22c55e' },
                     { name: 'Vercel', icon: 'fa-solid fa-cloud-arrow-up', color: '#ffffff' },
-                    { name: 'Northflank', icon: 'fa-solid fa-cloud', color: '#4F46E5' }
+                    { name: 'Netlify', icon: 'fa-solid fa-cloud-arrow-up', color: '#00C7B7' },
+                    { name: 'Cloud Deployment', icon: 'fa-solid fa-cloud', color: '#4F46E5' },
+                    { name: 'Production Deploy', icon: 'fa-solid fa-globe', color: '#22c55e' },
+                    { name: 'Node.js Optimization', icon: 'fa-solid fa-gauge-high', color: '#68A063' }
                 ]
             },
             {
-                title: 'Currently Learning',
-                icon: 'fa-solid fa-graduation-cap',
-                color: '#F59E0B',
-                isLearning: true,
+                title: 'Scalable Systems',
+                icon: 'fa-solid fa-chart-line',
+                color: '#a855f7',
+                description: 'Caching, queues, optimization & architecture patterns',
                 skills: [
-                    { name: 'TypeScript', icon: 'fa-solid fa-code', color: '#3178C6' },
-                    { name: 'Next.js', icon: 'fa-solid fa-n', color: '#ffffff' },
-                    { name: 'Advanced React', icon: 'fa-brands fa-react', color: '#61DAFB' },
-                    { name: 'Full-Stack Patterns', icon: 'fa-solid fa-layer-group', color: '#a855f7' }
+                    { name: 'Caching', icon: 'fa-solid fa-bolt', color: '#f59e0b' },
+                    { name: 'Messaging Queues', icon: 'fa-solid fa-envelope', color: '#a855f7' },
+                    { name: 'API Optimization', icon: 'fa-solid fa-gauge-high', color: '#22c55e' },
+                    { name: 'Real-Time Systems', icon: 'fa-solid fa-signal', color: '#0088FF' },
+                    { name: 'Scalable Architecture', icon: 'fa-solid fa-sitemap', color: '#a855f7' },
+                    { name: 'Containerization', icon: 'fa-brands fa-docker', color: '#2496ED' }
                 ]
             }
         ];
 
+        /* ─── Backend Capabilities ─── */
+        var BACKEND_CAPABILITIES = [
+            { title: 'APIs', subtitle: 'REST + GraphQL', icon: 'fa-solid fa-plug', color: '#68A063' },
+            { title: 'Authentication', subtitle: 'Login, Signup & Security', icon: 'fa-solid fa-shield-halved', color: '#22c55e' },
+            { title: 'Databases', subtitle: 'MongoDB + PostgreSQL', icon: 'fa-solid fa-database', color: '#47A248' },
+            { title: 'Real-Time', subtitle: 'WebSockets', icon: 'fa-solid fa-plug-circle-bolt', color: '#0088FF' },
+            { title: 'Media', subtitle: 'Multer / file uploads', icon: 'fa-solid fa-cloud-arrow-up', color: '#68A063' },
+            { title: 'Payments', subtitle: 'Payment integration', icon: 'fa-solid fa-credit-card', color: '#a855f7' },
+            { title: 'Performance', subtitle: 'Caching + optimization', icon: 'fa-solid fa-gauge-high', color: '#f59e0b' },
+            { title: 'Infrastructure', subtitle: 'Docker + CI/CD + cloud', icon: 'fa-solid fa-rocket', color: '#2496ED' }
+        ];
+
+        /* ─── What I Build ─── */
+        var WHAT_I_BUILD = [
+            { title: 'Modern Frontends', description: 'Responsive and interactive React interfaces with TypeScript, Tailwind CSS, and polished user experiences.', icon: 'fa-solid fa-laptop-code', color: '#61DAFB' },
+            { title: 'MERN Stack Applications', description: 'Frontend + API + database integration with React, Node.js, Express, and MongoDB or PostgreSQL.', icon: 'fa-solid fa-layer-group', color: '#0088FF' },
+            { title: 'Backend APIs', description: 'REST APIs, GraphQL, authentication, databases and server-side logic with Node.js and Express.', icon: 'fa-solid fa-server', color: '#68A063' },
+            { title: 'Production Systems', description: 'Deployment, Docker, CI/CD, caching and performance optimization for scalable applications.', icon: 'fa-solid fa-rocket', color: '#a855f7' }
+        ];
+
+        /* ─── Project Filters ─── */
+        var PROJECT_FILTERS = [
+            { label: 'All', value: 'all' },
+            { label: 'Frontend', value: 'frontend' },
+            { label: 'Full-Stack', value: 'fullstack' },
+            { label: 'E-Commerce', value: 'ecommerce' },
+            { label: 'Restaurant', value: 'restaurant' }
+        ];
+
+        /* ─── Projects ─── */
         var PROJECTS = [
+           {
+            title: 'UNO CARD GAME',
+            subtitle: 'Real-Time Multiplayer UNO Game',
+            description: 'A real-time multiplayer UNO card game built with React, TypeScript, Express.js, Node.js and Socket.IO. Supports up to 8 players in a room with real-time gameplay, room creation and joining through 4-digit codes or QR codes, player chat and group voice calls.',
+            features: ['Real-time multiplayer gameplay', 'Up to 8 players per room', 'Room creation & joining', '4-digit room code', 'QR code room joining', 'Real-time player chat', 'Group voice calls', 'Real-time player interaction'],
+            tech: ['React', 'TypeScript', 'Node.js', 'Express.js', 'Socket.IO'],
+            categories: ['react', 'typescript', 'multiplayer', 'games'],
+            image: './images/uno.png',
+            link: 'https://uno-king.dockhosting.dev/',
+            github: 'https://github.com/fardeenkhan112/UNO-king',
+            status: 'Live',
+            statusColor: '#22c55e',
+            featured: false,
+            badge: 'Multiplayer'
+           },
             {
                 title: 'SHOP.CO',
-                subtitle: 'Full-Stack E-Commerce Website',
-                description: 'A full-stack e-commerce website built from a Figma design with React frontend and Node.js/Express/MongoDB backend. Features product listing, cart management, category pages, and REST API integration.',
-                tech: ['React', 'Vite', 'JavaScript', 'Tailwind CSS', 'React Router', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'REST API', 'Axios', 'Git', 'GitHub', 'Netlify', 'Northflank'],
+                subtitle: 'MERN Stack E-Commerce Platform',
+                description: 'A full-stack e-commerce platform built from a Figma design with React frontend and Node.js/Express/MongoDB backend. Features product listing, cart management, category filtering, and complete REST API integration with Axios.',
+                features: ['Product listing & categories', 'Cart management', 'REST API integration', 'MongoDB with Mongoose', 'Figma design to code', 'Full frontend-backend integration'],
+                tech: ['React', 'Vite', 'Tailwind CSS', 'React Router', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'REST API', 'Axios'],
+                categories: ['mernstack', 'ecommerce'],
                 image: './images/Homepage2.jpg',
                 link: 'https://shop-1-co.netlify.app/',
                 github: 'https://github.com/fardeenkhan112',
                 status: 'Live',
                 statusColor: '#22c55e',
-                featured: true
+                featured: true,
+                badge: 'MERN Stack'
             },
             {
                 title: 'Naseeb Biryani',
-                subtitle: 'Restaurant Website',
-                description: 'A production-ready restaurant website with dynamic menu, WhatsApp ordering, real-time reviews, and admin panel.',
-                tech: ['HTML5', 'CSS3', 'JavaScript', 'React', 'Tailwind CSS', 'Firebase Auth', 'Firebase RTDB'],
+                subtitle: 'Restaurant Web Application',
+                description: 'A production-ready restaurant website with dynamic menu display, WhatsApp ordering integration, real-time customer reviews, and admin panel. Built with React and Firebase for real-time data and authentication.',
+                features: ['Dynamic menu display', 'WhatsApp ordering', 'Real-time reviews', 'Firebase Auth', 'Admin panel', 'Responsive design'],
+                tech: ['React', 'Tailwind CSS', 'Firebase Auth', 'Firebase RTDB', 'JavaScript'],
+                categories: ['frontend', 'restaurant'],
                 image: './images/naseb.png',
                 link: 'https://naseebbiryani.netlify.app/',
                 github: 'https://github.com/fardeenkhan112',
                 status: 'Completed',
                 statusColor: '#22c55e',
-                featured: false
+                featured: false,
+                badge: 'Frontend'
             },
             {
                 title: 'Savory Kitchen',
-                subtitle: 'Restaurant Website',
-                description: 'A full-featured restaurant website with Firebase Authentication and Realtime Database for user management.',
+                subtitle: 'Restaurant Web Application',
+                description: 'A full-featured restaurant website with Firebase Authentication for user management and Realtime Database for dynamic content. Responsive frontend with modern UI design.',
+                features: ['Firebase Authentication', 'Realtime Database', 'Dynamic content', 'Responsive layout', 'User management', 'Modern UI'],
                 tech: ['HTML5', 'CSS3', 'JavaScript', 'Firebase Auth', 'Firebase RTDB'],
+                categories: ['frontend', 'restaurant'],
                 image: './images/savourykitchen.png',
                 link: 'https://savorykitchen.netlify.app/',
                 github: 'https://github.com/fardeenkhan112',
                 status: 'Completed',
                 statusColor: '#22c55e',
-                featured: false
+                featured: false,
+                badge: 'Frontend'
             },
             {
                 title: 'Shoe Store',
-                subtitle: 'E-Commerce Website',
-                description: 'An e-commerce website with complete cart system, WhatsApp ordering, and Google Sign-In authentication.',
+                subtitle: 'E-Commerce Web Application',
+                description: 'An e-commerce website with complete cart system, WhatsApp ordering integration, and Google Sign-In authentication. Features EmailJS for contact form communication.',
+                features: ['Shopping cart system', 'WhatsApp ordering', 'Google Sign-In', 'EmailJS contact', 'Product catalog', 'Responsive design'],
                 tech: ['HTML5', 'CSS3', 'JavaScript', 'Firebase', 'EmailJS', 'WhatsApp API'],
+                categories: ['frontend', 'ecommerce'],
                 image: './images/shoes.png',
                 link: 'https://fm-shoes.surge.sh',
                 github: 'https://github.com/fardeenkhan112',
                 status: 'Completed',
                 statusColor: '#22c55e',
-                featured: false
+                featured: false,
+                badge: 'Frontend'
             }
         ];
 
+        /* ─── Stats ─── */
         var STATS = {
             projects: { number: 10, suffix: '+', label: 'Projects Built' },
-            technologies: { number: 20, suffix: '+', label: 'Technologies Used' },
-            fullstack: { number: 3, suffix: '+', label: 'Full-Stack Projects' },
-            learning: { number: 4, suffix: '', label: 'Currently Learning' }
+            technologies: { number: 25, suffix: '+', label: 'Technologies' },
+            fullstack: { number: 3, suffix: '+', label: 'MERN-Stack Builds' },
+            backend: { number: 10, suffix: '+', label: 'Backend Skills' }
         };
 
+        /* ─── Development Journey ─── */
         var DEVELOPMENT_JOURNEY = [
-            { title: 'Frontend Development', description: 'Started with HTML, CSS, and JavaScript fundamentals', icon: 'fa-solid fa-code' },
-            { title: 'React & Modern UI', description: 'Learned React.js, Tailwind CSS, and responsive design', icon: 'fa-brands fa-react' },
-            { title: 'Backend Development', description: 'Expanded to Node.js, Express.js, and REST APIs', icon: 'fa-solid fa-server' },
-            { title: 'MongoDB & Databases', description: 'Integrated MongoDB, Mongoose, and Firebase', icon: 'fa-solid fa-database' },
-            { title: 'Full-Stack Development', description: 'Building complete web applications end-to-end', icon: 'fa-solid fa-layer-group' }
+            { step: '01', title: 'Web Foundations', description: 'HTML, CSS, responsive layouts, Bootstrap, Git/GitHub', icon: 'fa-solid fa-globe' },
+            { step: '02', title: 'JavaScript', description: 'Modern JavaScript, async programming, OOP, closures, advanced functions', icon: 'fa-brands fa-js' },
+            { step: '03', title: 'React Development', description: 'Components, hooks, routing, state management, Redux Toolkit, Context API', icon: 'fa-brands fa-react' },
+            { step: '04', title: 'Modern Frontend', description: 'TypeScript, Tailwind CSS, Next.js, performance optimization, GSAP animations', icon: 'fa-solid fa-laptop-code' },
+            { step: '05', title: 'Backend Engineering', description: 'Node.js, Express.js, REST APIs, authentication, authorization, file uploads', icon: 'fa-solid fa-server' },
+            { step: '06', title: 'Databases', description: 'MongoDB, Mongoose, PostgreSQL, Sequelize, Firebase, Supabase', icon: 'fa-solid fa-database' },
+            { step: '07', title: 'Real-Time & Advanced', description: 'WebSockets, GraphQL, payment integration, advanced backend patterns', icon: 'fa-solid fa-plug-circle-bolt' },
+            { step: '08', title: 'Production & Scalability', description: 'Caching, messaging queues, Docker, CI/CD, cloud deployment, optimization', icon: 'fa-solid fa-rocket' }
         ];
 
+        /* ─── Social Links ─── */
         var SOCIAL_LINKS = {
             github: 'https://github.com/fardeenkhan112',
             linkedin: 'https://www.linkedin.com/in/fardeen-sharukh/',
@@ -300,6 +414,7 @@ body{font-family:'Inter',sans-serif;background:#050505;color:#fff}
             whatsapp: 'https://wa.me/923248227557?text=Hi%20Fardeen!'
         };
 
+        /* ─── Hooks ─── */
         function useTypingEffect(strings, ts, ds, pt) {
             ts = ts || 80; ds = ds || 40; pt = pt || 1800;
             var ref = useState(''), text = ref[0], setText = ref[1];
@@ -325,12 +440,14 @@ body{font-family:'Inter',sans-serif;background:#050505;color:#fff}
         function useActive() {
             var ref = useState('home'), a = ref[0], setA = ref[1];
             useEffect(function() {
-                var h = function() { var s = NAV_LINKS.map(function(l) { return l.href.slice(1); }); for (var i = s.length - 1; i >= 0; i--) { var el = document.getElementById(s[i]); if (el && el.getBoundingClientRect().top <= 150) { setA(s[i]); break; } } };
+                var ids = NAV_LINKS.map(function(l) { return l.href.slice(1); });
+                var h = function() { for (var i = ids.length - 1; i >= 0; i--) { var el = document.getElementById(ids[i]); if (el && el.getBoundingClientRect().top <= 150) { setA(ids[i]); break; } } };
                 window.addEventListener('scroll', h, { passive: true }); return function() { window.removeEventListener('scroll', h); };
             }, []);
             return a;
         }
 
+        /* ─── Utilities ─── */
         function showToast(msg, type) {
             type = type || 'success'; var t = document.getElementById('toast'), inner = document.getElementById('toast-inner'), icon = document.getElementById('toast-icon'), m = document.getElementById('toast-msg');
             if (!t) return; m.textContent = msg;
@@ -343,56 +460,76 @@ body{font-family:'Inter',sans-serif;background:#050505;color:#fff}
             return fetch(EMAILJS_API_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    service_id: EMAILJS_SERVICE_ID,
-                    template_id: EMAILJS_TEMPLATE_ID,
-                    user_id: EMAILJS_PUBLIC_KEY,
-                    template_params: params
-                })
+                body: JSON.stringify({ service_id: EMAILJS_SERVICE_ID, template_id: EMAILJS_TEMPLATE_ID, user_id: EMAILJS_PUBLIC_KEY, template_params: params })
             })
             .then(function(r) {
                 if (r.status === 200) return { success: true };
-                return r.text().then(function(txt) {
-                    try { return { success: false, error: JSON.parse(txt) }; }
-                    catch(e) { return { success: false, error: txt }; }
-                });
+                return r.text().then(function(txt) { try { return { success: false, error: JSON.parse(txt) }; } catch(e) { return { success: false, error: txt }; } });
             })
             .catch(function(e) { return { success: false, error: e.message }; });
         }
 
         function scrollTo(sel) { var el = document.querySelector(sel); if (el) el.scrollIntoView({ behavior: 'smooth' }); }
-
+                /* ─── Error Boundary ─── */
         function ErrorBoundaryWrap(props) {
             var ref = useState(false), hasError = ref[0], setHasError = ref[1];
             var ref2 = useState(null), error = ref2[0], setError = ref2[1];
             useEffect(function() {
-                var orig = console.error; console.error = function() { orig.apply(console, arguments); if (arguments[0] && typeof arguments[0] === 'object' && arguments[0].stack && arguments[0].stack.indexOf('React') !== -1) { setHasError(true); setError(arguments[0].message); var pl = document.getElementById('preloader'); if (pl) pl.classList.add('hidden'); } };
+                var orig = console.error;
+                console.error = function() { orig.apply(console, arguments); if (arguments[0] && typeof arguments[0] === 'object' && arguments[0].stack && arguments[0].stack.indexOf('React') !== -1) { setHasError(true); setError(arguments[0].message); var pl = document.getElementById('preloader'); if (pl) pl.classList.add('hidden'); } };
                 return function() { console.error = orig; };
             }, []);
-            if (hasError) return html`<div class="error-fallback"><div style="text-align:center;max-width:500px"><i class="fa-solid fa-triangle-exclamation" style="font-size:3rem;color:#ef4444;display:block;margin-bottom:1.5rem"></i><h2 style="font-size:1.5rem;font-weight:700;color:#fff;margin-bottom:.75rem">Something went wrong</h2><pre>${error || 'Unknown error'}</pre><button onClick=${function(){window.location.reload()}} style="background:#0088FF;color:#fff;border:none;padding:.75rem 2rem;border-radius:9999px;cursor:pointer;font-weight:600;margin-top:1.5rem"><i class="fa-solid fa-rotate-right" style="margin-right:.5rem"></i>Reload Page</button></div></div>`;
+            if (hasError) return html`<div class="error-fallback"><div style="text-align:center;max-width:500px"><i class="fa-solid fa-triangle-exclamation" style="font-size:3rem;color:#ef4444;display:block;margin-bottom:1.5rem"></i><h2 style="font-size:1.5rem;font-weight:700;color:#fff;margin-bottom:.75rem">Something went wrong</h2><pre>${error || 'Unknown error'}</pre><button onClick=${function(){window.location.reload()}} style="background:#0088FF;color:#fff;border:none;padding:.75rem 2rem;border-radius:9999px;cursor:pointer;font-weight:600;margin-top:1.5rem"><i class="fa-solid fa-rotate-right" style="margin-right:.5rem"></i>Reload</button></div></div>`;
             return props.children;
         }
 
-        function Preloader() { useEffect(function() { setTimeout(function() { var e = document.getElementById('preloader'); if (e) e.classList.add('hidden'); }, 1200); }, []); return null; }
+        /* ─── Preloader ─── */
+        function Preloader() {
+            useEffect(function() { setTimeout(function() { var e = document.getElementById('preloader'); if (e) e.classList.add('hidden'); }, 1200); }, []);
+            return null;
+        }
 
+        /* ─── Scroll Progress ─── */
+        function ScrollProgress() {
+            useEffect(function() {
+                var bar = document.getElementById('scroll-progress');
+                if (!bar) return;
+                var h = function() {
+                    var st = window.scrollY;
+                    var dh = document.documentElement.scrollHeight - window.innerHeight;
+                    bar.style.width = (dh > 0 ? (st / dh) * 100 : 0) + '%';
+                };
+                window.addEventListener('scroll', h, { passive: true });
+                return function() { window.removeEventListener('scroll', h); };
+            }, []);
+            return null;
+        }
+
+        /* ─── Navbar ─── */
         function Navbar() {
-            var sy = useScrollY(), ac = useActive(), ref = useState(false), mo = ref[0], setMo = ref[1];
+            var sy = useScrollY(), ac = useActive();
+            var ref = useState(false), mo = ref[0], setMo = ref[1];
             function go(e, h) { e.preventDefault(); setMo(false); scrollTo(h); }
-            return html`<nav className=${'fixed top-0 left-0 right-0 z-50 transition-all duration-500 ' + (sy > 50 ? 'glass-nav py-3' : 'py-5')}>
+            var scrolled = sy > 50;
+            return html`<nav className=${'fixed top-0 left-0 right-0 z-50 transition-all duration-500 ' + (scrolled ? 'glass-nav py-3' : 'py-4')} role="navigation" aria-label="Main navigation">
                 <div className="max-w-7xl mx-auto px-5 flex items-center justify-between">
-                    <a href="#home" onClick=${function(e){go(e,'#home')}} className="relative group"><span className="text-2xl font-black tracking-tight">F<span className="text-primary">K</span></span><span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span></a>
-                    <div className="hidden md:flex items-center gap-7">
+                    <a href="#home" onClick=${function(e){go(e,'#home')}} className="relative group flex items-center gap-2" aria-label="Home">
+                        <span className="text-2xl font-black tracking-tight">F<span className="text-primary">K</span></span>
+                        ${scrolled && html`<span className="hidden sm:flex items-center gap-1.5 ml-1"><span className="status-dot" style=${{width:'6px',height:'6px'}}></span><span className="text-[10px] text-green-400 font-medium">Open</span></span>`}
+                    </a>
+                    <div className="hidden md:flex items-center gap-6">
                         ${NAV_LINKS.map(function(l){return html`<a key=${l.href} href=${l.href} onClick=${function(e){go(e,l.href)}} className=${'nav-link text-sm font-medium '+(ac===l.href.slice(1)?'active text-white':'text-gray-400')}>${l.label}</a>`;})}
-                        <a href="#contact" onClick=${function(e){go(e,'#contact')}} className="btn-primary px-5 py-2 rounded-full text-sm font-semibold">Hire Me</a>
+                        <a href="#contact" onClick=${function(e){go(e,'#contact')}} className="btn-primary px-5 py-2 rounded-full text-sm font-semibold" style=${{boxShadow:'0 0 20px rgba(0,136,255,.15)'}}>Hire Me</a>
                     </div>
-                    <button onClick=${function(){setMo(!mo)}} className="md:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5" aria-label="Toggle menu">
-                        <span className=${'w-6 h-0.5 bg-white transition-all duration-300 '+(mo?'rotate-45 translate-y-2':'')}></span>
-                        <span className=${'w-6 h-0.5 bg-white transition-all duration-300 '+(mo?'opacity-0':'')}></span>
-                        <span className=${'w-6 h-0.5 bg-white transition-all duration-300 '+(mo?'-rotate-45 -translate-y-2':'')}></span>
+                    <button onClick=${function(){setMo(!mo)}} className="md:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5" aria-label="Toggle menu" aria-expanded=${mo}>
+                        <span className=${'w-6 h-0.5 bg-white transition-all duration-300 origin-center '+(mo?'rotate-45 translate-y-2':'')}></span>
+                        <span className=${'w-6 h-0.5 bg-white transition-all duration-300 '+(mo?'opacity-0 scale-0':'')}></span>
+                        <span className=${'w-6 h-0.5 bg-white transition-all duration-300 origin-center '+(mo?'-rotate-45 -translate-y-2':'')}></span>
                     </button>
                 </div>
                 <div className=${'mobile-menu fixed top-0 right-0 w-72 h-full bg-dark-200/95 backdrop-blur-xl border-l border-white/5 md:hidden '+(mo?'open':'')} style=${{zIndex:60}}>
-                    <div className="p-6 pt-20 flex flex-col gap-6">
+                    <div className="p-6 pt-20 flex flex-col gap-5">
+                        <div className="flex items-center gap-2 mb-4"><span className="status-dot"></span><span className="text-xs text-green-400 font-medium">Open to opportunities</span></div>
                         ${NAV_LINKS.map(function(l){return html`<a key=${l.href} href=${l.href} onClick=${function(e){go(e,l.href)}} className=${'text-lg font-medium transition-colors '+(ac===l.href.slice(1)?'text-primary':'text-gray-400 hover:text-white')}>${l.label}</a>`;})}
                         <a href="#contact" onClick=${function(e){go(e,'#contact')}} className="btn-primary px-6 py-3 rounded-full text-sm font-semibold text-center mt-4">Hire Me</a>
                     </div>
@@ -401,81 +538,469 @@ body{font-family:'Inter',sans-serif;background:#050505;color:#fff}
             </nav>`;
         }
 
+        /* ─── Hero Three.js Background ─── */
+        function HeroThreeBackground() {
+            var containerRef = useRef(null);
+            var mouseRef = useRef({ x: 0, y: 0 });
+            useEffect(function() {
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                var isMobile = window.innerWidth < 768;
+                var container = containerRef.current;
+                if (!container) return;
+                var scene, camera, renderer, ico, oct, pts, animId, clock;
+                try {
+                    scene = new THREE.Scene();
+                    camera = new THREE.PerspectiveCamera(60, container.clientWidth / container.clientHeight, 0.1, 100);
+                    camera.position.z = 5;
+                    renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !isMobile });
+                    renderer.setSize(container.clientWidth, container.clientHeight);
+                    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                    renderer.domElement.style.display = 'block';
+                    container.appendChild(renderer.domElement);
+
+                    var icoGeo = new THREE.IcosahedronGeometry(isMobile ? 1.2 : 1.5, 1);
+                    var icoMat = new THREE.MeshBasicMaterial({ color: 0x0088FF, wireframe: true, transparent: true, opacity: 0.12 });
+                    ico = new THREE.Mesh(icoGeo, icoMat);
+                    ico.position.set(isMobile ? 0 : 2, isMobile ? 0.5 : 0.5, 0);
+                    scene.add(ico);
+
+                    if (!isMobile) {
+                        var octGeo = new THREE.OctahedronGeometry(0.7, 0);
+                        var octMat = new THREE.MeshBasicMaterial({ color: 0xa855f7, wireframe: true, transparent: true, opacity: 0.1 });
+                        oct = new THREE.Mesh(octGeo, octMat);
+                        oct.position.set(3, -1, -1);
+                        scene.add(oct);
+                    }
+
+                    var pCount = isMobile ? 30 : 80;
+                    var positions = new Float32Array(pCount * 3);
+                    var colors = new Float32Array(pCount * 3);
+                    for (var i = 0; i < pCount; i++) {
+                        positions[i*3] = (Math.random() - 0.5) * (isMobile ? 8 : 12);
+                        positions[i*3+1] = (Math.random() - 0.5) * (isMobile ? 6 : 8);
+                        positions[i*3+2] = (Math.random() - 0.5) * 6;
+                        if (i % 3 === 0) { colors[i*3]=0; colors[i*3+1]=0.53; colors[i*3+2]=1; }
+                        else { colors[i*3]=0.66; colors[i*3+1]=0.33; colors[i*3+2]=0.97; }
+                    }
+                    var pGeo = new THREE.BufferGeometry();
+                    pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+                    pGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+                    var pMat = new THREE.PointsMaterial({ size: isMobile ? 0.04 : 0.03, transparent: true, opacity: 0.5, vertexColors: true });
+                    pts = new THREE.Points(pGeo, pMat);
+                    scene.add(pts);
+
+                    clock = new THREE.Clock();
+                    function animate() {
+                        animId = requestAnimationFrame(animate);
+                        var t = clock.getElapsedTime();
+                        var mx = mouseRef.current.x, my = mouseRef.current.y;
+                        ico.rotation.x = t * 0.08 + my * 0.2;
+                        ico.rotation.y = t * 0.12 + mx * 0.2;
+                        if (oct) { oct.rotation.x = t * 0.15; oct.rotation.y = t * 0.1; oct.position.y = -1 + Math.sin(t * 0.4) * 0.3; }
+                        pts.rotation.y = t * 0.03 + mx * 0.05;
+                        pts.rotation.x = my * 0.03;
+                        camera.position.x += (mx * 0.3 - camera.position.x) * 0.02;
+                        camera.position.y += (-my * 0.3 - camera.position.y) * 0.02;
+                        camera.lookAt(scene.position);
+                        renderer.render(scene, camera);
+                    }
+                    animate();
+                } catch(e) { return; }
+
+                function onMouseMove(e) { mouseRef.current.x = (e.clientX / window.innerWidth) * 2 - 1; mouseRef.current.y = -(e.clientY / window.innerHeight) * 2 + 1; }
+                function onResize() { if (!container || !renderer || !camera) return; camera.aspect = container.clientWidth / container.clientHeight; camera.updateProjectionMatrix(); renderer.setSize(container.clientWidth, container.clientHeight); }
+                window.addEventListener('mousemove', onMouseMove, { passive: true });
+                window.addEventListener('resize', onResize, { passive: true });
+                return function() {
+                    cancelAnimationFrame(animId);
+                    window.removeEventListener('mousemove', onMouseMove);
+                    window.removeEventListener('resize', onResize);
+                    if (renderer) { renderer.dispose(); if (container.contains(renderer.domElement)) container.removeChild(renderer.domElement); }
+                    if (ico) { ico.geometry.dispose(); ico.material.dispose(); }
+                    if (oct) { oct.geometry.dispose(); oct.material.dispose(); }
+                    if (pts) { pts.geometry.dispose(); pts.material.dispose(); }
+                };
+            }, []);
+            return html`<div ref=${containerRef} className="three-container" aria-hidden="true"></div>`;
+        }
+
+        /* ─── Hero ─── */
         function Hero() {
-            var typed = useTypingEffect(['Frontend Developer', 'Junior Full Stack Developer', 'React Developer', 'Web Developer']);
+            var typed = useTypingEffect(['React Developer', 'MERN Stack Developer', 'Node.js Developer', 'Building Modern Web Experiences']);
             useEffect(function() {
                 gsap.registerPlugin(ScrollTrigger);
                 var tl = gsap.timeline({ delay: 1.3 });
-                tl.from('.hero-badge',{opacity:0,y:20,duration:.6,ease:'power3.out'}).from('.hero-greeting',{opacity:0,y:30,duration:.7,ease:'power3.out'},'-=.3').from('.hero-name',{opacity:0,y:50,duration:.8,ease:'power3.out'},'-=.4').from('.hero-typing',{opacity:0,y:20,duration:.6,ease:'power3.out'},'-=.4').from('.hero-desc',{opacity:0,y:20,duration:.6,ease:'power3.out'},'-=.3').from('.hero-btns > *',{opacity:0,y:20,duration:.5,stagger:.15,ease:'power3.out'},'-=.3').from('.hero-scroll',{opacity:0,duration:.6,ease:'power3.out'},'-=.2');
+                tl.from('.hero-badge',{opacity:0,y:20,duration:.6,ease:'power3.out'})
+                  .from('.hero-greeting',{opacity:0,y:30,duration:.7,ease:'power3.out'},'-=.3')
+                  .from('.hero-name',{opacity:0,y:50,duration:.8,ease:'power3.out'},'-=.4')
+                  .from('.hero-typing',{opacity:0,y:20,duration:.6,ease:'power3.out'},'-=.4')
+                  .from('.hero-desc',{opacity:0,y:20,duration:.6,ease:'power3.out'},'-=.3')
+                  .from('.hero-btns > *',{opacity:0,y:20,duration:.5,stagger:.15,ease:'power3.out'},'-=.3')
+                  .from('.hero-status',{opacity:0,y:15,duration:.5,ease:'power3.out'},'-=.2')
+                  .from('.hero-scroll',{opacity:0,duration:.6,ease:'power3.out'},'-=.2');
             }, []);
-            var particles = []; for (var i = 0; i < 12; i++) { particles.push(html`<div key=${i} className="particle" style=${{left:Math.random()*100+'%',top:Math.random()*100+'%',width:(Math.random()*3+1)+'px',height:(Math.random()*3+1)+'px',animation:'floatSlow '+(4+Math.random()*6)+'s ease-in-out infinite',animationDelay:Math.random()*4+'s',opacity:Math.random()*.25+.08,background:i%3===0?'#a855f7':'#0088FF'}}></div>`); }
             return html`<section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden dot-grid">
+                <${HeroThreeBackground} />
                 <div className="blob blob-1"></div><div className="blob blob-2"></div>
-                <div className="absolute inset-0 pointer-events-none overflow-hidden">${particles}</div>
                 <div className="relative z-10 max-w-5xl mx-auto px-5 text-center pt-24">
-                    <div className="hero-badge inline-flex items-center gap-2 glass-strong rounded-full px-4 py-1.5 mb-6"><span className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span><span className="text-xs font-medium text-gray-400 tracking-wide">Available for Opportunities</span></div>
-                    <p className="hero-greeting text-lg md:text-xl text-gray-400 font-light mb-3">Hello, I'm</p>
-                    <h1 className="hero-name text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight leading-[.95] mb-5"><span className="gradient-text">Fardeen</span><br /><span className="text-white">Khan</span></h1>
-                    <div className="hero-typing text-xl md:text-2xl lg:text-3xl font-light text-gray-300 mb-6 h-10 flex items-center justify-center"><span>${typed}</span><span className="cursor-blink"></span></div>
-                    <p className="hero-desc text-sm md:text-base text-gray-500 max-w-xl mx-auto mb-8 leading-relaxed">I build responsive and modern web applications using React, JavaScript, Node.js, Express.js, MongoDB, and modern web technologies.</p>
-                    <div className="hero-btns flex flex-wrap items-center justify-center gap-4">
-                        <a href="#projects" onClick=${function(e){e.preventDefault();scrollTo('#projects')}} className="btn-primary px-7 py-3 rounded-full font-semibold text-sm flex items-center gap-2"><i className="fa-solid fa-rocket text-xs"></i> View Projects</a>
-                        <a href="#contact" onClick=${function(e){e.preventDefault();scrollTo('#contact')}} className="btn-outline px-7 py-3 rounded-full font-semibold text-sm flex items-center gap-2"><i className="fa-solid fa-paper-plane text-xs"></i> Contact Me</a>
+                    <div className="hero-badge inline-flex items-center gap-2 glass-strong rounded-full px-4 py-1.5 mb-6">
+                        <i className="fa-solid fa-code text-primary text-xs"></i>
+                        <span className="text-xs font-semibold text-gray-300 tracking-wider uppercase">Junior MERN Stack Developer</span>
                     </div>
-                    <div className="hero-scroll mt-12 flex flex-col items-center gap-2 text-gray-600"><span className="text-[10px] tracking-[3px] uppercase font-medium">Scroll Down</span><div className="w-5 h-8 border border-white/10 rounded-full flex justify-center pt-1.5"><div className="w-1 h-2 bg-primary rounded-full animate-bounce"></div></div></div>
+                    <p className="hero-greeting text-lg md:text-xl text-gray-400 font-light mb-3">Hello, I'm</p>
+                    <h1 className="hero-name text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight leading-[.95] mb-5">
+                        <span className="gradient-text">Fardeen</span><br /><span className="text-white">Khan</span>
+                    </h1>
+                    <div className="hero-typing text-xl md:text-2xl lg:text-3xl font-light text-gray-300 mb-6 h-10 flex items-center justify-center">
+                        <span>${typed}</span><span className="cursor-blink"></span>
+                    </div>
+                    <p className="hero-desc text-sm md:text-base text-gray-500 max-w-xl mx-auto mb-8 leading-relaxed">
+                        Building responsive, scalable and interactive web applications with modern frontend and backend technologies.
+                    </p>
+                    <div className="hero-btns flex flex-wrap items-center justify-center gap-4">
+                        <a href="#projects" onClick=${function(e){e.preventDefault();scrollTo('#projects')}} className="btn-primary px-7 py-3 rounded-full font-semibold text-sm flex items-center gap-2" style=${{boxShadow:'0 0 25px rgba(0,136,255,.2)'}}>
+                            <i className="fa-solid fa-rocket text-xs"></i> View My Work
+                        </a>
+                        <a href="#contact" onClick=${function(e){e.preventDefault();scrollTo('#contact')}} className="btn-outline px-7 py-3 rounded-full font-semibold text-sm flex items-center gap-2">
+                            <i className="fa-solid fa-paper-plane text-xs"></i> Contact Me
+                        </a>
+                        <a href=${SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" className="btn-ghost px-5 py-3 rounded-full font-semibold text-sm flex items-center gap-2 border border-white/10">
+                            <i className="fa-brands fa-github text-xs"></i> GitHub
+                        </a>
+                    </div>
+                    <div className="hero-status mt-8 inline-flex items-center gap-2 glass rounded-full px-4 py-1.5">
+                        <span className="status-dot"></span>
+                        <span className="text-xs text-gray-400 font-medium">Open to opportunities</span>
+                    </div>
+                    <div className="hero-scroll mt-8 flex flex-col items-center gap-2 text-gray-600">
+                        <span className="text-[10px] tracking-[3px] uppercase font-medium">Scroll Down</span>
+                        <div className="w-5 h-8 border border-white/10 rounded-full flex justify-center pt-1.5"><div className="w-1 h-2 bg-primary rounded-full animate-bounce"></div></div>
+                    </div>
                 </div>
                 <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-dark-300 to-transparent"></div>
             </section>`;
         }
 
+        /* ─── About ─── */
         function About() {
             var sr = useRef(null), cr = useRef(false);
             useEffect(function() {
                 gsap.registerPlugin(ScrollTrigger);
-                gsap.utils.toArray('.ab-r').forEach(function(el,i){gsap.to(el,{scrollTrigger:{trigger:el,start:'top 88%'},opacity:1,y:0,x:0,scale:1,duration:.8,delay:i*.1,ease:'power3.out'});});
-                ScrollTrigger.create({trigger:sr.current,start:'top 82%',onEnter:function(){if(cr.current)return;cr.current=true;Object.keys(STATS).forEach(function(key){var s=STATS[key];var el=document.getElementById('stat-'+key);if(!el)return;var c=0,step=Math.ceil(s.number/60);var iv=setInterval(function(){c+=step;if(c>=s.number){c=s.number;clearInterval(iv);}el.textContent=c+s.suffix;},25);});}});
+                gsap.utils.toArray('.ab-r').forEach(function(el,i){ gsap.to(el,{scrollTrigger:{trigger:el,start:'top 88%'},opacity:1,y:0,x:0,scale:1,duration:.8,delay:i*.08,ease:'power3.out'}); });
+                gsap.utils.toArray('.wib-r').forEach(function(el,i){ gsap.to(el,{scrollTrigger:{trigger:el,start:'top 90%'},opacity:1,y:0,duration:.6,delay:i*.1,ease:'power3.out'}); });
+                ScrollTrigger.create({trigger:sr.current,start:'top 82%',onEnter:function(){
+                    if(cr.current)return;cr.current=true;
+                    Object.keys(STATS).forEach(function(key){var s=STATS[key];var el=document.getElementById('stat-'+key);if(!el)return;var c=0,step=Math.ceil(s.number/60);var iv=setInterval(function(){c+=step;if(c>=s.number){c=s.number;clearInterval(iv);}el.textContent=c+s.suffix;},25);});
+                }});
             }, []);
-            return html`<section id="about" className="relative py-14 md:py-16">
-                <div className="max-w-7xl mx-auto px-5">
-                    <div className="ab-r reveal mb-10"><p className="text-xs font-semibold tracking-[4px] uppercase text-primary mb-2">Get To Know Me</p><h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-3">About <span className="gradient-text-blue">Me</span></h2><div className="section-line"></div></div>
-                    <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-                        <div className="ab-r reveal-left relative">
-                            <div className="relative about-image-wrapper max-w-md mx-auto">
-                                <div className="glass-strong rounded-2xl overflow-hidden aspect-[4/5]"><img src="./images/myimg.png" alt="Fardeen Khan" className="w-full h-full object-cover opacity-90" onError=${function(e){e.target.style.display='none'}} /><div className="absolute inset-0 bg-gradient-to-t from-dark-300 via-transparent to-transparent"></div></div>
-                                <div className="absolute -bottom-4 -right-4 md:bottom-6 md:right-4 glass-strong rounded-xl px-4 py-3 float-slow"><div className="flex items-center gap-2"><div className="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center"><i className="fa-solid fa-code text-primary text-sm"></i></div><div><p className="text-xs font-semibold">Full-Stack Dev</p><p className="text-[10px] text-gray-500">Always Learning</p></div></div></div>
-                                <div className="absolute -top-3 -left-3 w-16 h-16 border-t-2 border-l-2 border-primary/30 rounded-tl-2xl"></div>
-                                <div className="absolute -bottom-3 -right-3 w-16 h-16 border-b-2 border-r-2 border-primary/30 rounded-br-2xl"></div>
+            var aboutCards = [
+                { title: 'Frontend', icon: 'fa-solid fa-laptop-code', color: '#61DAFB', desc: 'React, TypeScript, Tailwind, responsive UI' },
+                { title: 'Backend', icon: 'fa-solid fa-server', color: '#68A063', desc: 'Node.js, Express, REST APIs, auth' },
+                { title: 'Databases', icon: 'fa-solid fa-database', color: '#47A248', desc: 'MongoDB, PostgreSQL, Firebase' },
+                { title: 'Deployment', icon: 'fa-solid fa-rocket', color: '#00C7B7', desc: 'Docker, CI/CD, cloud platforms' }
+            ];
+            return html`<section id="about" className="relative py-16 md:py-20">
+    <div className="max-w-7xl mx-auto px-5">
+
+        <div className="ab-r reveal mb-10">
+            <p className="text-xs font-semibold tracking-[4px] uppercase text-primary mb-2">
+                Get To Know Me
+            </p>
+
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-3">
+                About <span className="gradient-text-blue">Me</span>
+            </h2>
+
+            <div className="section-line"></div>
+        </div>
+
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+
+            <!-- Profile Image -->
+            <div className="ab-r reveal-left relative">
+                <div className="relative max-w-md mx-auto">
+
+                    <div className="glass-strong rounded-2xl overflow-hidden aspect-[4/5]">
+                        <img
+                            src="./images/myimg.png"
+                            alt="Fardeen Khan - Junior MERN Stack Developer"
+                            className="w-full h-full object-cover opacity-90"
+                            onError=${function(e){
+                                e.target.style.display='none'
+                            }}
+                        />
+
+                        <div className="absolute inset-0 bg-gradient-to-t from-dark-300 via-transparent to-transparent"></div>
+                    </div>
+
+                    <div className="absolute -bottom-4 -right-4 md:bottom-6 md:right-4 glass-strong rounded-xl px-4 py-3 float-slow">
+                        <div className="flex items-center gap-2">
+
+                            <div className="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center">
+                                <i className="fa-solid fa-code text-primary text-sm"></i>
                             </div>
-                        </div>
-                        <div className="ab-r reveal-right text-center lg:text-left">
-                            <div className="space-y-4 text-gray-400 text-sm md:text-[15px] leading-relaxed max-w-lg mx-auto lg:mx-0">
-                                <p>I started my web development journey with <span className="text-white font-medium">frontend development</span>, building responsive and user-friendly interfaces using HTML, CSS, and JavaScript.</p>
-                                <p>Over time, I expanded my skill set to include <span className="text-white font-medium">React.js for modern UI development</span> and then progressed into <span className="text-primary font-medium">backend development</span> with Node.js, Express.js, and MongoDB.</p>
-                                <p>Now I have hands-on experience building <span className="text-white font-medium">complete web applications</span> using React, Node.js, Express, MongoDB, Firebase, REST APIs, and modern deployment platforms like Netlify and Northflank.</p>
-                                <p>I'm passionate about creating <span className="text-white">clean, efficient, and scalable solutions</span> while continuously learning and improving my technical skills to become a proficient Full-Stack Developer.</p>
-                                <div className="flex flex-col gap-1.5 pt-2">
-                                    <a href="https://fardeen-khan.netlify.app/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-primary hover:text-white transition-colors text-sm font-medium"><i className="fa-solid fa-globe text-xs"></i> fardeen-khan.netlify.app</a>
-                                    <a href="https://github.com/fardeenkhan112" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-primary hover:text-white transition-colors text-sm font-medium"><i className="fa-brands fa-github text-xs"></i> github.com/fardeenkhan112</a>
-                                </div>
+
+                            <div>
+                                <p className="text-xs font-semibold">MERN Stack Developer</p>
+                                <p className="text-[10px] text-gray-500">Web Application Development</p>
                             </div>
-                            <div className="ab-r reveal-right mt-6 flex items-center justify-center lg:justify-start gap-3 text-sm"><div className="timeline-dot"></div><div><p className="text-white font-medium">SMIT Diploma</p><p className="text-xs text-gray-500">Modern Web & App Development</p></div></div>
+
                         </div>
                     </div>
-                    <div ref=${sr} className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-12">
-                        ${Object.keys(STATS).map(function(key){var s=STATS[key];return html`<div key=${key} className="ab-r reveal-scale stat-card glass rounded-xl p-5 text-center"><p id=${'stat-'+key} className="text-2xl md:text-3xl font-bold gradient-text-blue mb-1">0${s.suffix}</p><p className="text-xs text-gray-500 font-medium">${s.label}</p></div>`;})}
+
+                    <div className="absolute -top-3 -left-3 w-16 h-16 border-t-2 border-l-2 border-primary/30 rounded-tl-2xl"></div>
+
+                    <div className="absolute -bottom-3 -right-3 w-16 h-16 border-b-2 border-r-2 border-primary/30 rounded-br-2xl"></div>
+
+                </div>
+            </div>
+
+
+            <!-- About Content -->
+            <div className="ab-r reveal-right text-center lg:text-left">
+
+                <div className="space-y-4 text-gray-400 text-sm md:text-[15px] leading-relaxed max-w-lg mx-auto lg:mx-0">
+
+                    <p>
+                        I'm a <span className="text-white font-medium">Junior MERN Stack Developer</span>
+                        focused on building modern, responsive and practical web applications.
+                    </p>
+
+                    <p>
+                        I started with
+                        <span className="text-white font-medium"> HTML, CSS and JavaScript</span>
+                        and expanded into MERN Stack Development with
+                        <span className="text-primary font-medium">
+                            React.js, Node.js, Express.js, MongoDB and PostgreSQL
+                        </span>,
+                        building applications with REST APIs and database integration.
+                    </p>
+
+                    <p>
+                        I work with
+                        <span className="text-white font-medium">
+                            React, Next.js, TypeScript, Tailwind CSS and Bootstrap
+                        </span>
+                        to create responsive user interfaces, and I enjoy turning designs
+                        and ideas into functional web applications through hands-on projects.
+                    </p>
+
+                    <p>
+                        I recently completed my
+                        <span className="text-primary font-medium">
+                            13-month Modern Web Application Development
+                        </span>
+                        training at Saylani IT Training Programme and I'm now focused on
+                        improving my skills through real-world projects and professional opportunities.
+                    </p>
+
+
+                    <!-- Links -->
+                    <div className="flex flex-col gap-1.5 pt-2">
+
+                        <a
+                            href="https://fardeen-khan.netlify.app/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 text-primary hover:text-white transition-colors text-sm font-medium link-underline"
+                        >
+                            <i className="fa-solid fa-globe text-xs"></i>
+                            fardeen-khan.netlify.app
+                        </a>
+
+                        <a
+                            href=${SOCIAL_LINKS.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 text-primary hover:text-white transition-colors text-sm font-medium link-underline"
+                        >
+                            <i className="fa-brands fa-github text-xs"></i>
+                            github.com/fardeenkhan112
+                        </a>
+
                     </div>
-                    <div className="ab-r reveal mt-12">
-                        <h3 className="text-lg font-bold mb-6 text-center"><span className="gradient-text-blue">Development Journey</span></h3>
-                        <div className="max-w-2xl mx-auto space-y-4">
-                            ${DEVELOPMENT_JOURNEY.map(function(step, i){return html`<div key=${i} className="journey-step">
-                                <div className="journey-dot"></div>
-                                <div className="glass rounded-xl p-4">
-                                    <div className="flex items-center gap-3 mb-1">
-                                        <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0"><i className=${step.icon+' text-primary text-sm'}></i></div>
-                                        <h4 className="text-sm font-bold">${step.title}</h4>
-                                    </div>
-                                    <p className="text-xs text-gray-500 ml-11">${step.description}</p>
+
+                </div>
+
+
+                <!-- About Cards -->
+                <div className="mt-6 grid grid-cols-2 gap-3">
+
+                    ${aboutCards.map(function(c){
+                        return html`
+                            <div
+                                key=${c.title}
+                                className="about-card glass rounded-xl p-3 text-center"
+                            >
+
+                                <div
+                                    className="w-8 h-8 rounded-lg mx-auto mb-2 flex items-center justify-center"
+                                    style=${{background:c.color+'15'}}
+                                >
+                                    <i
+                                        className=${c.icon+' text-sm'}
+                                        style=${{color:c.color}}
+                                    ></i>
                                 </div>
+
+                                <p className="text-xs font-bold text-white mb-0.5">
+                                    ${c.title}
+                                </p>
+
+                                <p className="text-[10px] text-gray-500">
+                                    ${c.desc}
+                                </p>
+
+                            </div>
+                        `;
+                    })}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Stats -->
+        <div ref=${sr} className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-12">
+
+            ${Object.keys(STATS).map(function(key){
+                var s=STATS[key];
+
+                return html`
+                    <div
+                        key=${key}
+                        className="ab-r reveal-scale stat-card glass rounded-xl p-5 text-center"
+                    >
+                        <p
+                            id=${'stat-'+key}
+                            className="text-2xl md:text-3xl font-bold gradient-text-blue mb-1"
+                        >
+                            0${s.suffix}
+                        </p>
+
+                        <p className="text-xs text-gray-500 font-medium">
+                            ${s.label}
+                        </p>
+                    </div>
+                `;
+            })}
+
+        </div>
+
+
+        <!-- What I Build -->
+        <div className="mt-16">
+
+            <div className="ab-r reveal text-center mb-8">
+
+                <p className="text-xs font-semibold tracking-[4px] uppercase text-primary mb-2">
+                    What I Do
+                </p>
+
+                <h3 className="text-2xl md:text-3xl font-bold tracking-tight mb-3">
+                    What I <span className="gradient-text-blue">Build</span>
+                </h3>
+
+                <div className="section-line mx-auto"></div>
+
+            </div>
+
+
+            <div className="wib-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+                ${WHAT_I_BUILD.map(function(item,i){
+                    return html`
+                        <div
+                            key=${i}
+                            className="wib-r reveal wib-card glass rounded-xl p-5 text-center cursor-default"
+                        >
+
+                            <div
+                                className="w-12 h-12 rounded-xl mx-auto mb-4 flex items-center justify-center"
+                                style=${{background:item.color+'15'}}
+                            >
+                                <i
+                                    className=${item.icon+' text-xl'}
+                                    style=${{color:item.color}}
+                                ></i>
+                            </div>
+
+                            <h4 className="text-sm font-bold mb-2">
+                                ${item.title}
+                            </h4>
+
+                            <p className="text-xs text-gray-500 leading-relaxed">
+                                ${item.description}
+                            </p>
+
+                        </div>
+                    `;
+                })}
+
+            </div>
+
+        </div>
+
+    </div>
+</section>`;
+}
+                   /* ─── Skills ─── */
+        function Skills() {
+            var expandedState = useState(null), expanded = expandedState[0], setExpanded = expandedState[1];
+            useEffect(function() {
+                gsap.registerPlugin(ScrollTrigger);
+                gsap.utils.toArray('.sk-r').forEach(function(el,i){ gsap.to(el,{scrollTrigger:{trigger:el,start:'top 90%'},opacity:1,y:0,duration:.6,delay:i*.06,ease:'power3.out'}); });
+                gsap.utils.toArray('.cs-r').forEach(function(el,i){ gsap.to(el,{scrollTrigger:{trigger:el,start:'top 90%'},opacity:1,y:0,duration:.4,delay:i*.05,ease:'power3.out'}); });
+                gsap.utils.toArray('.bc-r').forEach(function(el,i){ gsap.to(el,{scrollTrigger:{trigger:el,start:'top 90%'},opacity:1,y:0,duration:.4,delay:i*.06,ease:'power3.out'}); });
+            }, []);
+            return html`<section id="skills" className="relative py-16 md:py-20">
+                <div className="blob blob-3"></div>
+                <div className="max-w-7xl mx-auto px-5 relative z-10">
+                    <div className="sk-r reveal text-center mb-10">
+                        <p className="text-xs font-semibold tracking-[4px] uppercase text-primary mb-2">What I Know</p>
+                        <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-3">My <span className="gradient-text-blue">Skills</span></h2>
+                        <div className="section-line mx-auto"></div>
+                    </div>
+                    <div className="mb-10">
+                        <p className="text-xs font-semibold tracking-[3px] uppercase text-gray-500 mb-4 text-center">Core Stack</p>
+                        <div className="core-stack-grid flex flex-wrap justify-center gap-3">
+                            ${CORE_STACK.map(function(s,i){return html`<div key=${s.name} className="cs-r reveal-scale core-stack-item glass rounded-xl px-4 py-2.5 flex items-center gap-2.5 cursor-default">
+                                <i className=${s.icon+' text-base'} style=${{color:s.color}}></i>
+                                <span className="text-xs font-semibold">${s.name}</span>
+                            </div>`;})}
+                        </div>
+                    </div>
+                    <div id="skills-grid" className="mb-12">
+                        ${SKILL_CATEGORIES.map(function(cat,ci){return html`<div key=${cat.title} className="sk-r reveal skill-category glass rounded-xl p-5 relative overflow-hidden cursor-default">
+                            <div className="flex items-center justify-between mb-3">
+                                <div className="flex items-center gap-3">
+                                    <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style=${{background:cat.color+'15'}}><i className=${cat.icon+' text-lg'} style=${{color:cat.color}}></i></div>
+                                    <div><h3 className="text-sm font-bold">${cat.title}</h3><p className="text-[10px] text-gray-500 mt-0.5">${cat.description}</p></div>
+                                </div>
+                                <button onClick=${function(){setExpanded(expanded===ci?null:ci)}} className="w-7 h-7 rounded-lg flex items-center justify-center bg-white/5 hover:bg-white/10 transition-colors text-gray-500 hover:text-white" aria-label=${expanded===ci?'Collapse':'Expand'}>
+                                    <i className=${'fa-solid fa-chevron-down text-xs transition-transform duration-300 '+(expanded===ci?'rotate-180':'')}></i>
+                                </button>
+                            </div>
+                            <div className=${'grid gap-2 transition-all duration-300 '+(expanded===ci?'grid-cols-3 sm:grid-cols-4':'grid-cols-3')} style=${{maxHeight:expanded===ci?'500px':'120px',overflow:'hidden'}}>
+                                ${cat.skills.map(function(s){return html`<div key=${s.name} className="skill-item flex flex-col items-center gap-1.5 p-2 rounded-lg hover:bg-white/5 cursor-default">
+                                    <div className="w-8 h-8 rounded-lg flex items-center justify-center" style=${{background:s.color+'15'}}><i className=${s.icon+' text-sm'} style=${{color:s.color}}></i></div>
+                                    <span className="text-[10px] text-gray-400 font-medium text-center leading-tight">${s.name}</span>
+                                </div>`;})}
+                            </div>
+                            ${expanded!==ci ? html`<div className="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-t from-[rgba(255,255,255,.03)] to-transparent pointer-events-none"></div>` : null}
+                        </div>`;})}
+                    </div>
+                    <div>
+                        <div className="sk-r reveal text-center mb-6">
+                            <p className="text-xs font-semibold tracking-[3px] uppercase text-primary mb-2">Server-Side</p>
+                            <h3 className="text-xl md:text-2xl font-bold tracking-tight mb-2">Backend <span className="gradient-text-blue">Capabilities</span></h3>
+                        </div>
+                        <div className="bc-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+                            ${BACKEND_CAPABILITIES.map(function(bc,i){return html`<div key=${bc.title} className="bc-r reveal bc-card glass rounded-xl p-4 flex items-start gap-3 cursor-default">
+                                <div className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style=${{background:bc.color+'15'}}><i className=${bc.icon+' text-sm'} style=${{color:bc.color}}></i></div>
+                                <div><p className="text-xs font-bold text-white">${bc.title}</p><p className="text-[10px] text-gray-500 mt-0.5">${bc.subtitle}</p></div>
                             </div>`;})}
                         </div>
                     </div>
@@ -483,138 +1008,220 @@ body{font-family:'Inter',sans-serif;background:#050505;color:#fff}
             </section>`;
         }
 
-        function Skills() {
-            useEffect(function() {
-                gsap.registerPlugin(ScrollTrigger);
-                gsap.utils.toArray('.sk-r').forEach(function(el,i){gsap.to(el,{scrollTrigger:{trigger:el,start:'top 90%'},opacity:1,y:0,duration:.6,delay:i*.08,ease:'power3.out'});});
-            }, []);
-            return html`<section id="skills" className="relative py-14 md:py-16">
-                <div className="blob blob-3"></div>
-                <div className="max-w-7xl mx-auto px-5 relative z-10">
-                    <div className="sk-r reveal text-center mb-10"><p className="text-xs font-semibold tracking-[4px] uppercase text-primary mb-2">What I Know</p><h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-3">My <span className="gradient-text-blue">Skills</span></h2><div className="section-line mx-auto"></div><p className="text-gray-500 text-sm mt-3 max-w-md mx-auto">Technologies and tools I work with — and still growing every day.</p></div>
-                    <div id="skills-grid">
-                        ${SKILL_CATEGORIES.map(function(cat){return html`<div key=${cat.title} className="sk-r reveal skill-category glass rounded-xl p-5 relative overflow-hidden">
-                            ${cat.isLearning && html`<span className="absolute top-3 right-3 text-[9px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">In Progress</span>`}
-                            <div className="flex items-center gap-3 mb-4">
-                                <div className="skill-icon w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style=${{background:cat.color+'15'}}><i className=${cat.icon+' text-lg'} style=${{color:cat.color}}></i></div>
-                                <h3 className="text-sm font-bold">${cat.title}</h3>
-                            </div>
-                            <div className="grid grid-cols-3 gap-2">
-                                ${cat.skills.map(function(s){return html`<div key=${s.name} className="skill-item flex flex-col items-center gap-1.5 p-2 rounded-lg hover:bg-white/5 cursor-default">
-                                    <div className="w-8 h-8 rounded-lg flex items-center justify-center" style=${{background:s.color+'15'}}><i className=${s.icon+' text-sm'} style=${{color:s.color}}></i></div>
-                                    <span className="text-[10px] text-gray-400 font-medium text-center leading-tight">${s.name}</span>
-                                </div>`;})}
-                            </div>
-                        </div>`;})}
-                    </div>
-                </div>
-            </section>`;
-        }
-
-        function ProjectCard(p) {
-            var imgRef = useRef(null);
+        /* ─── Project Modal ─── */
+        function ProjectModal(props) {
+            var p = props.project, onClose = props.onClose;
             var imgState = useState(true), imgOk = imgState[0], setImgOk = imgState[1];
-            function onImgError() { setImgOk(false); }
-
-            if (p.featured) {
-                return html`<div className="pj-r reveal project-card featured-card glass rounded-2xl overflow-hidden group">
-                    <div className="flex flex-col md:flex-row">
-                        <div className="project-img-wrap relative md:w-1/2 h-56 sm:h-64 md:h-auto min-h-[220px]">
-                            ${imgOk ? html`<img ref=${imgRef} src=${p.image} alt=${p.title} className="project-img" onError=${onImgError} />` : null}
-                            ${!imgOk ? html`<div className="img-fallback"><i className="fa-solid fa-image"></i><span>${p.title}</span></div>` : null}
-                            <div className="absolute top-3 left-3 flex gap-2" style=${{zIndex:3}}>
-                                <span className="text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full featured-badge text-white">Featured</span>
-                                <span className="text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full badge-glow" style=${{background:p.statusColor+'20',color:p.statusColor,border:'1px solid '+p.statusColor+'30'}}>${p.status}</span>
-                            </div>
-                        </div>
-                        <div className="md:w-1/2 p-5 md:p-7 flex flex-col justify-center">
-                            <p className="text-[10px] font-semibold tracking-[3px] uppercase text-primary mb-1.5">${p.subtitle}</p>
-                            <h3 className="text-xl md:text-2xl font-bold mb-3 tracking-tight">${p.title}</h3>
-                            <p className="text-gray-400 text-sm leading-relaxed mb-4">${p.description}</p>
-                            <div className="flex flex-wrap gap-1.5 mb-5">${p.tech.map(function(t){return html`<span key=${t} className="tech-tag text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-md">${t}</span>`;})}</div>
-                            <div className="project-actions">
-                                <a href=${p.link} target="_blank" rel="noopener noreferrer" className="btn-primary btn-md font-semibold"><i className="fa-solid fa-arrow-up-right-from-square text-xs"></i> Live Demo</a>
-                                <a href=${p.github} target="_blank" rel="noopener noreferrer" className="btn-outline btn-md font-semibold border-white/20"><i className="fa-brands fa-github text-xs"></i> View Code</a>
-                            </div>
-                        </div>
+            useEffect(function() {
+                function onKey(e) { if (e.key === 'Escape') onClose(); }
+                document.addEventListener('keydown', onKey);
+                document.body.style.overflow = 'hidden';
+                return function() { document.removeEventListener('keydown', onKey); document.body.style.overflow = ''; };
+            }, [onClose]);
+            return html`<div className="modal-overlay open" onClick=${function(e){if(e.target===e.currentTarget)onClose()}} role="dialog" aria-modal="true" aria-label=${'Project: '+p.title}>
+                <div className="modal-content glass-strong rounded-2xl p-6 md:p-8 relative">
+                    <button onClick=${onClose} className="absolute top-4 right-4 w-8 h-8 rounded-lg flex items-center justify-center bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition-colors z-10" aria-label="Close"><i className="fa-solid fa-xmark"></i></button>
+                    <div className="project-img-wrap rounded-xl h-48 sm:h-56 mb-5">
+                        ${imgOk ? html`<img src=${p.image} alt=${p.title} className="project-img" onError=${function(){setImgOk(false)}} />` : null}
+                        ${!imgOk ? html`<div className="img-fallback"><i className="fa-solid fa-image"></i><span>${p.title}</span></div>` : null}
                     </div>
-                </div>`;
-            }
-
-            return html`<div className="pj-r reveal project-card glass rounded-2xl overflow-hidden group h-full flex flex-col">
-                <div className="project-img-wrap relative h-48 md:h-52 flex-shrink-0">
-                    ${imgOk ? html`<img src=${p.image} alt=${p.title} className="project-img" onError=${onImgError} />` : null}
-                    ${!imgOk ? html`<div className="img-fallback"><i className="fa-solid fa-image"></i><span>${p.title}</span></div>` : null}
-                    <span className="absolute top-3 right-3 text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full badge-glow" style=${{background:p.statusColor+'20',color:p.statusColor,border:'1px solid '+p.statusColor+'30',zIndex:3}}>${p.status}</span>
-                </div>
-                <div className="p-4 md:p-5 flex flex-col flex-1">
-                    <p className="text-[10px] font-semibold tracking-[3px] uppercase text-gray-500 mb-1">${p.subtitle}</p>
-                    <h3 className="text-base md:text-lg font-bold mb-2 tracking-tight">${p.title}</h3>
-                    <p className="text-gray-400 text-xs md:text-sm leading-relaxed mb-3 flex-1">${p.description}</p>
-                    <div className="flex flex-wrap gap-1.5 mb-4">${p.tech.map(function(t){return html`<span key=${t} className="tech-tag text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-md">${t}</span>`;})}</div>
-                    <div className="project-actions pt-3 border-t border-white/5 mt-auto">
-                        <a href=${p.link} target="_blank" rel="noopener noreferrer" className="btn-primary btn-sm font-semibold"><i className="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> Live Demo</a>
-                        <a href=${p.github} target="_blank" rel="noopener noreferrer" className="btn-outline btn-sm font-semibold border-white/20"><i className="fa-brands fa-github text-[10px]"></i> GitHub</a>
+                    <div className="flex items-center gap-2 mb-2">
+                        <span className="text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full" style=${{background:p.statusColor+'20',color:p.statusColor,border:'1px solid '+p.statusColor+'30'}}>${p.status}</span>
+                        ${p.badge && html`<span className="text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full" style=${{background:'#0088FF20',color:'#0088FF',border:'1px solid #0088FF30'}}>${p.badge}</span>`}
+                    </div>
+                    <p className="text-[10px] font-semibold tracking-[3px] uppercase text-primary mb-1">${p.subtitle}</p>
+                    <h3 className="text-xl md:text-2xl font-bold mb-3 tracking-tight">${p.title}</h3>
+                    <p className="text-gray-400 text-sm leading-relaxed mb-4">${p.description}</p>
+                    ${p.features ? html`<div className="mb-4"><p className="text-xs font-semibold text-gray-300 mb-2">Key Features</p><div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">${p.features.map(function(f){return html`<div key=${f} className="flex items-center gap-2 text-xs text-gray-400"><i className="fa-solid fa-check text-primary text-[10px]"></i>${f}</div>`;})}</div></div>` : null}
+                    <div className="flex flex-wrap gap-1.5 mb-5">${p.tech.map(function(t){return html`<span key=${t} className="tech-tag text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-md">${t}</span>`;})}</div>
+                    <div className="project-actions">
+                        <a href=${p.link} target="_blank" rel="noopener noreferrer" className="btn-primary btn-md font-semibold"><i className="fa-solid fa-arrow-up-right-from-square text-xs"></i> Live Demo</a>
+                        <a href=${p.github} target="_blank" rel="noopener noreferrer" className="btn-outline btn-md font-semibold border-white/20"><i className="fa-brands fa-github text-xs"></i> View Code</a>
                     </div>
                 </div>
             </div>`;
         }
 
+        /* ─── Projects ─── */
         function Projects() {
+            var modalState = useState(null), sel = modalState[0], setSel = modalState[1];
+
             useEffect(function() {
                 gsap.registerPlugin(ScrollTrigger);
-                gsap.utils.toArray('.pj-r').forEach(function(el,i){gsap.to(el,{scrollTrigger:{trigger:el,start:'top 88%'},opacity:1,y:0,duration:.8,delay:i*.12,ease:'power3.out'});});
+                gsap.utils.toArray('.pj-r').forEach(function(el,i){ gsap.to(el,{scrollTrigger:{trigger:el,start:'top 88%'},opacity:1,y:0,duration:.6,delay:i*.1,ease:'power3.out'}); });
             }, []);
-            var featured = PROJECTS.filter(function(p){return p.featured});
-            var others = PROJECTS.filter(function(p){return !p.featured});
-            return html`<section id="projects" className="relative py-14 md:py-16">
+
+            function onCardMove(e) {
+                if (window.matchMedia('(hover: none)').matches) return;
+                var c = e.currentTarget, r = c.getBoundingClientRect();
+                var rx = ((e.clientY - r.top - r.height/2) / (r.height/2)) * -3;
+                var ry = ((e.clientX - r.left - r.width/2) / (r.width/2)) * 3;
+                c.style.transform = 'perspective(1000px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateY(-6px)';
+            }
+            function onCardLeave(e) { e.currentTarget.style.transform = ''; }
+
+            return html`<section id="projects" className="relative py-16 md:py-20">
                 <div className="max-w-7xl mx-auto px-5">
-                    <div className="pj-r reveal text-center mb-10"><p className="text-xs font-semibold tracking-[4px] uppercase text-primary mb-2">My Work</p><h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-3">Featured <span className="gradient-text-blue">Projects</span></h2><div className="section-line mx-auto"></div><p className="text-gray-500 text-sm mt-3 max-w-md mx-auto">Hands-on projects demonstrating frontend and full-stack development with modern web technologies.</p></div>
-                    <div className="space-y-5 mb-5">
-                        ${featured.map(function(p){return html`<${ProjectCard} key=${p.title} ...${p} />`;})}
+                    <div className="pj-r reveal text-center mb-10">
+                        <p className="text-xs font-semibold tracking-[4px] uppercase text-primary mb-2">My Work</p>
+                        <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-3">Featured <span className="gradient-text-blue">Projects</span></h2>
+                        <div className="section-line mx-auto"></div>
                     </div>
-                    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                        ${others.map(function(p){return html`<${ProjectCard} key=${p.title} ...${p} />`;})}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        ${PROJECTS.map(function(p){
+                            return html`<div key=${p.title} className="pj-r reveal project-card glass rounded-2xl overflow-hidden group" onMouseMove=${onCardMove} onMouseLeave=${onCardLeave} style=${{transformStyle:'preserve-3d'}}>
+                                <div className="project-img-wrap relative h-44 sm:h-48 cursor-pointer" onClick=${function(){setSel(p)}}>
+                                    <img src=${p.image} alt=${p.title} className="project-img" onError=${function(e){e.target.style.display='none';if(e.target.nextElementSibling)e.target.nextElementSibling.style.display='flex'}} />
+                                    <div className="img-fallback" style=${{display:'none'}}><i className="fa-solid fa-image"></i><span>${p.title}</span></div>
+                                    <div className="project-overlay absolute inset-0 bg-gradient-to-t from-dark-300/90 via-dark-300/30 to-transparent flex items-end p-4" style=${{zIndex:2}}>
+                                        <div className="flex gap-2">
+                                            <a href=${p.link} target="_blank" rel="noopener noreferrer" onClick=${function(e){e.stopPropagation()}} className="btn-primary btn-sm font-semibold"><i className="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> Demo</a>
+                                            <a href=${p.github} target="_blank" rel="noopener noreferrer" onClick=${function(e){e.stopPropagation()}} className="btn-outline btn-sm font-semibold border-white/20"><i className="fa-brands fa-github text-[10px]"></i> Code</a>
+                                        </div>
+                                    </div>
+                                    <div className="absolute top-3 left-3 flex gap-2" style=${{zIndex:3}}>
+                                        ${p.badge && html`<span className="text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full" style=${{background:'#0088FF20',color:'#0088FF',border:'1px solid #0088FF30'}}>${p.badge}</span>`}
+                                        <span className="text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full" style=${{background:p.statusColor+'20',color:p.statusColor,border:'1px solid '+p.statusColor+'30'}}>${p.status}</span>
+                                    </div>
+                                </div>
+                                <div className="p-5">
+                                    <p className="text-[10px] font-semibold tracking-[3px] uppercase text-primary mb-1">${p.subtitle}</p>
+                                    <h3 className="text-base font-bold mb-2 tracking-tight cursor-pointer hover:text-primary transition-colors" onClick=${function(){setSel(p)}}>${p.title}</h3>
+                                    <p className="text-gray-400 text-xs leading-relaxed mb-3 line-clamp-2">${p.description}</p>
+                                    <div className="flex flex-wrap gap-1.5 mb-4">${p.tech.slice(0,5).map(function(t){return html`<span key=${t} className="tech-tag text-[9px] font-semibold tracking-wider uppercase px-1.5 py-0.5 rounded-md">${t}</span>`;})}${p.tech.length>5?html`<span className="text-[9px] text-gray-500">+${p.tech.length-5}</span>`:null}</div>
+                                    <div className="project-actions">
+                                        <a href=${p.link} target="_blank" rel="noopener noreferrer" className="btn-primary btn-sm font-semibold"><i className="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> Live Demo</a>
+                                        <a href=${p.github} target="_blank" rel="noopener noreferrer" className="btn-outline btn-sm font-semibold border-white/20"><i className="fa-brands fa-github text-[10px]"></i> Code</a>
+                                        <button onClick=${function(){setSel(p)}} className="btn-ghost btn-sm font-semibold"><i className="fa-solid fa-circle-info text-[10px]"></i> Details</button>
+                                    </div>
+                                </div>
+                            </div>`;
+                        })}
                     </div>
-                    <div className="pj-r reveal text-center mt-8">
-                        <div className="inline-flex items-center gap-2 glass-strong rounded-full px-4 py-2"><i className="fa-solid fa-wand-magic-sparkles text-primary text-xs"></i><span className="text-xs text-gray-400 font-medium">More projects coming as I expand my full-stack skills</span></div>
+                </div>
+                ${sel && html`<${ProjectModal} project=${sel} onClose=${function(){setSel(null)}} />`}
+            </section>`;
+        }
+
+        /* ─── Development Journey ─── */
+        function DevelopmentJourney() {
+            var lineRef = useRef(null);
+            useEffect(function() {
+                gsap.registerPlugin(ScrollTrigger);
+                gsap.utils.toArray('.j-r').forEach(function(el,i){ gsap.to(el,{scrollTrigger:{trigger:el,start:'top 88%'},opacity:1,x:0,duration:.6,delay:i*.08,ease:'power3.out'}); });
+                if (lineRef.current) {
+                    gsap.to(lineRef.current,{scrollTrigger:{trigger:lineRef.current,start:'top 80%',end:'bottom 20%',scrub:true},scaleY:1,ease:'none'});
+                }
+            }, []);
+            return html`<section id="journey" className="relative py-16 md:py-20">
+                <div className="blob blob-1"></div>
+                <div className="max-w-4xl mx-auto px-5 relative z-10">
+                    <div className="j-r reveal text-center mb-10">
+                        <p className="text-xs font-semibold tracking-[4px] uppercase text-primary mb-2">My Path</p>
+                        <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-3">Development <span className="gradient-text-blue">Journey</span></h2>
+                        <div className="section-line mx-auto"></div>
+                        <p className="text-gray-500 text-sm mt-3 max-w-md mx-auto">From web foundations to production-ready MERN Stack Development.</p>
+                    </div>
+                    <div className="relative">
+                        <div ref=${lineRef} className="journey-line" style=${{left:'5px'}}></div>
+                        <div className="space-y-6 pl-8">
+                            ${DEVELOPMENT_JOURNEY.map(function(step,i){return html`<div key=${i} className="j-r reveal-left journey-item relative">
+                                <div className="journey-dot-outer absolute" style=${{left:'-1.65rem',top:'1.1rem'}}></div>
+                                <div className="glass rounded-xl p-5 hover:border-primary/20 transition-colors">
+                                    <div className="flex items-start gap-4">
+                                        <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style=${{background:'linear-gradient(135deg,#0088FF15,#a855f715)'}}>
+                                            <span className="text-xs font-black gradient-text-blue">${step.step}</span>
+                                        </div>
+                                        <div className="flex-1 min-w-0">
+                                            <div className="flex items-center gap-2 mb-1">
+                                                <i className=${step.icon+' text-primary text-sm'}></i>
+                                                <h4 className="text-sm font-bold">${step.title}</h4>
+                                            </div>
+                                            <p className="text-xs text-gray-500 leading-relaxed">${step.description}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>`;})}
+                        </div>
+                    </div>
+                    <div className="j-r reveal mt-10 text-center">
+                        <div className="glass-strong rounded-xl p-6 max-w-md mx-auto">
+                            <div className="flex items-center justify-center gap-2 mb-2">
+                                <i className="fa-solid fa-crosshairs text-primary text-sm"></i>
+                                <span className="text-xs font-semibold tracking-[2px] uppercase text-primary">Current Focus</span>
+                            </div>
+                            <p className="text-sm text-gray-300 leading-relaxed">Building production-oriented full-stack applications and deepening my knowledge of scalable systems, performance, deployment, and modern web architecture.</p>
+                        </div>
                     </div>
                 </div>
             </section>`;
         }
 
+        /* ─── Contact ─── */
         function Contact() {
-            var ref = useState({name:'',email:'',subject:'',message:''}), form = ref[0], setForm = ref[1];
-            var ref2 = useState(false), sending = ref2[0], setSending = ref2[1];
-            var ref3 = useState({}), errors = ref3[0], setErrors = ref3[1];
-            useEffect(function(){gsap.registerPlugin(ScrollTrigger);gsap.utils.toArray('.ct-r').forEach(function(el,i){gsap.to(el,{scrollTrigger:{trigger:el,start:'top 88%'},opacity:1,y:0,duration:.7,delay:i*.08,ease:'power3.out'});});},[]);
-            function validate(){var e={};if(!form.name.trim())e.name='Name is required';if(!form.email.trim())e.email='Email is required';else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))e.email='Invalid email format';if(!form.subject.trim())e.subject='Subject is required';if(!form.message.trim())e.message='Message is required';else if(form.message.trim().length<10)e.message='Min 10 characters';setErrors(e);return Object.keys(e).length===0;}
-            function ch(f){return function(ev){var n={};for(var k in form)n[k]=form[k];n[f]=ev.target.value;setForm(n);if(errors[f]){var ne={};for(var k2 in errors)ne[k2]=errors[k2];ne[f]='';setErrors(ne);}};}
-            function handleSubmit(ev){ev.preventDefault();if(!validate())return;setSending(true);sendEmail({from_name:form.name,from_email:form.email,subject:form.subject,message:form.message,to_name:'Fardeen Khan'}).then(function(r){if(r.success){showToast("Message sent! I'll get back to you soon.",'success');setForm({name:'',email:'',subject:'',message:''});}else{showToast('Failed to send. Try again or contact me directly.','error');console.error('EmailJS error:',r.error);}setSending(false);}).catch(function(err){showToast('Network error. Please check your connection.','error');console.error('Send error:',err);setSending(false);});}
-            function ic(f){return 'form-input w-full rounded-xl px-3.5 py-2.5 text-sm '+(errors[f]?'border-red-500/50':'');}
-            var methods=[
-                {icon:'fa-solid fa-envelope',label:'Email',value:'shahidkhan20201977@gmail.com',href:'mailto:shahidkhan20201977@gmail.com',color:'#0088FF'},
-                {icon:'fa-brands fa-github',label:'GitHub',value:'github.com/fardeenkhan112',href:'https://github.com/fardeenkhan112',color:'#ffffff'},
-                {icon:'fa-brands fa-linkedin',label:'LinkedIn',value:'Fardeen Sharukh',href:'https://www.linkedin.com/in/fardeen-sharukh/',color:'#0A66C2'},
-                {icon:'fa-brands fa-whatsapp',label:'WhatsApp',value:'0324-8227557',href:'https://wa.me/923248227557?text=Hi%20Fardeen!',color:'#22c55e'}
+            var nameS = useState(''), nm = nameS[0], setNm = nameS[1];
+            var emailS = useState(''), em = emailS[0], setEm = emailS[1];
+            var msgS = useState(''), mg = msgS[0], setMg = msgS[1];
+            var sendS = useState(false), sending = sendS[0], setSending = sendS[1];
+            var sentS = useState(false), sent = sentS[0], setSent = sentS[1];
+            var errS = useState(''), err = errS[0], setErr = errS[1];
+
+            useEffect(function() {
+                gsap.registerPlugin(ScrollTrigger);
+                gsap.utils.toArray('.ct-r').forEach(function(el,i){ gsap.to(el,{scrollTrigger:{trigger:el,start:'top 90%'},opacity:1,y:0,x:0,duration:.6,delay:i*.08,ease:'power3.out'}); });
+            }, []);
+
+            function handleSubmit(e) {
+                e.preventDefault(); setErr('');
+                if (!nm.trim() || !em.trim() || !mg.trim()) { setErr('Please fill in all fields.'); return; }
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { setErr('Please enter a valid email.'); return; }
+                setSending(true);
+                sendEmail({ from_name: nm, from_email: em, message: mg }).then(function(res) {
+                    setSending(false);
+                    if (res.success) { showToast('Message sent successfully!', 'success'); setNm(''); setEm(''); setMg(''); setSent(true); setTimeout(function(){setSent(false)}, 3000); }
+                    else { showToast('Failed to send message. Please try again.', 'error'); setErr('Something went wrong. Please try again.'); }
+                });
+            }
+
+            var contactMethods = [
+                { icon: 'fa-solid fa-envelope', label: 'Email', value: 'shahidkhan20201977@gmail.com', href: SOCIAL_LINKS.email, color: '#0088FF' },
+                { icon: 'fa-brands fa-github', label: 'GitHub', value: 'fardeenkhan112', href: SOCIAL_LINKS.github, color: '#ffffff' },
+                { icon: 'fa-brands fa-linkedin', label: 'LinkedIn', value: 'Fardeen Sharukh', href: SOCIAL_LINKS.linkedin, color: '#0A66C2' },
+                { icon: 'fa-brands fa-whatsapp', label: 'WhatsApp', value: '+92 324 822 7557', href: SOCIAL_LINKS.whatsapp, color: '#25D366' }
             ];
-            return html`<section id="contact" className="relative py-14 md:py-16">
-                <div className="max-w-5xl mx-auto px-5">
-                    <div className="ct-r reveal text-center mb-10"><p className="text-xs font-semibold tracking-[4px] uppercase text-primary mb-2">Let's Connect</p><h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-3">Get In <span className="gradient-text-blue">Touch</span></h2><div className="section-line mx-auto"></div><p className="text-gray-500 text-sm mt-3 max-w-md mx-auto">Open to new opportunities, collaborations, or a friendly chat about web development.</p></div>
-                    <div className="contact-grid">
-                        <div className="ct-r reveal glass-strong rounded-2xl p-5 md:p-6 flex flex-col overflow-hidden">
-                            <div className="flex items-center gap-3 mb-5"><div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0"><i className="fa-solid fa-link text-primary text-sm"></i></div><div><h3 className="text-base font-bold">Reach Me Directly</h3><p className="text-[10px] text-gray-500">Click to connect instantly</p></div></div>
-                            <div className="space-y-3 flex-1">${methods.map(function(m){return html`<a key=${m.label} href=${m.href} target="_blank" rel="noopener noreferrer" className="contact-link flex items-center gap-3.5 glass rounded-xl p-3.5 block"><div className="contact-icon w-11 h-11 rounded-xl flex items-center justify-center border border-white/5 flex-shrink-0" style=${{background:m.color+'10'}}><i className=${m.icon+' text-base'} style=${{color:m.color}}></i></div><div className="min-w-0 flex-1"><p className="text-[10px] text-gray-500 font-semibold tracking-wider uppercase mb-0.5">${m.label}</p><p className="text-sm text-white font-medium truncate">${m.value}</p></div><i className="fa-solid fa-arrow-up-right-from-square text-gray-600 text-[10px] flex-shrink-0"></i></a>`;})}</div>
-                            <div className="mt-4 pt-4 border-t border-white/5"><div className="flex items-center gap-3 mb-2"><i className="fa-solid fa-location-dot text-primary text-xs"></i><p className="text-xs text-gray-500">Based in Pakistan</p></div><div className="flex items-center gap-3"><i className="fa-solid fa-clock text-primary text-xs"></i><p className="text-xs text-gray-500">Replies within 24 hours</p></div></div>
+
+            return html`<section id="contact" className="relative py-16 md:py-20">
+                <div className="blob blob-2"></div>
+                <div className="max-w-7xl mx-auto px-5 relative z-10">
+                    <div className="ct-r reveal text-center mb-10">
+                        <p className="text-xs font-semibold tracking-[4px] uppercase text-primary mb-2">Get In Touch</p>
+                        <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-3">Contact <span className="gradient-text-blue">Me</span></h2>
+                        <div className="section-line mx-auto"></div>
+                        <p className="text-gray-500 text-sm mt-3 max-w-md mx-auto">Have a project or opportunity in mind? Let's talk.</p>
+                    </div>
+                    <div className="grid lg:grid-cols-5 gap-8 lg:gap-10">
+                        <div className="lg:col-span-2 space-y-3">
+                            ${contactMethods.map(function(c,i){return html`<a key=${c.label} href=${c.href} target="_blank" rel="noopener noreferrer" className="ct-r reveal-left contact-link glass rounded-xl p-4 flex items-center gap-4 block">
+                                <div className="contact-icon w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 border border-white/10" style=${{background:c.color+'10'}}><i className=${c.icon} style=${{color:c.color}}></i></div>
+                                <div className="min-w-0"><p className="text-xs font-bold">${c.label}</p><p className="text-[11px] text-gray-500 truncate">${c.value}</p></div>
+                                <i className="fa-solid fa-arrow-right text-xs text-gray-600 ml-auto flex-shrink-0"></i>
+                            </a>`;})}
                         </div>
-                        <div className="ct-r reveal glass-strong rounded-2xl p-5 md:p-6 flex flex-col overflow-hidden">
-                            <div className="flex items-center gap-3 mb-5"><div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0"><i className="fa-solid fa-paper-plane text-primary text-sm"></i></div><div><h3 className="text-base font-bold">Send a Message</h3><p className="text-[10px] text-gray-500">Fill the form and I'll respond via email</p></div></div>
-                            <form onSubmit=${handleSubmit} className="flex-1 flex flex-col min-w-0">
-                                <div className="mb-3"><label className="form-label block mb-1">Your Name</label><input type="text" name="from_name" placeholder="e.g. Ahmed Khan" value=${form.name} onChange=${ch('name')} className=${ic('name')} />${errors.name && html`<p className="text-red-400 text-[10px] mt-0.5"><i className="fa-solid fa-circle-exclamation text-[8px]"></i> ${errors.name}</p>`}</div>
-                                <div className="mb-3"><label className="form-label block mb-1">Your Email</label><input type="email" name="from_email" placeholder="e.g. ahmed@example.com" value=${form.email} onChange=${ch('email')} className=${ic('email')} />${errors.email && html`<p className="text-red-400 text-[10px] mt-0.5"><i className="fa-solid fa-circle-exclamation text-[8px]"></i> ${errors.email}</p>`}</div>
-                                <div className="mb-3"><label className="form-label block mb-1">Subject</label><input type="text" name="subject" placeholder="e.g. Project Collaboration" value=${form.subject} onChange=${ch('subject')} className=${ic('subject')} />${errors.subject && html`<p className="text-red-400 text-[10px] mt-0.5"><i className="fa-solid fa-circle-exclamation text-[8px]"></i> ${errors.subject}</p>`}</div>
-                                <div className="mb-4 flex-1 flex flex-col min-w-0"><label className="form-label block mb-1">Message</label><textarea name="message" rows="3" placeholder="Write your message here..." value=${form.message} onChange=${ch('message')} className=${ic('message')+' resize-none flex-1 min-w-0'}></textarea>${errors.message && html`<p className="text-red-400 text-[10px] mt-0.5"><i className="fa-solid fa-circle-exclamation text-[8px]"></i> ${errors.message}</p>`}</div>
-                                <button type="submit" disabled=${sending} className="btn-primary w-full py-3 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 flex-shrink-0">${sending?html`<span className="spinner"></span> Sending...`:html`<i className="fa-solid fa-paper-plane text-xs"></i> Send Message`}</button>
+                        <div className="lg:col-span-3">
+                            <form onSubmit=${handleSubmit} className="ct-r reveal-right glass rounded-xl p-6 space-y-4">
+                                <div className="grid sm:grid-cols-2 gap-4">
+                                    <div><label className="form-label block mb-1.5">Your Name</label><input type="text" value=${nm} onChange=${function(e){setNm(e.target.value)}} className="form-input rounded-lg px-4 py-2.5 text-sm" placeholder="John Doe" autoComplete="name" disabled=${sending} /></div>
+                                    <div><label className="form-label block mb-1.5">Your Email</label><input type="email" value=${em} onChange=${function(e){setEm(e.target.value)}} className="form-input rounded-lg px-4 py-2.5 text-sm" placeholder="john@example.com" autoComplete="email" disabled=${sending} /></div>
+                                </div>
+                                <div><label className="form-label block mb-1.5">Message</label><textarea value=${mg} onChange=${function(e){setMg(e.target.value)}} className="form-input rounded-lg px-4 py-2.5 text-sm resize-none" rows="5" placeholder="Tell me about your project..." disabled=${sending}></textarea></div>
+                                ${err && html`<p className="text-xs text-red-400 flex items-center gap-1.5"><i className="fa-solid fa-circle-exclamation text-[10px]"></i>${err}</p>`}
+                                ${sent && html`<p className="text-xs text-green-400 flex items-center gap-1.5"><i className="fa-solid fa-circle-check text-[10px]"></i>Message sent! I'll get back to you soon.</p>`}
+                                <div className="flex justify-center">
+                                    <button type="submit" disabled=${sending} className="btn-primary px-8 py-3 rounded-full font-semibold text-sm flex items-center gap-2 justify-center" style=${{boxShadow:'0 0 20px rgba(0,136,255,.15)'}}>
+                                        ${sending ? html`<span className="spinner"></span>` : html`<i className="fa-solid fa-paper-plane text-xs"></i>`}
+                                        ${sending ? 'Sending...' : 'Send Message'}
+                                    </button>
+                                </div>
                             </form>
                         </div>
                     </div>
@@ -622,37 +1229,50 @@ body{font-family:'Inter',sans-serif;background:#050505;color:#fff}
             </section>`;
         }
 
+        /* ─── Footer ─── */
         function Footer() {
-            return html`<footer className="relative border-t border-white/5 py-6">
+            useEffect(function() {
+                gsap.from('.ft-r',{scrollTrigger:{trigger:'.ft-r',start:'top 95%'},opacity:0,y:20,duration:.6,ease:'power3.out'});
+            }, []);
+            return html`<footer className="relative py-10 border-t border-white/5">
                 <div className="max-w-7xl mx-auto px-5">
-                    <div className="flex flex-col md:flex-row items-center justify-between gap-3">
-                        <div className="flex items-center gap-2"><span className="text-lg font-black">F<span className="text-primary">K</span></span><span className="text-gray-600 text-xs">|</span><span className="text-xs text-gray-500">Frontend Developer & Junior Full Stack Developer</span></div>
-                        <p className="text-xs text-gray-600">© 2025 <span className="footer-name font-bold">Fardeen Khan</span>. Built with <span className="text-primary">❤</span> and ☕</p>
-                        <div className="flex items-center gap-4">
-                            <a href=${SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-white transition-colors"><i className="fa-brands fa-github"></i></a>
-                            <a href=${SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-white transition-colors"><i className="fa-brands fa-linkedin"></i></a>
-                            <a href=${SOCIAL_LINKS.email} className="text-gray-500 hover:text-white transition-colors"><i className="fa-solid fa-envelope"></i></a>
-                            <a href=${SOCIAL_LINKS.whatsapp} target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-white transition-colors"><i className="fa-brands fa-whatsapp"></i></a>
+                    <div className="ft-r flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div className="text-center md:text-left">
+                            <h3 className="text-lg font-bold footer-name mb-1">Fardeen Khan</h3>
+                            <p className="text-xs text-gray-500">Junior MERN Stack Developer</p>
                         </div>
+                        <div className="flex items-center gap-5">
+                            <a href=${SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" className="social-icon text-gray-500 text-lg" aria-label="GitHub"><i className="fa-brands fa-github"></i></a>
+                            <a href=${SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="social-icon text-gray-500 text-lg" aria-label="LinkedIn"><i className="fa-brands fa-linkedin"></i></a>
+                            <a href=${SOCIAL_LINKS.email} className="social-icon text-gray-500 text-lg" aria-label="Email"><i className="fa-solid fa-envelope"></i></a>
+                            <a href=${SOCIAL_LINKS.whatsapp} target="_blank" rel="noopener noreferrer" className="social-icon text-gray-500 text-lg" aria-label="WhatsApp"><i className="fa-brands fa-whatsapp"></i></a>
+                        </div>
+                        <p className="text-[10px] text-gray-600 text-center md:text-right">Built with React, JavaScript & modern web technologies.</p>
                     </div>
                 </div>
             </footer>`;
         }
 
+        /* ─── Back To Top ─── */
         function BackToTop() {
             var sy = useScrollY();
-            return html`<button onClick=${function(){scrollTo('#home')}} className=${'back-top fixed bottom-6 right-6 w-10 h-10 rounded-full glass-strong flex items-center justify-center z-40 '+(sy>400?'visible':'')} aria-label="Back to top"><i className="fa-solid fa-arrow-up text-primary text-sm"></i></button>`;
+            return html`<button onClick=${function(){window.scrollTo({top:0,behavior:'smooth'})}} className=${'back-top fixed z-50 w-10 h-10 rounded-full glass flex items-center justify-center text-primary hover:bg-primary/10 '+(sy>500?'visible':'')} style=${{bottom:'1.5rem',right:'1.5rem'}} aria-label="Back to top">
+                <i className="fa-solid fa-arrow-up text-sm"></i>
+            </button>`;
         }
 
+        /* ─── App ─── */
         function App() {
             return html`<${ErrorBoundaryWrap}>
                 <${Preloader} />
+                <${ScrollProgress} />
                 <${Navbar} />
                 <main>
                     <${Hero} />
                     <${About} />
                     <${Skills} />
                     <${Projects} />
+                    <${DevelopmentJourney} />
                     <${Contact} />
                 </main>
                 <${Footer} />
@@ -660,8 +1280,8 @@ body{font-family:'Inter',sans-serif;background:#050505;color:#fff}
             </${ErrorBoundaryWrap}>`;
         }
 
-        var root = ReactDOM.createRoot(document.getElementById('root'));
-        root.render(html`<${App} />`);
+        /* ─── Render ─── */
+        ReactDOM.createRoot(document.getElementById('root')).render(html`<${App} />`);
     })();
     </script>
 </body>
